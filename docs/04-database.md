@@ -23,8 +23,8 @@ Basis data terdiri dari 7 tabel: `pengguna`, `kategori`, `buku`, `keranjang`, `p
 | Buku | `buku` | data buku beserta jumlah eksemplar dan stok tersedia | FR-06, FR-20 |
 | Keranjang | `keranjang` | daftar pinjam member sebelum diajukan. Merupakan tabel perantara relasi M:N antara pengguna dan buku | FR-08 |
 | Pengajuan | `pengajuan` | satu kali pengajuan pinjaman beserta kode pengajuan dan tanggal pengambilan. Satu pengajuan dapat berisi beberapa buku | FR-09, FR-10, FR-15, FR-16 |
-| Peminjaman | `peminjaman` | satu buku di dalam satu pengajuan, dari status diajukan hingga dikembalikan. Menyimpan jatuh tempo, perpanjangan, kondisi saat kembali, dan perubahan skor | FR-11 s.d. FR-14, FR-18, FR-24 |
-| Denda | `denda` | denda keterlambatan, kerusakan, atau kehilangan untuk satu peminjaman | FR-18, FR-19 |
+| Peminjaman | `peminjaman` | satu buku di dalam satu pengajuan, dari status diajukan hingga dikembalikan. Menyimpan jatuh tempo, perpanjangan, jadwal rencana kembali, kondisi saat kembali, dan perubahan skor | FR-11 s.d. FR-15, FR-18, FR-24 |
+| Denda | `denda` | denda keterlambatan, kerusakan, atau kehilangan untuk satu peminjaman beserta status pelunasan atau penghapusannya | FR-18, FR-19 |
 
 ## 3. Entity Relationship Diagram (ERD)
 
@@ -44,7 +44,7 @@ ERD menggunakan notasi Chen: persegi panjang untuk entitas, elips untuk atribut,
 | dipinjam | Buku – Peminjaman | 1 : N | satu buku dapat dipinjam berkali-kali; satu baris peminjaman mencatat satu buku | FK `peminjaman.id_buku` |
 | dikenai | Peminjaman – Denda | 1 : N | satu peminjaman dapat dikenai lebih dari satu denda (contoh: telat dan rusak); satu denda milik satu peminjaman | FK `denda.id_peminjaman` |
 
-Relasi Pengajuan–Peminjaman–Buku pada dasarnya adalah relasi M:N antara pengajuan dan buku. Tabel `peminjaman` berperan sebagai entitas asosiatif yang memecahnya menjadi dua relasi 1:N, dan sekaligus menyimpan data milik setiap buku yang dipinjam (jatuh tempo, perpanjangan, kondisi).
+Relasi Pengajuan–Peminjaman–Buku pada dasarnya adalah relasi M:N antara pengajuan dan buku. Tabel `peminjaman` berperan sebagai entitas asosiatif yang memecahnya menjadi dua relasi 1:N, dan sekaligus menyimpan data milik setiap buku yang dipinjam (jatuh tempo, perpanjangan, jadwal rencana kembali, kondisi).
 
 ## 4. Skema relasi
 
@@ -65,11 +65,14 @@ Kolom `Null` bernilai "Ya" apabila kolom boleh kosong. Seluruh `id_*` bertipe `I
 | id_pengguna | INT UNSIGNED | 10 | Tidak | PK | auto increment | identitas pengguna |
 | username | VARCHAR | 30 | Tidak | UQ | | nama yang ditampilkan, unik |
 | no_hp | VARCHAR | 15 | Tidak | | | disimpan sebagai teks karena dapat diawali angka 0 |
+| email | VARCHAR | 100 | Ya | UQ | NULL | opsional, unik apabila diisi; digunakan untuk reset password mandiri via email (Resend) |
 | password | VARCHAR | 255 | Tidak | | | hash bcrypt (NFR-01), bukan teks asli |
 | role | ENUM | 'member', 'petugas' | Tidak | | 'member' | menentukan halaman setelah login |
 | skor | TINYINT UNSIGNED | 0–150 | Tidak | | 100 | skor kredit; hanya digunakan untuk member |
-| hp_terverifikasi | TINYINT | 1 (0/1) | Tidak | | 0 | 1 apabila nomor HP sudah diperiksa petugas |
+| hp_terverifikasi | TINYINT | 1 (0/1) | Tidak | | 0 | 1 apabila nomor HP sudah diperiksa petugas; direset ke 0 apabila member mengubah nomor HP |
 | wajib_ganti_password | TINYINT | 1 (0/1) | Tidak | | 0 | 1 apabila pengguna sedang memakai password sementara |
+| token_reset | VARCHAR | 64 | Ya | | NULL | hash SHA-256 dari token reset password via email |
+| reset_kedaluwarsa | DATETIME | | Ya | | NULL | batas waktu berlakunya token reset password (30 menit) |
 | status | ENUM | 'aktif', 'diban', 'nonaktif' | Tidak | | 'aktif' | 'diban' untuk member, 'nonaktif' untuk petugas |
 | dibuat_pada | DATETIME | | Tidak | | waktu sekarang | waktu pendaftaran |
 | diubah_pada | DATETIME | | Ya | | NULL | diperbarui otomatis saat data berubah |
@@ -134,6 +137,7 @@ Primary key gabungan mencegah buku yang sama masuk ke keranjang yang sama dua ka
 | tanggal_pinjam | DATE | | Ya | | NULL | tanggal buku diambil (pengajuan disetujui) |
 | jatuh_tempo | DATE | | Ya | index | NULL | tanggal pinjam + 7 hari, bertambah saat diperpanjang, digeser apabila jatuh pada hari Minggu |
 | jumlah_perpanjangan | TINYINT UNSIGNED | 0–2 | Tidak | | 0 | jumlah perpanjangan yang sudah dilakukan |
+| rencana_kembali | DATE | | Ya | index | NULL | tanggal rencana pengembalian yang diajukan member melalui aplikasi agar tampil di Antrean Hari Ini petugas; otomatis dikosongkan (`NULL`) apabila melewati jam tutup tanpa diserahkan |
 | tanggal_kembali | DATE | | Ya | | NULL | tanggal pengembalian dikonfirmasi petugas |
 | kondisi | ENUM | 'baik', 'rusak', 'hilang' | Ya | | NULL | kondisi buku saat dikembalikan |
 | perubahan_skor | TINYINT | −25 s.d. +5 | Ya | | NULL | perubahan skor kredit akibat pengembalian ini; menjadi riwayat skor member |
@@ -147,8 +151,9 @@ Kombinasi (`id_pengajuan`, `id_buku`) bersifat unik sehingga satu buku hanya ter
 | id_denda | INT UNSIGNED | 10 | Tidak | PK | auto increment | identitas denda |
 | id_peminjaman | INT UNSIGNED | 10 | Tidak | FK → peminjaman | | peminjaman yang dikenai denda |
 | jenis | ENUM | 'telat', 'rusak', 'hilang' | Tidak | | | jenis denda |
-| nominal | INT UNSIGNED | lebih dari 0 | Tidak | | | dalam rupiah; telat dihitung otomatis Rp500 per hari, rusak dan hilang diinput petugas |
-| status | ENUM | 'belum_lunas', 'lunas' | Tidak | | 'belum_lunas' | status pembayaran |
+| nominal | INT UNSIGNED | lebih dari 0 | Tidak | | | dalam rupiah; telat dihitung otomatis Rp500 per hari buka, rusak dan hilang diinput petugas |
+| status | ENUM | 'belum_lunas', 'lunas', 'dihapuskan' | Tidak | | 'belum_lunas' | status pembayaran atau penghapusan denda |
+| alasan_hapus | VARCHAR | 255 | Ya | | NULL | wajib diisi apabila status denda diubah menjadi `dihapuskan` |
 | dibuat_pada | DATETIME | | Tidak | | waktu sekarang | waktu denda dicatat |
 | dibayar_pada | DATETIME | | Ya | | NULL | waktu petugas menandai lunas |
 
@@ -156,28 +161,30 @@ Kombinasi (`id_peminjaman`, `jenis`) bersifat unik sehingga satu peminjaman tida
 
 ## 6. Siklus status
 
-| Kejadian | `pengajuan.status` | `peminjaman.status` | Stok | Skor |
-|---|---|---|---|---|
-| Member menekan "Ajukan" | diajukan | diajukan | berkurang 1 per buku | tetap |
-| Petugas menyetujui | disetujui | dipinjam (tanggal pinjam dan jatuh tempo terisi) | tetap | tetap |
-| Petugas menolak | ditolak | batal | kembali | tetap |
-| Member membatalkan | dibatalkan | batal | kembali | tetap |
-| Tidak diambil hingga jam tutup pada tanggal pengambilan | kedaluwarsa | batal | kembali | tetap |
-| Member memperpanjang | tetap | tetap (jumlah perpanjangan bertambah, jatuh tempo bergeser) | tetap | tetap |
-| Petugas memproses pengembalian, kondisi baik atau rusak | tetap | dikembalikan | kembali | berubah sesuai aturan skor |
-| Petugas memproses pengembalian, kondisi hilang | tetap | dikembalikan | tidak kembali; jumlah eksemplar berkurang 1 | −25 |
+| Kejadian | `pengajuan.status` | `peminjaman.status` | `rencana_kembali` | Stok | Skor |
+|---|---|---|---|---|---|
+| Member menekan "Ajukan" | diajukan | diajukan | NULL | berkurang 1 per buku | tetap |
+| Petugas menyetujui | disetujui | dipinjam (tanggal pinjam dan jatuh tempo terisi) | NULL | tetap | tetap |
+| Petugas menolak | ditolak | batal | NULL | kembali | tetap |
+| Member membatalkan (atau member di-ban saat pengajuan masih `diajukan`) | dibatalkan | batal | NULL | kembali | tetap |
+| Tidak diambil hingga jam tutup pada tanggal pengambilan | kedaluwarsa | batal | NULL | kembali | tetap |
+| Member memperpanjang | tetap | tetap (jumlah perpanjangan bertambah, jatuh tempo bergeser) | tetap | tetap | tetap |
+| Member menjadwalkan pengembalian dari aplikasi | tetap | tetap (`dipinjam`) | tanggal pilihan (hari buka ≤ 3 hari) | tetap | tetap |
+| Jadwal pengembalian tidak ditepati hingga jam tutup | tetap | tetap (`dipinjam`, denda tetap berjalan) | kembali menjadi NULL | tetap | tetap |
+| Petugas memproses pengembalian, kondisi baik atau rusak | tetap | dikembalikan | NULL | kembali | berubah sesuai aturan skor |
+| Petugas memproses pengembalian, kondisi hilang | tetap | dikembalikan | NULL | tidak kembali; jumlah eksemplar berkurang 1 | −25 |
 
 ## 7. Aturan integritas data
 
 | Aturan | Penerapan pada basis data | Tujuan |
 |---|---|---|
 | Primary key | setiap tabel memiliki PK; `keranjang` memakai PK gabungan | setiap baris dapat dikenali secara unik |
-| Data unik | `username`, `nama_kategori`, `kode_pengajuan`, (`id_pengajuan`, `id_buku`), (`id_peminjaman`, `jenis`) | mencegah data ganda |
+| Data unik | `username`, `email` (saat tidak NULL), `nama_kategori`, `kode_pengajuan`, (`id_pengajuan`, `id_buku`), (`id_peminjaman`, `jenis`) | mencegah data ganda |
 | Stok tidak negatif dan tidak melebihi eksemplar | tipe `UNSIGNED` dan `CHECK (stok_tersedia <= jumlah_eksemplar)` | NFR-17 |
 | Rentang skor 0–150 | tipe `TINYINT UNSIGNED` dan `CHECK (skor <= 150)` | aturan skor kredit |
 | Perpanjangan maksimal 2 kali | `CHECK (jumlah_perpanjangan <= 2)` | FR-11 |
 | Nominal denda positif | `CHECK (nominal > 0)` | mencegah denda nol |
-| Riwayat tidak dapat dihapus | FK `ON DELETE RESTRICT` pada `pengajuan`, `peminjaman`, dan `denda` | log peminjaman dan denda bersifat permanen |
+| Riwayat tidak dapat dihapus secara fisik | FK `ON DELETE RESTRICT` pada `pengajuan`, `peminjaman`, dan `denda`; penghapusan denda memakai status `dihapuskan` beserta `alasan_hapus` | log peminjaman dan denda bersifat permanen |
 | Member dengan riwayat tidak dapat dihapus | FK `pengajuan.id_member` dengan `ON DELETE RESTRICT`; member tersebut di-ban | sesuai aturan akun |
 | Kategori yang masih dipakai tidak dapat dihapus | FK `buku.id_kategori` dengan `ON DELETE RESTRICT` | UC-15 alur alternatif 2b |
 | Buku yang memiliki riwayat tidak dihapus | FK `peminjaman.id_buku` dengan `ON DELETE RESTRICT`; buku diarsipkan (`diarsipkan = 1`) sehingga tidak tampil di katalog | riwayat tetap utuh |
@@ -203,10 +210,10 @@ Berkas `database/database.sql` membuat database, seluruh tabel, dan data awal be
 | Data | Isi | Keterangan |
 |---|---|---|
 | Akun petugas awal | username `admin` | wajib mengganti password pada login pertama (`wajib_ganti_password = 1`) |
-| Akun member contoh | `rina`, `budi`, `sari`, `dimas` | untuk demo dan pengujian; di-ban sebelum aplikasi digunakan secara nyata |
+| Akun member contoh | `rina`, `budi`, `sari`, `dimas` | `rina` dan `budi` memiliki email contoh untuk pengujian reset password via Resend, sedangkan `sari` dan `dimas` tanpa email |
 | Kategori | Novel, Sastra Indonesia, Pengembangan Diri, Teknologi | kategori Teknologi sengaja dibiarkan kosong untuk demo penghapusan kategori |
 | Buku | 10 judul | stok tersedia sudah disesuaikan dengan peminjaman yang masih aktif |
-| Riwayat | 9 pengajuan, 11 peminjaman, 4 denda (Oktober–November 2026) | mencakup pengembalian tepat waktu, terlambat, buku hilang, pembatalan, perpanjangan, dan pengajuan yang menunggu diproses. Member `sari` memiliki skor 45 untuk demo tanda peringatan skor di bawah 50 |
+| Riwayat | 9 pengajuan, 11 peminjaman, 4 denda | transaksi aktif menggunakan tanggal relatif terhadap `CURDATE()` agar pada hari demonstrasi selalu terdapat antrean pengambilan hari ini (`PJ-7415`), antrean rencana pengembalian hari ini, pinjaman H-1 jatuh tempo (label kuning), dan pinjaman terlambat (label merah). Member `sari` memiliki skor 45 untuk demo tanda peringatan skor di bawah 50 |
 
 Password akun contoh dicatat pada komentar di bagian atas data awal dalam `database/database.sql`.
 

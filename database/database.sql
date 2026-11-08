@@ -17,16 +17,20 @@ CREATE TABLE pengguna (
   id_pengguna          INT UNSIGNED     NOT NULL AUTO_INCREMENT,
   username             VARCHAR(30)      NOT NULL,
   no_hp                VARCHAR(15)      NOT NULL,
+  email                VARCHAR(100)     NULL DEFAULT NULL COMMENT 'opsional, untuk reset password mandiri via email',
   password             VARCHAR(255)     NOT NULL COMMENT 'hash bcrypt',
   role                 ENUM('member','petugas') NOT NULL DEFAULT 'member',
   skor                 TINYINT UNSIGNED NOT NULL DEFAULT 100 COMMENT 'skor kredit 0-150, hanya dipakai member',
   hp_terverifikasi     TINYINT(1)       NOT NULL DEFAULT 0,
   wajib_ganti_password TINYINT(1)       NOT NULL DEFAULT 0 COMMENT '1 = sedang memakai password sementara',
+  token_reset          VARCHAR(64)      NULL DEFAULT NULL COMMENT 'hash token reset password via email',
+  reset_kedaluwarsa    DATETIME         NULL DEFAULT NULL COMMENT 'batas waktu token reset password',
   status               ENUM('aktif','diban','nonaktif') NOT NULL DEFAULT 'aktif',
   dibuat_pada          DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
   diubah_pada          DATETIME         NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id_pengguna),
   UNIQUE KEY uq_pengguna_username (username),
+  UNIQUE KEY uq_pengguna_email (email),
   CONSTRAINT ck_pengguna_skor CHECK (skor <= 150)
 ) ENGINE=InnoDB;
 
@@ -111,12 +115,14 @@ CREATE TABLE peminjaman (
   tanggal_pinjam      DATE             NULL,
   jatuh_tempo         DATE             NULL,
   jumlah_perpanjangan TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  rencana_kembali     DATE             NULL DEFAULT NULL COMMENT 'tanggal rencana pengembalian yang diajukan member via aplikasi',
   tanggal_kembali     DATE             NULL,
   kondisi             ENUM('baik','rusak','hilang') NULL,
   perubahan_skor      TINYINT          NULL COMMENT 'perubahan skor kredit saat pengembalian, contoh -5',
   PRIMARY KEY (id_peminjaman),
   UNIQUE KEY uq_peminjaman_pengajuan_buku (id_pengajuan, id_buku),
   KEY idx_peminjaman_jatuh_tempo (status, jatuh_tempo),
+  KEY idx_peminjaman_rencana_kembali (status, rencana_kembali),
   CONSTRAINT fk_peminjaman_pengajuan FOREIGN KEY (id_pengajuan)
     REFERENCES pengajuan (id_pengajuan) ON UPDATE CASCADE ON DELETE RESTRICT,
   CONSTRAINT fk_peminjaman_buku FOREIGN KEY (id_buku)
@@ -132,7 +138,8 @@ CREATE TABLE denda (
   id_peminjaman INT UNSIGNED NOT NULL,
   jenis         ENUM('telat','rusak','hilang') NOT NULL,
   nominal       INT UNSIGNED NOT NULL COMMENT 'rupiah',
-  status        ENUM('belum_lunas','lunas') NOT NULL DEFAULT 'belum_lunas',
+  status        ENUM('belum_lunas','lunas','dihapuskan') NOT NULL DEFAULT 'belum_lunas',
+  alasan_hapus  VARCHAR(255) NULL DEFAULT NULL COMMENT 'wajib diisi apabila status dihapuskan',
   dibuat_pada   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   dibayar_pada  DATETIME     NULL,
   PRIMARY KEY (id_denda),
@@ -150,12 +157,12 @@ CREATE TABLE denda (
 --   rina, budi, sari, dimas / member123  (member)
 -- =====================================================================
 
-INSERT INTO pengguna (id_pengguna, username, no_hp, password, role, skor, hp_terverifikasi, wajib_ganti_password, status, dibuat_pada) VALUES
-(1, 'admin', '081200000001', '$2y$12$iR9HHGKxW9JZdLF5dDK7/uVvE1ucUbhNXVCJROJcl7tkma70Nig/2', 'petugas', 100, 1, 1, 'aktif', '2026-09-28 08:00:00'),
-(2, 'rina',  '081234560001', '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member', 105, 1, 0, 'aktif', '2026-10-03 19:12:00'),
-(3, 'budi',  '081234560002', '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member',  95, 1, 0, 'aktif', '2026-10-05 16:40:00'),
-(4, 'sari',  '081234560003', '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member',  45, 1, 0, 'aktif', '2026-09-30 10:05:00'),
-(5, 'dimas', '081234560004', '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member', 100, 0, 0, 'aktif', '2026-11-01 20:31:00');
+INSERT INTO pengguna (id_pengguna, username, no_hp, email, password, role, skor, hp_terverifikasi, wajib_ganti_password, status, dibuat_pada) VALUES
+(1, 'admin', '081200000001', 'admin@ganiworks.my.id', '$2y$12$iR9HHGKxW9JZdLF5dDK7/uVvE1ucUbhNXVCJROJcl7tkma70Nig/2', 'petugas', 100, 1, 1, 'aktif', '2026-09-28 08:00:00'),
+(2, 'rina',  '081234560001', 'rina@example.com',      '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member', 105, 1, 0, 'aktif', '2026-10-03 19:12:00'),
+(3, 'budi',  '081234560002', 'budi@example.com',      '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member',  95, 1, 0, 'aktif', '2026-10-05 16:40:00'),
+(4, 'sari',  '081234560003', NULL,                    '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member',  45, 1, 0, 'aktif', '2026-09-30 10:05:00'),
+(5, 'dimas', '081234560004', NULL,                    '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member', 100, 0, 0, 'aktif', '2026-11-01 20:31:00');
 
 INSERT INTO kategori (id_kategori, nama_kategori) VALUES
 (1, 'Novel'),
@@ -179,7 +186,7 @@ INSERT INTO buku (id_buku, id_kategori, judul, penulis, penerbit, tahun_terbit, 
 INSERT INTO keranjang (id_pengguna, id_buku, ditambahkan_pada) VALUES
 (2, 4, '2026-11-02 21:10:00');
 
--- Riwayat contoh Oktober-November 2026. Semua diproses oleh petugas id 1.
+-- Riwayat contoh Oktober-November 2026. Transaksi aktif (7, 8, 9) menggunakan tanggal relatif terhadap CURDATE() agar selalu relevan saat demo.
 INSERT INTO pengajuan (id_pengajuan, kode_pengajuan, id_member, tanggal_ambil, status, alasan_tolak, id_petugas, diajukan_pada, diproses_pada) VALUES
 (1, 'PJ-3301', 4, '2026-10-02', 'disetujui',  NULL, 1,    '2026-10-01 18:20:00', '2026-10-02 10:05:00'),
 (2, 'PJ-1042', 2, '2026-10-06', 'disetujui',  NULL, 1,    '2026-10-05 20:02:00', '2026-10-06 13:41:00'),
@@ -187,25 +194,25 @@ INSERT INTO pengajuan (id_pengajuan, kode_pengajuan, id_member, tanggal_ambil, s
 (4, 'PJ-3456', 4, '2026-10-13', 'disetujui',  NULL, 1,    '2026-10-12 17:48:00', '2026-10-13 11:22:00'),
 (5, 'PJ-8001', 2, '2026-10-21', 'dibatalkan', NULL, NULL, '2026-10-20 16:05:00', '2026-10-20 21:37:00'),
 (6, 'PJ-3990', 4, '2026-10-22', 'disetujui',  NULL, 1,    '2026-10-21 19:50:00', '2026-10-22 14:10:00'),
-(7, 'PJ-6033', 2, '2026-10-27', 'disetujui',  NULL, 1,    '2026-10-26 20:44:00', '2026-10-27 10:12:00'),
-(8, 'PJ-5120', 3, '2026-10-31', 'disetujui',  NULL, 1,    '2026-10-30 18:03:00', '2026-10-31 09:47:00'),
-(9, 'PJ-7415', 5, '2026-11-04', 'diajukan',   NULL, NULL, '2026-11-02 20:55:00', NULL);
+(7, 'PJ-6033', 2, DATE_SUB(CURDATE(), INTERVAL 11 DAY), 'disetujui', NULL, 1, DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_SUB(NOW(), INTERVAL 11 DAY)),
+(8, 'PJ-5120', 3, DATE_SUB(CURDATE(), INTERVAL 9 DAY),  'disetujui', NULL, 1, DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(9, 'PJ-7415', 5, CURDATE(),                            'diajukan',  NULL, NULL, DATE_SUB(NOW(), INTERVAL 1 DAY), NULL);
 
-INSERT INTO peminjaman (id_peminjaman, id_pengajuan, id_buku, status, tanggal_pinjam, jatuh_tempo, jumlah_perpanjangan, tanggal_kembali, kondisi, perubahan_skor) VALUES
-(1,  1, 6,  'dikembalikan', '2026-10-02', '2026-10-09', 0, '2026-10-08', 'hilang', -25),
-(2,  2, 1,  'dikembalikan', '2026-10-06', '2026-10-13', 0, '2026-10-12', 'baik',     5),
-(3,  3, 8,  'dikembalikan', '2026-10-08', '2026-10-15', 0, '2026-10-17', 'baik',    -5),
-(4,  4, 3,  'dikembalikan', '2026-10-13', '2026-10-20', 0, '2026-10-19', 'hilang', -25),
-(5,  5, 7,  'batal',        NULL,         NULL,         0, NULL,         NULL,       NULL),
-(6,  6, 4,  'dikembalikan', '2026-10-22', '2026-10-29', 0, '2026-10-30', 'baik',    -5),
-(7,  7, 9,  'dipinjam',     '2026-10-27', '2026-11-07', 1, NULL,         NULL,       NULL),
-(8,  8, 2,  'dipinjam',     '2026-10-31', '2026-11-07', 0, NULL,         NULL,       NULL),
-(9,  8, 5,  'dipinjam',     '2026-10-31', '2026-11-07', 0, NULL,         NULL,       NULL),
-(10, 9, 1,  'diajukan',     NULL,         NULL,         0, NULL,         NULL,       NULL),
-(11, 9, 10, 'diajukan',     NULL,         NULL,         0, NULL,         NULL,       NULL);
+INSERT INTO peminjaman (id_peminjaman, id_pengajuan, id_buku, status, tanggal_pinjam, jatuh_tempo, jumlah_perpanjangan, rencana_kembali, tanggal_kembali, kondisi, perubahan_skor) VALUES
+(1,  1, 6,  'dikembalikan', '2026-10-02', '2026-10-09', 0, NULL,      '2026-10-08', 'hilang', -25),
+(2,  2, 1,  'dikembalikan', '2026-10-06', '2026-10-13', 0, NULL,      '2026-10-12', 'baik',     5),
+(3,  3, 8,  'dikembalikan', '2026-10-08', '2026-10-15', 0, NULL,      '2026-10-17', 'baik',    -5),
+(4,  4, 3,  'dikembalikan', '2026-10-13', '2026-10-20', 0, NULL,      '2026-10-19', 'hilang', -25),
+(5,  5, 7,  'batal',        NULL,         NULL,         0, NULL,      NULL,         NULL,       NULL),
+(6,  6, 4,  'dikembalikan', '2026-10-22', '2026-10-29', 0, NULL,      '2026-10-30', 'baik',    -5),
+(7,  7, 9,  'dipinjam',     DATE_SUB(CURDATE(), INTERVAL 11 DAY), DATE_ADD(CURDATE(), INTERVAL 1 DAY), 1, CURDATE(), NULL, NULL, NULL),
+(8,  8, 2,  'dipinjam',     DATE_SUB(CURDATE(), INTERVAL 9 DAY),  DATE_SUB(CURDATE(), INTERVAL 2 DAY), 0, NULL,      NULL, NULL, NULL),
+(9,  8, 5,  'dipinjam',     DATE_SUB(CURDATE(), INTERVAL 9 DAY),  DATE_SUB(CURDATE(), INTERVAL 2 DAY), 0, NULL,      NULL, NULL, NULL),
+(10, 9, 1,  'diajukan',     NULL,         NULL,         0, NULL,      NULL,         NULL,       NULL),
+(11, 9, 10, 'diajukan',     NULL,         NULL,         0, NULL,      NULL,         NULL,       NULL);
 
-INSERT INTO denda (id_denda, id_peminjaman, jenis, nominal, status, dibuat_pada, dibayar_pada) VALUES
-(1, 1, 'hilang', 89000, 'belum_lunas', '2026-10-08 14:20:00', NULL),
-(2, 3, 'telat',   1000, 'lunas',       '2026-10-17 10:15:00', '2026-10-17 10:16:00'),
-(3, 4, 'hilang', 79000, 'lunas',       '2026-10-19 13:05:00', '2026-10-19 13:07:00'),
-(4, 6, 'telat',    500, 'belum_lunas', '2026-10-30 11:48:00', NULL);
+INSERT INTO denda (id_denda, id_peminjaman, jenis, nominal, status, alasan_hapus, dibuat_pada, dibayar_pada) VALUES
+(1, 1, 'hilang', 89000, 'belum_lunas', NULL, '2026-10-08 14:20:00', NULL),
+(2, 3, 'telat',   1000, 'lunas',       NULL, '2026-10-17 10:15:00', '2026-10-17 10:16:00'),
+(3, 4, 'hilang', 79000, 'lunas',       NULL, '2026-10-19 13:05:00', '2026-10-19 13:07:00'),
+(4, 6, 'telat',    500, 'belum_lunas', NULL, '2026-10-30 11:48:00', NULL);
