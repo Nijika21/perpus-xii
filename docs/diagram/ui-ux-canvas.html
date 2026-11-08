@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanvas Desain UI/UX — Aplikasi Perpustakaan Umum</title>
+<style>
+  :root {
+    --canvas-bg: #E8E0D5;
+    --canvas-grid: #D8CEC0;
+    --paper-bg: #F8F4EC;
+    --card-bg: #FFFFFF;
+    --latte-bg: #EFE7DA;
+    --latte-hover: #E4D9C8;
+    --choco-primary: #5C3D2E;
+    --choco-dark: #3E271D;
+    --choco-soft: #EDE3D7;
+    --border-soft: #E2D7C7;
+    --border-input: #CFC1B0;
+    --text-main: #261C15;
+    --text-muted: #66584E;
+    --text-light: #8C7D70;
+    --green-bg: #E6F3EC;
+    --green-text: #2D5A43;
+    --amber-bg: #FDF1DC;
+    --amber-text: #945610;
+    --red-bg: #FCEAEA;
+    --red-text: #9E2A2B;
+    --line-member: #5C3D2E;
+    --line-auth: #4E3B30;
+    --line-petugas: #2D5A43;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Plus Jakarta Sans", Roboto, sans-serif;
+    background-color: var(--canvas-bg);
+    background-image: radial-gradient(var(--canvas-grid) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    color: var(--text-main);
+    overflow: auto;
+    user-select: none;
+  }
+
+  /* Floating Controls (Hidden when capturing screenshot) */
+  .canvas-toolbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9999;
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 8px 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(45, 36, 30, 0.12);
+    border: 1px solid var(--border-soft);
+    align-items: center;
+  }
+  .canvas-toolbar button {
+    background: var(--latte-bg);
+    color: var(--text-main);
+    border: none;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .canvas-toolbar button:hover { background: var(--latte-hover); }
+  .canvas-toolbar button.primary { background: var(--choco-primary); color: #fff; }
+  .canvas-toolbar .sep { width: 1px; height: 20px; background: var(--border-soft); }
+
+  @media print { .canvas-toolbar { display: none !important; } }
+  body.screenshot-mode .canvas-toolbar { display: none !important; }
+
+  /* Master Canvas Surface */
+  #board-wrapper {
+    transform-origin: 0 0;
+    transition: transform 0.12s ease-out;
+  }
+  #board {
+    position: relative;
+    width: 5600px;
+    height: 3650px;
+  }
+
+  /* Board Banner Header */
+  .board-banner {
+    position: absolute;
+    left: 1920px;
+    top: 28px;
+    width: 1760px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px 32px;
+    box-shadow: 0 4px 20px rgba(45, 36, 30, 0.06);
+    border: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .board-banner h1 { font-size: 22px; color: var(--text-main); font-weight: 700; letter-spacing: -0.01em; }
+  .board-banner p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .legend-pills { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .legend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper-bg);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    border: 1px solid var(--border-soft);
+  }
+  .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  /* Zone Containers */
+  .zone-box {
+    position: absolute;
+    border-radius: 20px;
+    border: 2px dashed rgba(124, 92, 67, 0.25);
+    background: rgba(250, 246, 240, 0.42);
+    pointer-events: none;
+  }
+  .zone-label {
+    position: absolute;
+    top: -16px;
+    left: 28px;
+    background: var(--choco-primary);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .zone-label.petugas { background: #4A665B; }
+  .zone-label.auth { background: #6B5B4D; }
+
+  /* Screen Node Wrapper */
+  .screen-node {
+    position: absolute;
+    background: var(--paper-bg);
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(45, 36, 30, 0.08);
+    border: 1px solid #DFD5C8;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .screen-node.mobile { width: 340px; }
+  .screen-node.modal-node { width: 320px; background: var(--card-bg); border: 2px solid var(--choco-primary); }
+  .screen-node.desktop { width: 680px; }
+  .screen-node.desktop-modal { width: 420px; background: var(--card-bg); border: 2px solid #4A665B; }
+
+  .node-caption {
+    background: #3A2E26;
+    color: #FAF6F0;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .node-caption.petugas-cap { background: #354B42; }
+  .node-caption.modal-cap { background: var(--choco-primary); }
+  .node-caption .fr-tag {
+    background: rgba(255,255,255,0.16);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  /* Inside App Screen Styling — Warm Book Paper & Light Chocolate */
+  .app-topbar {
+    background: var(--choco-primary);
+    color: #FFFFFF;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .app-topbar .brand { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .app-topbar .top-actions { display: flex; gap: 6px; align-items: center; font-size: 11px; }
+  .top-pill {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .top-pill.solid { background: #FFFFFF; color: var(--choco-primary); }
+
+  .app-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+  /* Reusable UI Components */
+  .search-bar {
+    background: var(--latte-bg);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cat-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip {
+    background: var(--latte-bg);
+    color: var(--text-muted);
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .chip.active { background: var(--choco-primary); color: #fff; }
+
+  .sec-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-title span { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+
+  .surface-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 6px rgba(45, 36, 30, 0.04);
+    border: 1px solid var(--border-soft);
+  }
+  .latte-box {
+    background: var(--latte-bg);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 10.5px;
+    color: var(--text-main);
+    line-height: 1.45;
+  }
+
+  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .book-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 8px;
+    border: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .book-cover {
+    height: 62px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #D9C8B8, #BFA68F);
+    color: #3D2D20;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 6px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .book-cover.c2 { background: linear-gradient(135deg, #C7D3C0, #9FB396); color: #243521; }
+  .book-cover.c3 { background: linear-gradient(135deg, #DFC3B4, #C29882); color: #3E2419; }
+  .book-cover.c4 { background: linear-gradient(135deg, #CBD2DC, #9FAAB8); color: #222B38; }
+
+  .book-title { font-size: 11px; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+  .book-author { font-size: 9.5px; color: var(--text-muted); }
+
+  /* Status Badges */
+  .badge {
+    display: inline-block;
+    padding: 2.5px 7px;
+    border-radius: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+  .badge.green { background: var(--green-bg); color: var(--green-text); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge.red { background: var(--red-bg); color: var(--red-text); }
+  .badge.neutral { background: var(--latte-bg); color: var(--text-muted); }
+
+  /* Buttons (Clear Affordance, Soft Rounded 9px) */
+  .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    border: none;
+    text-align: center;
+    gap: 5px;
+  }
+  .btn.primary { background: var(--choco-primary); color: #FFFFFF; box-shadow: 0 2px 4px rgba(124, 92, 67, 0.2); }
+  .btn.secondary { background: var(--latte-bg); color: var(--choco-dark); border: 1px solid var(--border-input); }
+  .btn.danger { background: var(--red-bg); color: var(--red-text); border: 1px solid #F3C5C5; }
+  .btn.success { background: var(--green-text); color: #FFFFFF; }
+  .btn.sm { padding: 5px 9px; font-size: 10px; border-radius: 7px; }
+  .btn-row { display: flex; gap: 7px; }
+  .btn-row > .btn { flex: 1; }
+
+  /* Form Controls */
+  .field { display: flex; flex-direction: column; gap: 3px; }
+  .field label { font-size: 10px; font-weight: 600; color: var(--text-main); }
+  .field .input {
+    background: #FFFFFF;
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 10.5px;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Bottom Navigation Bar (Member Mobile) */
+  .bottom-nav {
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-soft);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 9.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .bottom-nav .nav-item.active {
+    color: var(--choco-primary);
+    font-weight: 700;
+    background: var(--choco-soft);
+    border-radius: 7px;
+    padding: 3px 0;
+  }
+
+  /* Sticky Bottom Action Bar (Book Detail) */
+  .sticky-action-bar {
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-soft);
+    padding: 9px 12px;
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Desktop Petugas Layout */
+  .desktop-shell {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    min-height: 360px;
+    flex: 1;
+  }
+  .desktop-sidebar {
+    background: #F3ECE3;
+    border-right: 1px solid var(--border-soft);
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .side-brand {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--choco-dark);
+    padding: 4px 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 8px;
+  }
+  .side-menu { display: flex; flex-direction: column; gap: 3px; }
+  .side-item {
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .side-item.active { background: var(--choco-primary); color: #FFFFFF; }
+  .side-logout {
+    background: var(--red-bg);
+    color: var(--red-text);
+    padding: 7px 9px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #F3C5C5;
+  }
+  .desktop-main {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--paper-bg);
+  }
+  .desktop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .desktop-header h3 { font-size: 14px; font-weight: 700; color: var(--text-main); }
+
+  /* Data Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    font-size: 10px;
+  }
+  .data-table th {
+    background: var(--latte-bg);
+    color: var(--text-main);
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  .data-table td {
+    padding: 7px 9px;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-main);
+    vertical-align: middle;
+  }
+
+  /* Stat Cards Row */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .stat-card .lbl { font-size: 9.5px; color: var(--text-muted); font-weight: 600; }
+  .stat-card .val { font-size: 18px; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+
+  /* Orthogonal Connector SVG Layer */
+  #connectors-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5600px;
+    height: 3650px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .screen-node { z-index: 5; }
+  .flow-label {
+    position: absolute;
+    z-index: 8;
+    background: #FFFFFF;
+    color: var(--text-main);
+    border: 1.5px solid var(--choco-primary);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(45, 36, 30, 0.08);
+  }
+  .flow-label.petugas-lbl { border-color: #4A665B; color: #2D4239; }
+</style>
+</head>
+<body>
+
+<div class="canvas-toolbar">
+  <span style="font-size:12px;font-weight:700;color:var(--choco-dark);">Kanvas UI/UX Final</span>
+  <div class="sep"></div>
+  <button onclick="setZoom(0.45)">Fit Semua</button>
+  <button onclick="setZoom(0.75)">75%</button>
+  <button class="primary" onclick="setZoom(1)">100%</button>
+  <div class="sep"></div>
+  <button onclick="jumpTo(2050, 950)">Tengah: Katalog & Login</button>
+  <button onclick="jumpTo(60, 1180)">Kiri: Member (HP)</button>
+  <button onclick="jumpTo(2850, 180)">Kanan: Petugas (Monitor)</button>
+</div>
+
+<div id="board-wrapper">
+<div id="board">
+
+  <!-- BANNER HEADER KANVAS -->
+  <div class="board-banner">
+    <div>
+      <h1>Peta Desain UI/UX Final — Aplikasi Perpustakaan Umum</h1>
+      <p>Gaya Ruang Baca Perpustakaan (Kertas Buku #F8F4EC & Cokelat Sampul Buku #5C3D2E) • UX Fungsional (Jakob's Law, Clear Signifiers, Dialog Konfirmasi) • Alur Siku-Siku 90°</p>
+    </div>
+    <div class="legend-pills">
+      <div class="legend-pill"><span class="swatch" style="background:#F8F4EC;border:1px solid #C5B8A8;"></span>Kertas Buku #F8F4EC</div>
+      <div class="legend-pill"><span class="swatch" style="background:#5C3D2E;"></span>Cokelat Sampul Buku #5C3D2E</div>
+      <div class="legend-pill"><span class="swatch" style="background:#2D5A43;"></span>Hijau: Dipinjam / Tersedia</div>
+      <div class="legend-pill"><span class="swatch" style="background:#945610;"></span>Kuning: Jatuh Tempo H-1</div>
+      <div class="legend-pill"><span class="swatch" style="background:#9E2A2B;"></span>Merah: Terlambat / Denda</div>
+    </div>
+  </div>
+
+  <!-- ZONES -->
+  <div class="zone-box" style="left:1620px; top:140px; width:1280px; height:960px;">
+    <div class="zone-label auth">CABANG ATAS: AUTENTIKASI, PEMULIHAN PASSWORD & ATURAN LAYANAN</div>
+  </div>
+
+  <div class="zone-box" style="left:40px; top:1160px; width:1960px; height:1860px;">
+    <div class="zone-label">CABANG KIRI: ALUR MEMBER — MOBILE FIRST (LEBAR 360px) + DIALOG KONFIRMASI</div>
+  </div>
+
+  <div class="zone-box" style="left:2960px; top:140px; width:2580px; height:3420px;">
+    <div class="zone-label petugas">CABANG KANAN: ALUR PETUGAS — LAYAR MONITOR DESKTOP + DIALOG AKSI</div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- ROOT TENGAH: [01] KATALOG PUBLIK (TANPA LOGIN)                      -->
+  <!-- =================================================================== -->
+  <div class="screen-node mobile" id="s01" style="left:2150px; top:1220px; border:3px solid var(--choco-primary);">
+    <div class="node-caption">
+      <span>[01] Katalog Buku Publik (Titik Awal)</span>
+      <span class="fr-tag">FR-06, FR-07 • UC-05</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">Perpustakaan Umum</div>
+      <div class="top-actions">
+        <span class="top-pill">Aturan & Jam</span>
+        <span class="top-pill solid">Masuk</span>
+      </div>
+    </div>
+    <div class="app-body">
+      <div class="latte-box" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Buka Senin–Sabtu (09.00–15.00 WIB)</span>
+        <span class="badge green">Buka</span>
+      </div>
+      <div class="search-bar">
+        <span>Cari judul buku atau nama penulis...</span>
+        <span style="font-weight:700;color:var(--choco-primary);">Cari</span>
+      </div>
+      <div class="cat-chips">
+        <span class="chip active">Semua</span>
+        <span class="chip">Novel</span>
+        <span class="chip">Sastra</span>
+        <span class="chip">Pengembangan Diri</span>
+      </div>
+      <div class="sec-title">Buku Populer & Terbaru <span>10 Judul</span></div>
+      <div class="book-grid">
+        <div class="book-card">
+          <div class="book-cover">Laskar Pelangi</div>
+          <div class="book-title">Laskar Pelangi</div>
+          <div class="book-author">Andrea Hirata • Novel</div>
+          <span class="badge green">Tersedia 2 buku</span>
+        </div>
+        <div class="book-card">
+          <div class="book-cover c2">Filosofi Teras</div>
+          <div class="book-title">Filosofi Teras</div>
+          <div class="book-author">Henry Manampiring</div>
+          <span class="badge green">Tersedia 3 buku</span>
+        </div>
+        <div class="book-card">
+          <div class="book-cover c3">Laut Bercerita</div>
+          <div class="book-title">Laut Bercerita</div>
+          <div class="book-author">Leila S. Chudori</div>
+          <span class="badge green">Tersedia 1 buku</span>
+        </div>
+        <div class="book-card">
+          <div class="book-cover c4">Ronggeng Dukuh</div>
+          <div class="book-title">Ronggeng Dukuh P.</div>
+          <div class="book-author">Ahmad Tohari</div>
+          <span class="badge red">Stok Habis (0)</span>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active">Katalog</div>
+      <div class="nav-item">Daftar Pinjam</div>
+      <div class="nav-item">Pinjaman Saya</div>
+      <div class="nav-item">Masuk / Akun</div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- CABANG ATAS: [02] s.d. [06] AUTENTIKASI & INFO                      -->
+  <!-- =================================================================== -->
+
+  <!-- [02] Aturan & Jam Buka -->
+  <div class="screen-node mobile" id="s02" style="left:1660px; top:620px;">
+    <div class="node-caption">
+      <span>[02] Halaman Aturan & Jam Buka</span>
+      <span class="fr-tag">FR-06 • Publik</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Aturan & Jam Layanan</div>
+    </div>
+    <div class="app-body">
+      <div class="surface-card">
+        <div class="sec-title" style="margin-bottom:4px;">Jam Operasional Perpustakaan</div>
+        <p style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">
+          • <b>Senin – Sabtu:</b> 09.00 – 15.00 WIB<br>
+          • <b>Minggu:</b> Tutup (Jatuh tempo otomatis digeser ke Senin)
+        </p>
+      </div>
+      <div class="surface-card">
+        <div class="sec-title" style="margin-bottom:4px;">Aturan Peminjaman & Pengembalian</div>
+        <p style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">
+          • Kuota normal <b>3 buku</b> (atau <b>1 buku</b> jika skor kredit &lt; 50).<br>
+          • Pilih tanggal ambil maks. 3 hari buka ke depan.<br>
+          • Lama pinjam <b>7 hari</b>, bisa diperpanjang <b>2× @1–7 hari</b> lewat aplikasi.<br>
+          • Bisa jadwalkan tanggal kembali lewat aplikasi agar masuk antrean petugas.<br>
+          • Denda telat <b>Rp500/hari buka/buku</b> (Minggu tidak dihitung).
+        </p>
+      </div>
+      <div class="latte-box">
+        <b>Lupa Password?</b> Jika akun memiliki email, reset mandiri lewat menu Lupa Password. Jika tanpa email, silakan datang ke meja petugas.
+      </div>
+    </div>
+  </div>
+
+  <!-- [03] Login Satu Halaman -->
+  <div class="screen-node mobile" id="s03" style="left:2150px; top:620px;">
+    <div class="node-caption">
+      <span>[03] Halaman Login (Member & Petugas)</span>
+      <span class="fr-tag">FR-01 • UC-02</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Masuk ke Akun</div>
+      <span class="top-pill">Aturan</span>
+    </div>
+    <div class="app-body">
+      <div class="latte-box">
+        Satu halaman masuk untuk <b>Member</b> maupun <b>Petugas</b>. Sistem otomatis mengarahkan sesuai peran akun Anda.
+      </div>
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="field">
+          <label>Username</label>
+          <div class="input"><span>rina</span></div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="input"><span>•••••••••</span><span style="color:var(--choco-primary);font-weight:700;">Lihat</span></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <span style="font-size:10px;color:var(--choco-primary);font-weight:700;">Lupa password?</span>
+        </div>
+        <div class="btn primary">Masuk Sekarang</div>
+      </div>
+      <div class="surface-card" style="text-align:center;font-size:10.5px;">
+        Belum punya akun member? <b style="color:var(--choco-primary);">Daftar Akun Baru</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- [04] Daftar Akun Member -->
+  <div class="screen-node mobile" id="s04" style="left:1660px; top:190px;">
+    <div class="node-caption">
+      <span>[04] Halaman Daftar Akun Member</span>
+      <span class="fr-tag">FR-05 • UC-01</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Pendaftaran Member</div>
+    </div>
+    <div class="app-body">
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="field">
+          <label>Username (Unik, dipakai sebagai nama)</label>
+          <div class="input"><span>dimas_baca</span></div>
+        </div>
+        <div class="field">
+          <label>Nomor HP Aktif (Wajib)</label>
+          <div class="input"><span>081234560004</span></div>
+        </div>
+        <div class="field">
+          <label>Email <span style="color:var(--text-muted);font-weight:400;">(Opsional — untuk reset password mandiri)</span></label>
+          <div class="input"><span>dimas@example.com</span></div>
+        </div>
+        <div class="field">
+          <label>Password (Min. 8 karakter)</label>
+          <div class="input"><span>••••••••</span><span>Lihat</span></div>
+        </div>
+        <div class="field">
+          <label>Konfirmasi Password</label>
+          <div class="input"><span>••••••••</span><span>Lihat</span></div>
+        </div>
+        <div class="btn primary" style="margin-top:4px;">Daftar Akun</div>
+      </div>
+      <div class="latte-box">
+        Nomor HP akan dicocokkan satu kali oleh petugas saat Anda pertama kali mengambil buku di perpustakaan.
+      </div>
+    </div>
+  </div>
+
+  <!-- [05] Lupa Password (Resend + Info Petugas) -->
+  <div class="screen-node mobile" id="s05" style="left:2150px; top:190px;">
+    <div class="node-caption">
+      <span>[05] Lupa Password (Via Resend / Petugas)</span>
+      <span class="fr-tag">FR-01 • AD-06</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Pemulihan Password</div>
+    </div>
+    <div class="app-body">
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="sec-title">1. Reset Mandiri via Email</div>
+        <p style="font-size:10px;color:var(--text-muted);">Bagi akun yang mendaftarkan alamat email, masukkan email Anda untuk menerima tautan reset (berlaku 30 menit):</p>
+        <div class="field">
+          <label>Alamat Email Terdaftar</label>
+          <div class="input"><span>rina@example.com</span></div>
+        </div>
+        <div class="btn primary">Kirim Tautan Reset ke Email</div>
+      </div>
+      <div class="latte-box">
+        <b>2. Tidak Mendaftarkan Email?</b><br>
+        Silakan datang langsung ke meja layanan perpustakaan. Petugas akan me-reset akun Anda dengan <b>password sementara</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- [05a] Form Password Baru (Dari Link Email Resend) -->
+  <div class="screen-node modal-node" id="s05a" style="left:2540px; top:190px;">
+    <div class="node-caption modal-cap">
+      <span>[05a] Buat Password Baru (Link Email)</span>
+      <span class="fr-tag">FR-01</span>
+    </div>
+    <div class="app-body">
+      <div class="latte-box">Tautan reset valid untuk akun <b>rina</b>. Silakan buat password baru Anda:</div>
+      <div class="field">
+        <label>Password Baru (Min. 8 karakter)</label>
+        <div class="input"><span>••••••••••</span><span>Lihat</span></div>
+      </div>
+      <div class="field">
+        <label>Ulangi Password Baru</label>
+        <div class="input"><span>••••••••••</span><span>Lihat</span></div>
+      </div>
+      <div class="btn primary">Simpan & Masuk</div>
+    </div>
+  </div>
+
+  <!-- [06] Wajib Ganti Password Sementara -->
+  <div class="screen-node mobile" id="s06" style="left:2540px; top:620px;">
+    <div class="node-caption">
+      <span>[06] Wajib Ganti Password Sementara</span>
+      <span class="fr-tag">FR-04 • UC-02 (3a)</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">Keamanan Akun</div>
+      <span class="top-pill">Keluar</span>
+    </div>
+    <div class="app-body">
+      <div class="latte-box" style="border-left:3px solid var(--amber-text);">
+        Anda masuk menggunakan <b>password sementara</b> dari petugas. Demi keamanan, buat password pribadi sebelum melanjutkan.
+      </div>
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="field">
+          <label>Password Baru (Min. 8 karakter)</label>
+          <div class="input"><span>••••••••••</span><span>Lihat</span></div>
+        </div>
+        <div class="field">
+          <label>Konfirmasi Password Baru</label>
+          <div class="input"><span>••••••••••</span><span>Lihat</span></div>
+        </div>
+        <div class="btn primary">Simpan Password Baru</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- CABANG KIRI: ALUR MEMBER (LAYAR HP 360px)                           -->
+  <!-- =================================================================== -->
+
+  <!-- [07] Detail Buku -->
+  <div class="screen-node mobile" id="s07" style="left:1560px; top:1220px;">
+    <div class="node-caption">
+      <span>[07] Halaman Detail Buku</span>
+      <span class="fr-tag">FR-06, FR-08, FR-09</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Detail Buku</div>
+      <span class="top-pill">Daftar Pinjam (1)</span>
+    </div>
+    <div class="app-body">
+      <div class="surface-card" style="display:flex;gap:12px;">
+        <div class="book-cover" style="width:84px;height:112px;flex-shrink:0;">Laskar Pelangi</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <span class="badge green" style="align-self:flex-start;">Tersedia 2 dari 3 Eksemplar</span>
+          <div style="font-size:13px;font-weight:800;">Laskar Pelangi</div>
+          <div style="font-size:10.5px;color:var(--text-muted);">Penulis: Andrea Hirata</div>
+          <div style="font-size:10px;color:var(--text-muted);">Bentang Pustaka • 2005</div>
+          <span class="chip" style="align-self:flex-start;margin-top:2px;">Kategori: Novel</span>
+        </div>
+      </div>
+      <div class="surface-card">
+        <div class="sec-title" style="margin-bottom:4px;">Sinopsis Buku</div>
+        <p style="font-size:10.5px;color:var(--text-muted);line-height:1.5;">
+          Kisah sepuluh anak di Belitung yang bersekolah di sekolah Muhammadiyah yang hampir ditutup, penuh semangat belajar dan persahabatan.
+        </p>
+      </div>
+      <div class="latte-box">
+        <b>Info Peminjaman:</b> Durasi pinjam 7 hari sejak diambil di perpustakaan. Dapat diperpanjang 2× lewat aplikasi.
+      </div>
+    </div>
+    <div class="sticky-action-bar">
+      <div class="btn secondary" style="flex:1;">+ Daftar Pinjam</div>
+      <div class="btn primary" style="flex:1.2;">Pinjam Sekarang</div>
+    </div>
+  </div>
+
+  <!-- [08] Daftar Pinjam (Keranjang) -->
+  <div class="screen-node mobile" id="s08" style="left:1080px; top:1220px;">
+    <div class="node-caption">
+      <span>[08] Daftar Pinjam (Keranjang Member)</span>
+      <span class="fr-tag">FR-08 • UC-06</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">Daftar Pinjam Saya</div>
+    </div>
+    <div class="app-body">
+      <div class="latte-box" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Sisa Kuota Anda: <b>2 buku lagi</b><br><small style="color:var(--text-muted);">Skor Kredit: 105 (Kuota maks. 3 buku, 1 sedang dipinjam)</small></span>
+      </div>
+      <div class="surface-card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;">1. Laskar Pelangi</div>
+          <div style="font-size:10px;color:var(--text-muted);">Andrea Hirata • <span style="color:var(--green-text);font-weight:600;">Stok tersedia (2)</span></div>
+        </div>
+        <span class="btn danger sm">Hapus</span>
+      </div>
+      <div class="surface-card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;">2. Hujan</div>
+          <div style="font-size:10px;color:var(--text-muted);">Tere Liye • <span style="color:var(--green-text);font-weight:600;">Stok tersedia (2)</span></div>
+        </div>
+        <span class="btn danger sm">Hapus</span>
+      </div>
+      <div style="font-size:10px;color:var(--text-muted);padding:0 4px;">
+        * Buku di daftar pinjam belum mengurangi stok sebelum diajukan.
+      </div>
+    </div>
+    <div class="sticky-action-bar">
+      <div class="btn primary" style="width:100%;">Lanjut Pilih Tanggal Ambil (2 Buku) →</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item">Katalog</div>
+      <div class="nav-item active">Daftar Pinjam</div>
+      <div class="nav-item">Pinjaman Saya</div>
+      <div class="nav-item">Profil</div>
+    </div>
+  </div>
+
+  <!-- [09] Konfirmasi Pengajuan & Pilih Tanggal Ambil -->
+  <div class="screen-node mobile" id="s09" style="left:600px; top:1220px;">
+    <div class="node-caption">
+      <span>[09] Konfirmasi & Pilih Tanggal Ambil</span>
+      <span class="fr-tag">FR-09 • UC-07</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Konfirmasi Pengajuan</div>
+    </div>
+    <div class="app-body">
+      <div class="surface-card">
+        <div class="sec-title" style="margin-bottom:6px;">Buku yang Akan Diajukan (2 Buku)</div>
+        <div style="font-size:10.5px;line-height:1.6;">
+          • <b>Laskar Pelangi</b> (Andrea Hirata)<br>
+          • <b>Hujan</b> (Tere Liye)
+        </div>
+      </div>
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:7px;">
+        <div class="sec-title">Pilih Tanggal Pengambilan Buku</div>
+        <p style="font-size:10px;color:var(--text-muted);">Hanya hari buka (Senin–Sabtu, maks. 3 hari buka ke depan). Datang bebas pukul 09.00–15.00 WIB:</p>
+        <div class="cat-chips">
+          <span class="chip active">Senin, 9 Nov (Besok)</span>
+          <span class="chip">Selasa, 10 Nov</span>
+          <span class="chip">Rabu, 11 Nov</span>
+        </div>
+      </div>
+      <div class="latte-box">
+        <b>Penting:</b> Stok buku langsung disisihkan untuk Anda. Apabila tidak diambil sampai pukul 15.00 WIB pada tanggal terpilih, pengajuan otomatis batal dan stok kembali.
+      </div>
+      <div class="btn-row">
+        <div class="btn secondary">Batal</div>
+        <div class="btn primary">Ajukan Pinjaman</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [09a] Dialog / Layar Kode Pengajuan -->
+  <div class="screen-node modal-node" id="s09a" style="left:120px; top:1220px;">
+    <div class="node-caption modal-cap">
+      <span>[09a] Pengajuan Berhasil (Kode Ambil)</span>
+      <span class="fr-tag">FR-09, FR-13</span>
+    </div>
+    <div class="app-body" style="text-align:center;padding:16px;">
+      <span class="badge green" style="align-self:center;">Pengajuan Disimpan • Stok Disisihkan</span>
+      <div style="font-size:12px;font-weight:700;margin-top:4px;">Kode Pengajuan Anda</div>
+      <div style="background:var(--latte-bg);border:2px dashed var(--choco-primary);border-radius:12px;padding:12px;font-size:24px;font-weight:800;letter-spacing:0.06em;color:var(--choco-dark);">
+        PJ-7415
+      </div>
+      <p style="font-size:10.5px;color:var(--text-muted);line-height:1.45;">
+        Tunjukkan kode <b>PJ-7415</b> atau sebutkan username <b>rina</b> di meja petugas pada:<br>
+        <b style="color:var(--text-main);">Senin, 9 Nov 2026 (09.00–15.00 WIB)</b>
+      </p>
+      <div class="btn primary" style="width:100%;margin-top:4px;">Lihat di Pinjaman Saya</div>
+    </div>
+  </div>
+
+  <!-- [10] Pinjaman Saya (Beranda Member) -->
+  <div class="screen-node mobile" id="s10" style="left:600px; top:1880px;">
+    <div class="node-caption">
+      <span>[10] Pinjaman Saya (Beranda Member)</span>
+      <span class="fr-tag">FR-11, FR-12, FR-13 • UC-10</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">Pinjaman & Status Saya</div>
+      <span class="top-pill">Skor: 105</span>
+    </div>
+    <div class="app-body">
+      <!-- Skor & Kuota Card -->
+      <div class="surface-card" style="display:flex;justify-content:space-between;align-items:center;background:var(--latte-bg);">
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);font-weight:600;">SKOR KREDIT & KUOTA</div>
+          <div style="font-size:12px;font-weight:800;">Skor 105 / 150 • Kuota Maks. 3 Buku</div>
+        </div>
+        <span class="badge green">Aktif: 1/3</span>
+      </div>
+
+      <!-- Pengingat Jatuh Tempo H-1 (FR-12) -->
+      <div class="surface-card" style="border-left:4px solid var(--amber-text);background:var(--amber-bg);">
+        <div style="font-size:10.5px;font-weight:700;color:var(--amber-text);">Pengingat Jatuh Tempo Besok (H-1)</div>
+        <div style="font-size:10px;color:var(--text-main);margin:3px 0 7px;">
+          Buku <b>Atomic Habits</b> jatuh tempo besok (9 Nov). Ingin perpanjang atau jadwalkan kembali?
+        </div>
+        <div class="btn-row">
+          <span class="btn secondary sm">Perpanjang (Sisa 1×)</span>
+          <span class="btn primary sm">Jadwalkan Kembali</span>
+        </div>
+      </div>
+
+      <!-- Pengajuan Menunggu Diambil -->
+      <div class="surface-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge amber">Menunggu Diambil</span>
+          <span style="font-size:12px;font-weight:800;color:var(--choco-dark);">Kode: PJ-7415</span>
+        </div>
+        <div style="font-size:11px;font-weight:700;margin-top:4px;">Laskar Pelangi, Hujan (2 Buku)</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-bottom:7px;">Ambil: Senin, 9 Nov 2026 sebelum 15.00 WIB</div>
+        <div class="btn danger sm" style="width:100%;">Batalkan Pengajuan</div>
+      </div>
+
+      <!-- Denda Belum Lunas Warning (jika ada) -->
+      <div class="surface-card" style="background:var(--red-bg);border-color:#F3C5C5;">
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--red-text);">
+          <span>Tunggakan Denda Belum Lunas</span>
+          <span>Rp500</span>
+        </div>
+        <div style="font-size:9.5px;color:var(--text-muted);margin-top:2px;">Lunasi di meja petugas agar dapat mengajukan pinjaman baru.</div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item">Katalog</div>
+      <div class="nav-item">Daftar Pinjam</div>
+      <div class="nav-item active">Pinjaman Saya</div>
+      <div class="nav-item">Profil</div>
+    </div>
+  </div>
+
+  <!-- Sub-modals for [10] Pinjaman Saya -->
+  <!-- [10a] Dialog Batalkan Pengajuan -->
+  <div class="screen-node modal-node" id="s10a" style="left:120px; top:2550px;">
+    <div class="node-caption modal-cap">
+      <span>[10a] Dialog Batalkan Pengajuan</span>
+      <span class="fr-tag">FR-10 • UC-08</span>
+    </div>
+    <div class="app-body">
+      <div style="font-size:12px;font-weight:700;">Batalkan Pengajuan PJ-7415?</div>
+      <p style="font-size:10.5px;color:var(--text-muted);line-height:1.45;">
+        Stok buku <b>Laskar Pelangi</b> dan <b>Hujan</b> akan dikembalikan ke katalog. Skor kredit Anda <b>tidak berkurang</b>.
+      </p>
+      <div class="btn-row">
+        <div class="btn secondary">Kembali</div>
+        <div class="btn danger">Ya, Batalkan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [10b] Dialog Perpanjang Pinjaman -->
+  <div class="screen-node modal-node" id="s10b" style="left:610px; top:2550px;">
+    <div class="node-caption modal-cap">
+      <span>[10b] Dialog Perpanjang Pinjaman</span>
+      <span class="fr-tag">FR-11 • UC-09</span>
+    </div>
+    <div class="app-body">
+      <div style="font-size:12px;font-weight:700;">Perpanjang: Atomic Habits</div>
+      <div class="latte-box">
+        Jatuh tempo saat ini: <b>Senin, 9 Nov 2026</b><br>
+        Sisa kuota perpanjangan: <b>1 kali lagi</b> (tanpa perlu persetujuan petugas).
+      </div>
+      <div class="field">
+        <label>Pilih Tambahan Hari (1–7 Hari dari Jatuh Tempo)</label>
+        <div class="input"><span>+ 7 Hari (Jatuh tempo baru: Senin, 16 Nov)</span><span>▼</span></div>
+      </div>
+      <div class="btn-row">
+        <div class="btn secondary">Batal</div>
+        <div class="btn primary">Simpan Perpanjangan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [10c] Dialog Jadwalkan Pengembalian via App -->
+  <div class="screen-node modal-node" id="s10c" style="left:1100px; top:2550px;">
+    <div class="node-caption modal-cap">
+      <span>[10c] Dialog Jadwalkan Pengembalian</span>
+      <span class="fr-tag">FR-11 • UC-09 (1a)</span>
+    </div>
+    <div class="app-body">
+      <div style="font-size:12px;font-weight:700;">Kembalikan: Atomic Habits</div>
+      <p style="font-size:10px;color:var(--text-muted);line-height:1.4;">
+        Pilih tanggal rencana Anda mengantar buku ke perpustakaan agar langsung masuk ke <b>Antrean Hari Ini</b> petugas:
+      </p>
+      <div class="cat-chips">
+        <span class="chip active">Senin, 9 Nov</span>
+        <span class="chip">Selasa, 10 Nov</span>
+        <span class="chip">Rabu, 11 Nov</span>
+      </div>
+      <div class="latte-box" style="font-size:9.5px;">
+        <b>Catatan:</b> Apabila hingga pukul 15.00 WIB pada tanggal tersebut buku belum diserahkan ke petugas, jadwal antrean ini otomatis hilang dan perhitungan denda tetap berjalan.
+      </div>
+      <div class="btn-row">
+        <div class="btn secondary">Batal</div>
+        <div class="btn primary">Masuk Antrean Kembali</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [11] Riwayat Peminjaman & Denda Member -->
+  <div class="screen-node mobile" id="s11" style="left:1080px; top:1880px;">
+    <div class="node-caption">
+      <span>[11] Riwayat Peminjaman & Denda Member</span>
+      <span class="fr-tag">FR-14 • UC-10</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">← Riwayat Transaksi Saya</div>
+    </div>
+    <div class="app-body">
+      <div class="surface-card">
+        <div style="display:flex;justify-content:space-between;">
+          <span style="font-size:11px;font-weight:700;">Laskar Pelangi</span>
+          <span class="badge green">Dikembalikan (Baik)</span>
+        </div>
+        <div style="font-size:9.5px;color:var(--text-muted);margin-top:3px;">
+          Kode PJ-1042 • Pinjam: 6 Okt – Kembali: 12 Okt 2026
+        </div>
+        <div style="font-size:10px;color:var(--green-text);font-weight:700;margin-top:4px;">
+          Tepat Waktu • Skor Kredit +5 • Denda Rp0
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div style="display:flex;justify-content:space-between;">
+          <span style="font-size:11px;font-weight:700;">Hujan</span>
+          <span class="badge amber">Terlambat 1 Hari Buka</span>
+        </div>
+        <div style="font-size:9.5px;color:var(--text-muted);margin-top:3px;">
+          Kode PJ-3990 • Jatuh tempo: 29 Okt – Kembali: 30 Okt 2026
+        </div>
+        <div style="font-size:10px;color:var(--red-text);font-weight:700;margin-top:4px;">
+          Skor Kredit −5 • Denda Telat Rp500 (Belum Lunas)
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div style="display:flex;justify-content:space-between;">
+          <span style="font-size:11px;font-weight:700;">Ronggeng Dukuh Paruk</span>
+          <span class="badge neutral">Dibatalkan Member</span>
+        </div>
+        <div style="font-size:9.5px;color:var(--text-muted);margin-top:3px;">
+          Kode PJ-8001 • 20 Okt 2026 • Skor tetap (0)
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item">Katalog</div>
+      <div class="nav-item">Daftar Pinjam</div>
+      <div class="nav-item active">Pinjaman Saya</div>
+      <div class="nav-item">Profil</div>
+    </div>
+  </div>
+
+  <!-- [12] Profil, Skor Kredit, Ganti Password & Logout -->
+  <div class="screen-node mobile" id="s12" style="left:1560px; top:1880px;">
+    <div class="node-caption">
+      <span>[12] Profil, Ganti Password & Logout</span>
+      <span class="fr-tag">FR-02, FR-03 • UC-03, UC-04</span>
+    </div>
+    <div class="app-topbar">
+      <div class="brand">Profil & Pengaturan Akun</div>
+    </div>
+    <div class="app-body">
+      <div class="surface-card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:12px;font-weight:800;">rina</div>
+          <div style="font-size:10px;color:var(--text-muted);">Skor Kredit: <b>105</b> (Kuota 3 Buku)</div>
+        </div>
+        <span class="badge green">HP Terverifikasi ✓</span>
+      </div>
+
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="sec-title">Data Profil</div>
+        <div class="field">
+          <label>Username</label>
+          <div class="input"><span>rina</span></div>
+        </div>
+        <div class="field">
+          <label>Nomor HP <span style="color:var(--amber-text);font-weight:400;">(Ubah nomor akan me-reset verifikasi HP)</span></label>
+          <div class="input"><span>081234560001</span></div>
+        </div>
+        <div class="field">
+          <label>Email (Opsional)</label>
+          <div class="input"><span>rina@example.com</span></div>
+        </div>
+        <div class="btn secondary sm">Simpan Perubahan Profil</div>
+      </div>
+
+      <div class="surface-card" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="sec-title">Ganti Password</div>
+        <div class="field"><div class="input"><span>Password Lama: ••••••••</span></div></div>
+        <div class="field"><div class="input"><span>Password Baru (Min. 8 karakter)</span></div></div>
+        <div class="btn secondary sm">Perbarui Password</div>
+      </div>
+
+      <!-- Tombol Logout POST CSRF -->
+      <div class="btn danger" style="width:100%;">Keluar dari Akun (Logout)</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item">Katalog</div>
+      <div class="nav-item">Daftar Pinjam</div>
+      <div class="nav-item">Pinjaman Saya</div>
+      <div class="nav-item active">Profil</div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- CABANG KANAN: ALUR PETUGAS (LAYAR MONITOR DESKTOP)                  -->
+  <!-- =================================================================== -->
+
+  <!-- [13] Dashboard Statistik Petugas -->
+  <div class="screen-node desktop" id="s13" style="left:3040px; top:220px;">
+    <div class="node-caption petugas-cap">
+      <span>[13] Dashboard Statistik Petugas</span>
+      <span class="fr-tag">FR-26, FR-02 • UC-19, UC-03</span>
+    </div>
+    <div class="desktop-shell">
+      <div class="desktop-sidebar">
+        <div>
+          <div class="side-brand">Meja Layanan Perpus</div>
+          <div class="side-menu">
+            <div class="side-item active">Dashboard</div>
+            <div class="side-item">Antrean Hari Ini (3)</div>
+            <div class="side-item">Kelola Buku</div>
+            <div class="side-item">Kelola Kategori</div>
+            <div class="side-item">Kelola Anggota</div>
+            <div class="side-item">Kelola Denda</div>
+            <div class="side-item">History Peminjaman</div>
+            <div class="side-item">Kelola Petugas</div>
+            <div class="side-item">Laporan Cetak</div>
+          </div>
+        </div>
+        <div class="side-logout">Keluar (Logout)</div>
+      </div>
+      <div class="desktop-main">
+        <div class="desktop-header">
+          <h3>Ringkasan Operasional Hari Ini</h3>
+          <span class="badge green">Petugas: admin • Minggu, 8 Nov 2026</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card" style="border-left:4px solid var(--choco-primary);">
+            <div class="lbl">ANTREAN HARI INI</div>
+            <div class="val">2</div>
+            <div style="font-size:9px;color:var(--choco-primary);font-weight:700;">1 Ambil • 1 Kembali →</div>
+          </div>
+          <div class="stat-card" style="border-left:4px solid var(--green-text);">
+            <div class="lbl">PINJAMAN AKTIF</div>
+            <div class="val">3</div>
+            <div style="font-size:9px;color:var(--text-muted);">Sedang dipinjam</div>
+          </div>
+          <div class="stat-card" style="border-left:4px solid var(--red-text);">
+            <div class="lbl">TERLAMBAT (MERAH)</div>
+            <div class="val" style="color:var(--red-text);">2</div>
+            <div style="font-size:9px;color:var(--red-text);font-weight:700;">Perlu dihubungi →</div>
+          </div>
+          <div class="stat-card" style="border-left:4px solid var(--amber-text);">
+            <div class="lbl">DENDA BELUM LUNAS</div>
+            <div class="val">Rp89.500</div>
+            <div style="font-size:9px;color:var(--text-muted);">2 transaksi belum lunas</div>
+          </div>
+        </div>
+        <div class="surface-card">
+          <div class="sec-title" style="margin-bottom:6px;">Aksi Cepat Meja Layanan (3 Klik Selesai)</div>
+          <div style="display:flex;gap:8px;">
+            <span class="btn primary sm">Cari Kode Pengajuan (PJ-XXXX)</span>
+            <span class="btn secondary sm">Proses Buku Dikembalikan</span>
+            <span class="btn secondary sm">+ Tambah Anggota Baru di Tempat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [14] Antrean Hari Ini (Pengambilan & Rencana Pengembalian) -->
+  <div class="screen-node desktop" id="s14" style="left:3040px; top:760px;">
+    <div class="node-caption petugas-cap">
+      <span>[14] Antrean Hari Ini (Pengambilan & Rencana Pengembalian)</span>
+      <span class="fr-tag">FR-15, FR-16, FR-17, FR-18 • UC-11, UC-12</span>
+    </div>
+    <div class="desktop-shell">
+      <div class="desktop-sidebar">
+        <div>
+          <div class="side-brand">Meja Layanan Perpus</div>
+          <div class="side-menu">
+            <div class="side-item">Dashboard</div>
+            <div class="side-item active">Antrean Hari Ini</div>
+            <div class="side-item">Kelola Buku</div>
+            <div class="side-item">Kelola Kategori</div>
+            <div class="side-item">Kelola Anggota</div>
+            <div class="side-item">Kelola Denda</div>
+            <div class="side-item">History Peminjaman</div>
+          </div>
+        </div>
+        <div class="side-logout">Keluar (Logout)</div>
+      </div>
+      <div class="desktop-main">
+        <div class="desktop-header">
+          <h3>Antrean Meja Layanan (Tanggal: Hari Ini)</h3>
+          <div class="search-bar" style="width:220px;padding:5px 10px;">Cari PJ-7415 / username...</div>
+        </div>
+        <!-- Tab Pengambilan -->
+        <div class="sec-title">A. Antrean Pengambilan Buku (`pengajuan.status = diajukan`)</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Kode</th><th>Member & Skor</th><th>Status HP</th><th>Buku Diajukan</th><th>Aksi 1-Langkah</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>PJ-7415</b></td>
+              <td><b>dimas</b> <span class="badge green">Skor 100</span></td>
+              <td><span class="badge amber">Belum Verif HP</span></td>
+              <td>Laskar Pelangi, Seni Bersikap Bodo Amat</td>
+              <td>
+                <span class="btn success sm">Setujui</span>
+                <span class="btn danger sm">Tolak</span>
+              </td>
+            </tr>
+            <tr>
+              <td><b>PJ-7420</b></td>
+              <td><b>sari</b> <span class="badge red">⚠ Skor 45 (&lt;50)</span></td>
+              <td><span class="badge green">Terverifikasi ✓</span></td>
+              <td>Bumi Manusia (Kuota maks. 1)</td>
+              <td>
+                <span class="btn success sm">Setujui</span>
+                <span class="btn danger sm">Tolak</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Tab Rencana Pengembalian -->
+        <div class="sec-title" style="margin-top:4px;">B. Antrean Rencana Pengembalian Hari Ini (`rencana_kembali = Hari Ini` / Cari Langsung)</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Member</th><th>Buku Dipinjam</th><th>Jatuh Tempo</th><th>Keterlambatan</th><th>Aksi Petugas</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>rina</b></td>
+              <td>Atomic Habits</td>
+              <td>Besok (H-1)</td>
+              <td><span class="badge green">Tepat Waktu (Rp0)</span></td>
+              <td><span class="btn primary sm">Terima & Periksa Kondisi Buku</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-modals for [14] Antrean Hari Ini -->
+  <!-- [14a] Dialog Setujui & Verifikasi HP -->
+  <div class="screen-node desktop-modal" id="s14a" style="left:3040px; top:1300px;">
+    <div class="node-caption modal-cap">
+      <span>[14a] Dialog Konfirmasi Setujui & Verifikasi HP</span>
+      <span class="fr-tag">FR-16, FR-17</span>
+    </div>
+    <div class="app-body">
+      <div style="font-size:12px;font-weight:700;">Setujui Pengajuan PJ-7415 (Member: dimas)</div>
+      <div class="latte-box" style="border-left:3px solid var(--amber-text);">
+        <b>Peminjaman Pertama:</b> Nomor HP <b>081234560004</b> belum terverifikasi.<br>
+        ☑ <b>Centang: Nomor HP sudah diperiksa di meja layanan</b>
+      </div>
+      <div class="latte-box" style="background:var(--red-bg);color:var(--red-text);font-size:10px;">
+        * Jika skor member &lt; 50 (contoh: <b>sari — Skor 45</b>), muncul kotak peringatan kuning agar petugas mempertimbangkan riwayat sebelum menyetujui.
+      </div>
+      <div style="font-size:10.5px;">Jatuh tempo otomatis: <b>7 hari (Senin, 16 Nov 2026)</b>.</div>
+      <div class="btn-row">
+        <div class="btn secondary">Batal</div>
+        <div class="btn success">Verifikasi HP & Serahkan Buku</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [14b] Dialog Tolak Pengajuan -->
+  <div class="screen-node desktop-modal" id="s14b" style="left:3500px; top:1300px;">
+    <div class="node-caption modal-cap">
+      <span>[14b] Dialog Tolak Pengajuan (Wajib Alasan)</span>
+      <span class="fr-tag">FR-16 • UC-11 (4a)</span>
+    </div>
+    <div class="app-body">
+      <div style="font-size:12px;font-weight:700;">Tolak Pengajuan PJ-7415?</div>
+      <div class="field">
+        <label>Alasan Penolakan (Wajib diisi, tampil di layar member)</label>
+        <div class="input"><span>Member hanya ingin mengambil 1 dari 2 buku, mohon ajukan ulang</span></div>
+      </div>
+      <div style="font-size:10px;color:var(--text-muted);">Stok buku otomatis dikembalikan dan skor member tidak berubah.</div>
+      <div class="btn-row">
+        <div class="btn secondary">Batal</div>
+        <div class="btn danger">Tolak Pengajuan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [14c] Dialog Proses Pengembalian, Denda & Skor -->
+  <div class="screen-node desktop-modal" id="s14c" style="left:3040px; top:1660px; width:880px;">
+    <div class="node-caption modal-cap">
+      <span>[14c] Dialog Proses Pengembalian Buku, Hitung Denda & Skor Kredit</span>
+      <span class="fr-tag">FR-18 • UC-12 • FC-03</span>
+    </div>
+    <div class="app-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:12px;font-weight:700;">Buku: Negeri 5 Menara (Peminjam: budi)</div>
+        <div class="latte-box">
+          • Jatuh Tempo: <b>2 hari buka lalu</b><br>
+          • <b>Denda Telat Otomatis:</b> 2 hari buka × Rp500 = <b>Rp1.000</b> (Minggu tidak dihitung)
+        </div>
+        <div class="field">
+          <label>1. Pilih Kondisi Fisik Buku Saat Diterima</label>
+          <div class="cat-chips">
+            <span class="chip">Baik (Stok +1)</span>
+            <span class="chip active">Rusak (Stok +1, Skor −15)</span>
+            <span class="chip">Hilang (Eksemplar −1, Skor −25)</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="field">
+          <label>2. Nominal Denda Kerusakan / Kehilangan (Rp)</label>
+          <div class="input"><span>15000</span></div>
+        </div>
+        <div class="latte-box">
+          • Total Denda: <b>Rp16.000</b> (Telat Rp1.000 + Rusak Rp15.000)<br>
+          • Perubahan Skor: <b>−20</b> (−5 telat & −15 rusak) → Skor Budi jadi 75.<br>
+          • Status Pembayaran: <b>☑ Langsung Dibayar Lunas di Meja</b>
+        </div>
+        <div class="btn-row">
+          <div class="btn secondary">Batal</div>
+          <div class="btn primary">Simpan Pengembalian</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [15] Kelola Buku & Cover + [15a] & [15b] -->
+  <div class="screen-node desktop" id="s15" style="left:4080px; top:220px;">
+    <div class="node-caption petugas-cap">
+      <span>[15] Kelola Buku & Cover (+ Filter Arsip)</span>
+      <span class="fr-tag">FR-20 • UC-14</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Kelola Data Buku (CRUD Buku)</h3>
+        <div style="display:flex;gap:6px;">
+          <span class="chip active">Aktif (10)</span>
+          <span class="chip">Diarsipkan (1)</span>
+          <span class="btn primary sm">+ Tambah Buku Baru</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Cover</th><th>Judul & Penulis</th><th>Kategori</th><th>Eksemplar</th><th>Tersedia</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[Img]</td>
+            <td><b>Laskar Pelangi</b><br><small>Andrea Hirata (2005)</small></td>
+            <td>Novel</td>
+            <td>3</td>
+            <td><span class="badge green">2</span> (1 diajukan)</td>
+            <td><span class="btn secondary sm">Ubah</span> <span class="btn danger sm">Arsipkan</span></td>
+          </tr>
+          <tr>
+            <td>[Img]</td>
+            <td><b>Filosofi Teras</b><br><small>Henry Manampiring (2018)</small></td>
+            <td>Pengembangan Diri</td>
+            <td>3</td>
+            <td><span class="badge green">3</span> ( belum pernah dipinjam )</td>
+            <td><span class="btn secondary sm">Ubah</span> <span class="btn danger sm">Hapus</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:4px;">
+        <div class="surface-card" id="s15a" style="border:1.5px solid #4A665B;">
+          <div class="sec-title" style="margin-bottom:4px;">[15a] Dialog Tambah / Ubah Buku & Cover</div>
+          <div style="font-size:9.5px;color:var(--text-muted);line-height:1.5;">
+            • Input: Judul, Penulis, Penerbit, Tahun, Kategori, Sinopsis.<br>
+            • Upload Cover: JPG/PNG/WebP maks. 2 MB (nama file diacak).<br>
+            • <b>Jumlah Eksemplar:</b> Tidak boleh dikurangi di bawah jumlah buku yang sedang diajukan + dipinjam.
+          </div>
+        </div>
+        <div class="surface-card" id="s15b" style="border:1.5px solid var(--choco-primary);">
+          <div class="sec-title" style="margin-bottom:4px;">[15b] Dialog Hapus vs Arsipkan Buku</div>
+          <div style="font-size:9.5px;color:var(--text-muted);line-height:1.5;">
+            • Sedang dipinjam/diajukan → <b>Ditolak</b>.<br>
+            • Pernah dipinjam → <b>Diarsipkan (`diarsipkan=1`)</b> agar riwayat aman.<br>
+            • Belum pernah dipinjam → <b>Hapus permanen</b>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [16] Kelola Kategori -->
+  <div class="screen-node desktop" id="s16" style="left:4080px; top:680px;">
+    <div class="node-caption petugas-cap">
+      <span>[16] Kelola Kategori Buku (CRUD Kategori)</span>
+      <span class="fr-tag">FR-21 • UC-15</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Kelola Kategori Buku</h3>
+        <div style="display:flex;gap:6px;">
+          <div class="search-bar" style="padding:4px 10px;">Input nama kategori baru...</div>
+          <span class="btn primary sm">+ Simpan Kategori</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>ID</th><th>Nama Kategori (Unik)</th><th>Jumlah Buku</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td><td><b>Novel</b></td><td>5 buku</td>
+            <td><span class="btn secondary sm">Ubah Nama</span> <span class="badge neutral">Tidak bisa dihapus (dipakai buku)</span></td>
+          </tr>
+          <tr>
+            <td>4</td><td><b>Teknologi</b></td><td>0 buku (Kosong)</td>
+            <td><span class="btn secondary sm">Ubah Nama</span> <span class="btn danger sm">Hapus Kategori</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- [17] Kelola Anggota (CRUD Anggota + Label Warna FR-23) -->
+  <div class="screen-node desktop" id="s17" style="left:4080px; top:1000px;">
+    <div class="node-caption petugas-cap">
+      <span>[17] Kelola Anggota (CRUD Anggota & Label Warna Status)</span>
+      <span class="fr-tag">FR-22, FR-23 • UC-16</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Daftar Anggota Perpustakaan</h3>
+        <div style="display:flex;gap:6px;">
+          <div class="search-bar" style="padding:4px 10px;">Cari username / no HP...</div>
+          <span class="btn primary sm">+ Tambah Anggota Baru (Create)</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Username & HP</th><th>Skor</th><th>Label Status Pinjaman (FR-23)</th><th>Aksi Petugas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>rina</b> (081234560001 ✓)</td>
+            <td>105</td>
+            <td><span class="badge amber">Kuning: Jatuh Tempo H-1</span> <span class="badge neutral">Diperpanjang 1×</span></td>
+            <td><span class="btn secondary sm">Ubah</span> <span class="btn secondary sm">Reset Pass</span> <span class="btn danger sm">Ban</span></td>
+          </tr>
+          <tr>
+            <td><b>budi</b> (081234560002 ✓)</td>
+            <td>95</td>
+            <td><span class="badge red">Merah: Terlambat 2 Hari (Hubungi HP)</span></td>
+            <td><span class="btn secondary sm">Ubah</span> <span class="btn secondary sm">Reset Pass</span> <span class="btn danger sm">Ban</span></td>
+          </tr>
+          <tr>
+            <td><b>dimas</b> (081234560004)</td>
+            <td>100</td>
+            <td><span class="badge green">Hijau: Mengajukan / Meminjam</span></td>
+            <td><span class="btn secondary sm">Verif HP</span> <span class="btn secondary sm">Ubah</span> <span class="btn danger sm">Hapus (Jika 0 Riwayat)</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <div class="surface-card" id="s17a" style="border:1.5px solid #4A665B;">
+          <div class="sec-title" style="margin-bottom:4px;">[17a] Dialog Tambah Anggota (Create)</div>
+          <div style="font-size:9.5px;color:var(--text-muted);line-height:1.45;">
+            Input: Username, No HP, Email (opsional), dan <b>Password Sementara</b>.<br>
+            Otomatis menyimpan <code>hp_terverifikasi = 1</code> &amp; <code>wajib_ganti_password = 1</code>.
+          </div>
+        </div>
+        <div class="surface-card" id="s17b" style="border:1.5px solid var(--red-text);">
+          <div class="sec-title" style="margin-bottom:4px;">[17b] Dialog Ban Anggota / Reset Password</div>
+          <div style="font-size:9.5px;color:var(--text-muted);line-height:1.45;">
+            • <b>Ban Anggota:</b> Pengajuan berstatus <code>diajukan</code> otomatis dibatalkan &amp; stok kembali; buku yang sedang <code>dipinjam</code> tetap wajib dikembalikan.<br>
+            • <b>Reset Password:</b> Menghasilkan password sementara baru.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [18] Kelola Denda (CRUD Denda + Soft Delete Dihapuskan) -->
+  <div class="screen-node desktop" id="s18" style="left:4080px; top:1490px;">
+    <div class="node-caption petugas-cap">
+      <span>[18] Kelola Denda (CRUD Denda: Lunas, Ubah Nominal, Hapuskan)</span>
+      <span class="fr-tag">FR-19 • UC-13</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Kelola Data Denda</h3>
+        <div class="cat-chips">
+          <span class="chip active">Semua</span>
+          <span class="chip">Belum Lunas (2)</span>
+          <span class="chip">Lunas (2)</span>
+          <span class="chip">Dihapuskan (0)</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Member & Buku</th><th>Jenis</th><th>Nominal</th><th>Status</th><th>Aksi CRUD Denda</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>sari</b> — Bumi Manusia</td>
+            <td>Hilang</td>
+            <td><b>Rp89.000</b></td>
+            <td><span class="badge red">Belum Lunas</span></td>
+            <td>
+              <span class="btn success sm">Tandai Lunas</span>
+              <span class="btn secondary sm">Ubah Nominal</span>
+              <span class="btn danger sm">Hapuskan Denda</span>
+            </td>
+          </tr>
+          <tr>
+            <td><b>sari</b> — Hujan</td>
+            <td>Telat (1 hr)</td>
+            <td><b>Rp500</b></td>
+            <td><span class="badge red">Belum Lunas</span></td>
+            <td>
+              <span class="btn success sm">Tandai Lunas</span>
+              <span class="btn secondary sm">Ubah Nominal</span>
+              <span class="btn danger sm">Hapuskan Denda</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <div class="surface-card" id="s18a">
+          <div class="sec-title" style="margin-bottom:3px;">[18a] Dialog Ubah Nominal / Pelunasan</div>
+          <div style="font-size:9.5px;color:var(--text-muted);">Mengubah nominal denda (&gt; Rp0) atau menandai <code>lunas</code> beserta waktu pembayaran (<code>dibayar_pada = NOW()</code>).</div>
+        </div>
+        <div class="surface-card" id="s18b" style="border:1.5px solid var(--red-text);">
+          <div class="sec-title" style="margin-bottom:3px;">[18b] Dialog Hapuskan Denda (Delete)</div>
+          <div style="font-size:9.5px;color:var(--text-muted);">Wajib mengisi <b>Alasan Penghapusan</b> (misal: salah input / dispensasi). Status menjadi <code>dihapuskan</code>, riwayat tetap aman, dan tidak dihitung di laporan.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [19] History Peminjaman Seluruh Member -->
+  <div class="screen-node desktop" id="s19" style="left:4080px; top:1950px;">
+    <div class="node-caption petugas-cap">
+      <span>[19] History Peminjaman Seluruh Member</span>
+      <span class="fr-tag">FR-24 • UC-17</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Riwayat Transaksi Peminjaman & Pengembalian</h3>
+        <div style="display:flex;gap:6px;">
+          <span class="chip">Filter Member: Semua ▼</span>
+          <span class="chip">01 Okt – 08 Nov 2026</span>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Kode</th><th>Member</th><th>Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Kondisi & Skor</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PJ-1042</td><td>rina</td><td>Laskar Pelangi</td><td>06/10/2026</td><td>12/10/2026</td>
+            <td><span class="badge green">Baik (+5)</span></td>
+          </tr>
+          <tr>
+            <td>PJ-2187</td><td>budi</td><td>Filosofi Teras</td><td>08/10/2026</td><td>17/10/2026</td>
+            <td><span class="badge amber">Telat 2 hr (−5)</span></td>
+          </tr>
+          <tr>
+            <td>PJ-3301</td><td>sari</td><td>Bumi Manusia</td><td>02/10/2026</td><td>08/10/2026</td>
+            <td><span class="badge red">Hilang (−25)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- [20] Kelola Petugas -->
+  <div class="screen-node desktop" id="s20" style="left:4080px; top:2310px;">
+    <div class="node-caption petugas-cap">
+      <span>[20] Kelola Akun Petugas</span>
+      <span class="fr-tag">FR-25 • UC-18</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Kelola Akun Petugas Perpustakaan</h3>
+        <span class="btn primary sm">+ Tambah Petugas Baru (Password Sementara)</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Username</th><th>Nomor HP</th><th>Email</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>admin</b> (Anda)</td><td>081200000001</td><td>admin@ganiworks.my.id</td>
+            <td><span class="badge green">Aktif</span></td>
+            <td><span class="badge neutral">Akun sendiri tidak dapat dinonaktifkan</span></td>
+          </tr>
+          <tr>
+            <td><b>petugas_dua</b></td><td>081200000099</td><td>—</td>
+            <td><span class="badge green">Aktif</span></td>
+            <td><span class="btn secondary sm">Reset Password Sementara</span> <span class="btn danger sm">Nonaktifkan</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- [21] Laporan & Cetak PDF -->
+  <div class="screen-node desktop" id="s21" style="left:4080px; top:2670px;">
+    <div class="node-caption petugas-cap">
+      <span>[21] Laporan Perpustakaan & Mode Ramah Cetak (PDF)</span>
+      <span class="fr-tag">FR-27 • UC-20</span>
+    </div>
+    <div class="desktop-main">
+      <div class="desktop-header">
+        <h3>Laporan Peminjaman, Pengembalian & Denda</h3>
+        <div style="display:flex;gap:6px;">
+          <span class="chip">Periode: 01 Okt – 08 Nov 2026</span>
+          <span class="btn primary sm">Cetak / Simpan PDF (Ctrl+P)</span>
+        </div>
+      </div>
+      <div class="surface-card" style="border:1.5px solid #2D241E;">
+        <div style="text-align:center;border-bottom:1px solid var(--border-soft);padding-bottom:6px;margin-bottom:8px;">
+          <div style="font-size:12px;font-weight:800;">LAPORAN TRANSAKSI PERPUSTAKAAN UMUM</div>
+          <div style="font-size:9.5px;color:var(--text-muted);">Periode: 1 Oktober 2026 s.d. 8 November 2026</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:6px;">
+          <span>Total Peminjaman: <b>11 buku</b></span>
+          <span>Sudah Dikembalikan: <b>6 buku</b></span>
+          <span>Denda Lunas: <b>Rp80.000</b></span>
+          <span>Denda Belum Lunas: <b>Rp89.500</b></span>
+        </div>
+        <div style="font-size:9px;color:var(--text-muted);">* Denda berstatus <code>dihapuskan</code> tidak dihitung dalam total tagihan maupun pemasukan laporan. Saat dicetak (<code>@media print</code>), sidebar dan tombol otomatis disembunyikan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- ORTHOGONAL 90-DEGREE FLOW CONNECTORS (NO DIAGONAL LINES)            -->
+  <!-- =================================================================== -->
+  <svg id="connectors-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow-choco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C5C43"/>
+      </marker>
+      <marker id="arrow-auth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B5B4D"/>
+      </marker>
+      <marker id="arrow-petugas" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A665B"/>
+      </marker>
+    </defs>
+
+    <!-- 1. Root [01] Katalog UP to [03] Login & [02] Aturan -->
+    <path d="M 2320 1220 L 2320 960" stroke="#6B5B4D" stroke-width="3" fill="none" marker-end="url(#arrow-auth)"/>
+    <path d="M 2220 1220 L 2220 1040 L 1830 1040 L 1830 960" stroke="#6B5B4D" stroke-width="2.5" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-auth)"/>
+
+    <!-- 2. [03] Login to [04] Daftar, [05] Lupa Password, [05a] Password Baru, [06] Ganti Pass Sementara -->
+    <path d="M 2150 760 L 2040 760 L 2040 360 L 2000 360" stroke="#6B5B4D" stroke-width="2.5" fill="none" marker-end="url(#arrow-auth)"/>
+    <path d="M 2320 620 L 2320 510" stroke="#6B5B4D" stroke-width="2.5" fill="none" marker-end="url(#arrow-auth)"/>
+    <path d="M 2490 340 L 2540 340" stroke="#6B5B4D" stroke-width="2.5" fill="none" marker-end="url(#arrow-auth)"/>
+    <path d="M 2490 760 L 2540 760" stroke="#6B5B4D" stroke-width="2.5" fill="none" marker-end="url(#arrow-auth)"/>
+
+    <!-- 3. Root [01] Katalog LEFT to [07] Detail Buku -> [08] Daftar Pinjam -> [09] Konfirmasi -> [09a] Kode PJ -->
+    <path d="M 2150 1420 L 1900 1420" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 1560 1420 L 1420 1420" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 1080 1420 L 940 1420" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+    <!-- Direct Pinjam Sekarang bypass from [07] to [09] via orthogonal top rail -->
+    <path d="M 1730 1220 L 1730 1190 L 770 1190 L 770 1220" stroke="#7C5C43" stroke-width="2.5" stroke-dasharray="7,4" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 600 1420 L 440 1420" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+
+    <!-- 4. [09a] & [01] to [10] Pinjaman Saya -> [11] Riwayat -> [12] Profil -->
+    <path d="M 280 1520 L 280 2080 L 600 2080" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 940 2080 L 1080 2080" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 1420 2080 L 1560 2080" stroke="#7C5C43" stroke-width="3" fill="none" marker-end="url(#arrow-choco)"/>
+
+    <!-- 5. [10] Pinjaman Saya DOWN to Modals [10a], [10b], [10c] -->
+    <path d="M 770 2430 L 770 2490 L 280 2490 L 280 2550" stroke="#7C5C43" stroke-width="2.5" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 770 2430 L 770 2550" stroke="#7C5C43" stroke-width="2.5" fill="none" marker-end="url(#arrow-choco)"/>
+    <path d="M 770 2430 L 770 2490 L 1260 2490 L 1260 2550" stroke="#7C5C43" stroke-width="2.5" fill="none" marker-end="url(#arrow-choco)"/>
+
+    <!-- 6. [03] Login RIGHT to [13] Dashboard Petugas (Role Petugas) -->
+    <path d="M 2490 680 L 2520 680 L 2520 560 L 2910 560 L 2910 400 L 3040 400" stroke="#4A665B" stroke-width="3.5" fill="none" marker-end="url(#arrow-petugas)"/>
+
+    <!-- 7. [13] Dashboard DOWN to [14] Antrean Hari Ini & Modals [14a], [14b], [14c] -->
+    <path d="M 3380 650 L 3380 760" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3250 1210 L 3250 1300" stroke="#4A665B" stroke-width="2.5" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3650 1210 L 3650 1300" stroke="#4A665B" stroke-width="2.5" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3480 1210 L 3480 1660" stroke="#4A665B" stroke-width="2.5" fill="none" marker-end="url(#arrow-petugas)"/>
+
+    <!-- 8. [13] Dashboard RIGHT Spine to [15]..[21] Petugas CRUD & Laporan -->
+    <path d="M 3720 400 L 3980 400 L 3980 2820" stroke="#4A665B" stroke-width="3" fill="none"/>
+    <path d="M 3980 400 L 4080 400" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3980 800 L 4080 800" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3980 1180 L 4080 1180" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3980 1660 L 4080 1660" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3980 2080 L 4080 2080" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3980 2430 L 4080 2430" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+    <path d="M 3980 2820 L 4080 2820" stroke="#4A665B" stroke-width="3" fill="none" marker-end="url(#arrow-petugas)"/>
+  </svg>
+
+  <!-- FLOW LABELS ON ORTHOGONAL LINES -->
+  <div class="flow-label" style="left:2270px; top:1080px;">Klik "Masuk"</div>
+  <div class="flow-label" style="left:1920px; top:1025px;">Klik "Aturan & Jam"</div>
+  <div class="flow-label" style="left:2005px; top:520px;">Daftar Baru</div>
+  <div class="flow-label" style="left:2265px; top:550px;">Lupa Password?</div>
+  <div class="flow-label" style="left:1975px; top:1405px;">Pilih Buku</div>
+  <div class="flow-label" style="left:1435px; top:1405px;">+ Daftar Pinjam</div>
+  <div class="flow-label" style="left:1180px; top:1175px;">Klik "Pinjam Sekarang" (Langsung)</div>
+  <div class="flow-label" style="left:955px; top:1405px;">Lanjut Ajukan</div>
+  <div class="flow-label" style="left:460px; top:1405px;">Klik "Ajukan"</div>
+  <div class="flow-label" style="left:360px; top:2065px;">Menu Pinjaman Saya</div>
+  <div class="flow-label" style="left:955px; top:2065px;">Tab Riwayat</div>
+  <div class="flow-label" style="left:1435px; top:2065px;">Tab Profil</div>
+  <div class="flow-label petugas-lbl" style="left:2660px; top:545px;">Login Role = Petugas</div>
+  <div class="flow-label petugas-lbl" style="left:3310px; top:695px;">Buka Antrean Hari Ini</div>
+
+</div>
+</div>
+
+<script>
+  let currentZoom = 1;
+  function setZoom(z) {
+    currentZoom = z;
+    document.getElementById('board-wrapper').style.transform = `scale(${z})`;
+  }
+  function jumpTo(x, y) {
+    setZoom(0.85);
+    window.scrollTo({ left: x * 0.85, top: y * 0.85, behavior: 'smooth' });
+  }
+  if (location.search.includes('fit=1')) {
+    document.body.classList.add('screenshot-mode');
+    setZoom(0.45);
+  } else if (location.search.includes('zone=member')) {
+    document.body.classList.add('screenshot-mode');
+    const b = document.getElementById('board-wrapper');
+    b.style.transform = 'scale(0.82) translate(-30px, -110px)';
+  } else if (location.search.includes('zone=petugas')) {
+    document.body.classList.add('screenshot-mode');
+    const b = document.getElementById('board-wrapper');
+    b.style.transform = 'scale(0.78) translate(-2920px, -120px)';
+  }
+</script>
+</body>
+</html>
