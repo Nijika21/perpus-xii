@@ -1,0 +1,5 @@
+{
+  "folder": "docs/harian",
+  "format": "YYYY-MM-DD",
+  "template": "docs/template/harian"
+}
