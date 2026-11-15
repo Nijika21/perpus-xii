@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Token dari docs/diagram/style-tile.html; nama mengikuti sumber visual perpustakaan. */
+@theme {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-latar: #FAF9F7;
+  --color-redup: #F3F1EE;
+  --color-katalog: #EFE7DA;
+  --color-garis: #E4DED6;
+  --color-garis-input: #9A8C7C;
+  --color-tinta: #261C15;
+  --color-tinta-2: #66584E;
+  --color-tinta-3: #7A6C61;
+  --color-sampul: #5C3D2E;
+  --color-sampul-tekan: #3E271D;
+  --color-sampul-muda: #F1EAE5;
+}
+
+body {
+  background-color: var(--color-latar);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { text-wrap: balance; }

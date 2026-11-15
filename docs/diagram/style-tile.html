@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProPusta — Style Tile Antarmuka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    /* Dasar */
+    --latar: #FAF9F7;          /* putih netral bernada cokelat tipis */
+    --permukaan: #FFFFFF;
+    --redup: #F3F1EE;          /* kepala tabel, latar kolom pencarian */
+    --katalog: #EFE7DA;        /* kartu katalog manila: hanya untuk motif slip */
+    --garis: #E4DED6;          /* hairline pemisah */
+    --garis-input: #9A8C7C;    /* batas input, kontras 3.27:1 */
+    /* Tinta */
+    --tinta: #261C15;
+    --tinta-2: #66584E;
+    --tinta-3: #7A6C61;        /* placeholder, 5.07:1 di atas putih */
+    /* Aksi */
+    --sampul: #5C3D2E;
+    --sampul-tekan: #3E271D;
+    --sampul-muda: #F1EAE5;
+    /* Status */
+    --tersedia: #2D5A43; --tersedia-muda: #E6F3EC;
+    --tenggat: #945610;  --tenggat-muda: #FDF1DC;
+    --terlambat: #9E2A2B; --terlambat-muda: #FCEAEA;
+    --selesai-muda: #F1EFEC;
+    /* Kain sampul buku perpustakaan (hanya untuk sampul pengganti) */
+    --kain-1: #6E2F2B; --kain-2: #2F4058; --kain-3: #34503F;
+    --kain-4: #8A6A2C; --kain-5: #4B4E52; --kain-6: #5C3D2E;
+    --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--latar); color: var(--tinta); font: 400 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .page { width: 1280px; margin: 0 auto; padding: 48px; display: flex; flex-direction: column; gap: 48px; }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 20px; line-height: 1.3; font-weight: 600; }
+  h3 { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  .cap { font-size: 12px; line-height: 1.4; color: var(--tinta-2); }
+  .sec { display: flex; flex-direction: column; gap: 24px; }
+  .sec > header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--garis); padding-bottom: 12px; }
+  .row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  i[data-lucide], svg.lucide { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
+
+  /* Kepala */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 12px; background: var(--sampul); display: grid; place-items: center; }
+
+  /* Sumber */
+  .sources { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--garis); border-radius: 12px; background: var(--permukaan); }
+  .sources div { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .sources div + div { border-left: 1px solid var(--garis); }
+  .sources strong { font-weight: 600; }
+
+  /* Warna */
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .sw { border: 1px solid var(--garis); border-radius: 12px; overflow: hidden; background: var(--permukaan); }
+  .sw .chip { height: 72px; display: flex; align-items: flex-end; padding: 8px 12px; font-size: 12px; font-weight: 600; }
+  .sw .meta { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .sw .meta b { font-weight: 600; font-size: 13px; }
+
+  /* Tipografi */
+  .type { display: grid; grid-template-columns: 200px 1fr; border: 1px solid var(--garis); border-radius: 12px; background: var(--permukaan); }
+  .type > div { padding: 12px 16px; border-bottom: 1px solid var(--garis); display: flex; align-items: center; }
+  .type > div:nth-last-child(-n+2) { border-bottom: 0; }
+
+  /* Tombol */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; font: 600 14px/1 var(--sans); border: 1px solid transparent; cursor: pointer; }
+  .btn-primer { background: var(--sampul); color: #fff; }
+  .btn-primer:hover { background: var(--sampul-tekan); }
+  .btn-sekunder { background: var(--permukaan); color: var(--tinta); border-color: var(--garis-input); }
+  .btn-tonal { background: var(--sampul-muda); color: var(--sampul); }
+  .btn-bahaya { background: var(--permukaan); color: var(--terlambat); border-color: #E3B4B4; }
+  .btn-bahaya-isi { background: var(--terlambat); color: #fff; }
+  .btn-teks { background: none; color: var(--sampul); padding: 0 8px; }
+  .btn[disabled] { background: var(--redup); color: var(--tinta-3); border-color: transparent; cursor: not-allowed; }
+  .btn-sm { min-height: 36px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+
+  /* Input */
+  .field { display: flex; flex-direction: column; gap: 4px; width: 280px; }
+  .field label { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+  .field label span { font-weight: 400; color: var(--tinta-2); font-size: 12px; }
+  .input { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--garis-input); background: var(--permukaan); color: var(--tinta-3); }
+  .input.isi { color: var(--tinta); }
+  .input.fokus { border-color: var(--sampul); box-shadow: 0 0 0 3px rgba(92,61,46,.18); color: var(--tinta); }
+  .input.galat { border-color: var(--terlambat); color: var(--tinta); }
+  .help { font-size: 12px; color: var(--tinta-2); }
+  .help.galat { color: var(--terlambat); display: flex; gap: 4px; align-items: center; }
+  .cari { background: var(--redup); border-color: transparent; width: 100%; }
+
+  /* Badge status: ikon + kata, bentuk dibedakan menurut makna */
+  .badge { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 11px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+  .badge svg.lucide { width: 12px; height: 12px; stroke-width: 2.25; }
+  .b-tersedia { background: var(--tersedia-muda); color: var(--tersedia); }
+  .b-tenggat { background: var(--tenggat-muda); color: var(--tenggat); }
+  .b-terlambat { background: var(--terlambat-muda); color: var(--terlambat); }
+  .b-proses { background: var(--sampul-muda); color: var(--sampul); }
+  .b-selesai { background: var(--selesai-muda); color: var(--tinta-2); }
+  .b-garis { background: none; border: 1px solid var(--garis-input); color: var(--tinta-2); }
+
+  /* Sampul pengganti: kain sampul + label punggung */
+  .covers { display: flex; gap: 16px; }
+  .cover { width: 120px; aspect-ratio: 2 / 3; border-radius: 4px 8px 8px 4px; color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 16px 12px 12px 16px; }
+  .cover::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.22); box-shadow: 1px 0 0 rgba(255,255,255,.10); }
+  .cover .rules { position: absolute; left: 16px; right: 12px; top: 12px; height: 4px; border-top: 1px solid rgba(255,255,255,.28); border-bottom: 1px solid rgba(255,255,255,.28); }
+  .cover .t { margin-top: 12px; font-size: 13px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  .cover .a { margin-top: 4px; font-size: 10px; line-height: 1.3; opacity: .78; }
+  .cover .label { margin-top: auto; align-self: flex-start; background: #fff; color: var(--tinta); border-radius: 4px; padding: 4px 6px; font: 600 9px/1.25 var(--mono); text-align: center; }
+
+  /* Kartu buku katalog */
+  .grid-buku { display: grid; grid-template-columns: repeat(2, 156px); gap: 16px; }
+  .kartu-buku { display: flex; flex-direction: column; gap: 8px; }
+  .kartu-buku .cover { width: 100%; }
+  .kartu-buku .judul { font-size: 14px; font-weight: 600; line-height: 1.35; }
+
+  /* Slip pengajuan (motif slip tanggal kembali) */
+  .slip { width: 320px; background: var(--katalog); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .slip .head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tinta-2); }
+  .slip .kode { font: 600 32px/1 var(--mono); letter-spacing: .04em; color: var(--tinta); }
+  .slip .lines { background: var(--permukaan); border-radius: 8px; }
+  .slip .lines div { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--garis); font-size: 13px; }
+  .slip .lines div:last-child { border-bottom: 0; }
+  .slip .lines span:first-child { color: var(--tinta-2); }
+
+  /* Kartu anggota */
+  .anggota { width: 320px; border-radius: 16px; overflow: hidden; border: 1px solid var(--garis); background: var(--permukaan); }
+  .anggota .atas { background: var(--sampul); color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .anggota .atas .kecil { font-size: 12px; opacity: .8; }
+  .anggota .bawah { display: grid; grid-template-columns: 1fr 1fr; }
+  .anggota .bawah div { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .anggota .bawah div + div { border-left: 1px solid var(--garis); }
+  .angka { font: 600 24px/1 var(--mono); }
+
+  /* Dialog */
+  .dialog { width: 400px; background: var(--permukaan); border-radius: 16px; box-shadow: 0 16px 48px rgba(38,28,21,.18), 0 2px 8px rgba(38,28,21,.08); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .dialog .aksi { display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* Navigasi bawah */
+  .nav-bawah { width: 360px; background: var(--permukaan); border: 1px solid var(--garis); border-radius: 16px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; }
+  .nav-bawah a { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--tinta-2); text-decoration: none; border-radius: 12px; position: relative; }
+  .nav-bawah a svg.lucide { width: 20px; height: 20px; }
+  .nav-bawah a.aktif { color: var(--sampul); }
+  .nav-bawah a.aktif::after { content: ''; position: absolute; top: 4px; width: 24px; height: 3px; border-radius: 2px; background: var(--sampul); }
+  .nav-bawah .hitung { position: absolute; top: 8px; left: calc(50% + 4px); min-width: 16px; height: 16px; border-radius: 8px; background: var(--sampul); color: #fff; font: 600 10px/16px var(--mono); text-align: center; padding: 0 4px; }
+
+  /* Sidebar & tabel petugas */
+  .desk { display: grid; grid-template-columns: 224px 1fr; width: 100%; border: 1px solid var(--garis); border-radius: 16px; overflow: hidden; background: var(--permukaan); }
+  .side { border-right: 1px solid var(--garis); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .side .grup { font-size: 12px; color: var(--tinta-2); padding: 12px 12px 4px; }
+  .side a { min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: var(--tinta); text-decoration: none; font-weight: 500; }
+  .side a.aktif { background: var(--sampul-muda); color: var(--sampul); font-weight: 600; }
+  .side a .n { margin-left: auto; font: 600 12px var(--mono); color: var(--sampul); }
+  .kerja { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .strip { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border: 1px solid var(--garis); border-radius: 12px; }
+  .strip a { padding: 16px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }
+  .strip a + a { border-left: 1px solid var(--garis); }
+  .strip .besar { font: 600 40px/1 var(--mono); color: var(--sampul); }
+  .strip .sedang { font: 600 24px/1 var(--mono); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--redup); text-align: left; font-weight: 600; font-size: 12px; color: var(--tinta-2); padding: 8px 12px; }
+  th:first-child { border-radius: 8px 0 0 8px; } th:last-child { border-radius: 0 8px 8px 0; }
+  td { padding: 12px; border-bottom: 1px solid var(--garis); vertical-align: middle; }
+  td .sub { font-size: 12px; color: var(--tinta-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="brand">
+      <div class="mark">
+        <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><rect x="2" y="1" width="16" height="22" rx="2" stroke="#fff" stroke-width="1.75"/><rect x="5" y="14" width="10" height="6" rx="1" fill="#fff"/><path d="M2 5h16" stroke="#fff" stroke-width="1.25" opacity=".6"/></svg>
+      </div>
+      <div>
+        <h1>ProPusta</h1>
+        <div class="cap">Style tile antarmuka, versi 2</div>
+      </div>
+    </div>
+    <div class="cap">Plus Jakarta Sans · IBM Plex Mono · Lucide · grid 8pt</div>
+  </div>
+
+  <section class="sec">
+    <header><h2>Sumber visual</h2><span class="cap">Setiap motif dipakai maksimal di 1–3 tempat</span></header>
+    <div class="sources">
+      <div><strong>Kain sampul buku</strong><span class="cap">Warna aksi cokelat dan enam warna sampul pengganti.</span></div>
+      <div><strong>Label punggung buku</strong><span class="cap">Stiker nomor panggil pada sampul buku tanpa cover.</span></div>
+      <div><strong>Slip tanggal kembali</strong><span class="cap">Kode pengajuan dan tanggal pada kertas manila bergaris.</span></div>
+      <div><strong>Kartu anggota</strong><span class="cap">Skor kredit, kuota, dan status nomor HP.</span></div>
+      <div><strong>Mesin tik katalog</strong><span class="cap">Huruf mono untuk kode, tanggal, rupiah, dan skor.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Warna</h2><span class="cap">Rasio kontras terhadap latar pasangannya</span></header>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--sampul);color:#fff">9,71 : 1</div><div class="meta"><b>sampul</b><span class="mono cap">#5C3D2E</span><span class="cap">Tombol utama, menu aktif</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--tinta);color:#fff">16,68 : 1</div><div class="meta"><b>tinta</b><span class="mono cap">#261C15</span><span class="cap">Teks utama</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--tinta-2);color:#fff">6,84 : 1</div><div class="meta"><b>tinta-2</b><span class="mono cap">#66584E</span><span class="cap">Keterangan, label tabel</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--latar);color:var(--tinta-2);border-bottom:1px solid var(--garis)">latar</div><div class="meta"><b>latar</b><span class="mono cap">#FAF9F7</span><span class="cap">Latar halaman</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--redup);color:var(--tinta-2)">redup</div><div class="meta"><b>redup</b><span class="mono cap">#F3F1EE</span><span class="cap">Kolom cari, kepala tabel</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--katalog);color:var(--tinta-2)">katalog</div><div class="meta"><b>katalog</b><span class="mono cap">#EFE7DA</span><span class="cap">Hanya slip pengajuan</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--tersedia-muda);color:var(--tersedia)">6,93 : 1</div><div class="meta"><b>tersedia</b><span class="mono cap">#2D5A43</span><span class="cap">Tersedia, lunas, terverifikasi</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--tenggat-muda);color:var(--tenggat)">5,22 : 1</div><div class="meta"><b>tenggat</b><span class="mono cap">#945610</span><span class="cap">H-1, skor &lt; 50, diperpanjang</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--terlambat-muda);color:var(--terlambat)">6,42 : 1</div><div class="meta"><b>terlambat</b><span class="mono cap">#9E2A2B</span><span class="cap">Terlambat, belum lunas, diban</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--sampul-muda);color:var(--sampul)">8,16 : 1</div><div class="meta"><b>sampul-muda</b><span class="mono cap">#F1EAE5</span><span class="cap">Tombol tonal, proses berjalan</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--permukaan);color:var(--tinta-2);border-bottom:1px solid var(--garis)">garis</div><div class="meta"><b>garis / garis-input</b><span class="mono cap">#E4DED6 / #9A8C7C</span><span class="cap">Pemisah / batas input</span></div></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(90deg,var(--kain-1) 0 16.6%,var(--kain-2) 0 33.3%,var(--kain-3) 0 50%,var(--kain-4) 0 66.6%,var(--kain-5) 0 83.3%,var(--kain-6) 0)"></div><div class="meta"><b>kain-1 … kain-6</b><span class="mono cap">min. 5,03 : 1</span><span class="cap">Hanya sampul pengganti</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Tipografi</h2><span class="cap">Skala 1,25 · Plus Jakarta Sans dirancang untuk identitas kota Jakarta</span></header>
+    <div class="type">
+      <div class="cap">H1 · 28/1,2 · bold</div><div><h1>Pinjaman Saya</h1></div>
+      <div class="cap">H2 · 20/1,3 · semibold</div><div><h2>Antrean Hari Ini</h2></div>
+      <div class="cap">H3 · 16/1,4 · medium</div><div><h3>Laskar Pelangi</h3></div>
+      <div class="cap">Body · 14/1,5</div><div>Buku dapat diambil di meja layanan sebelum pukul 15.00 WIB.</div>
+      <div class="cap">Caption · 12/1,4</div><div class="cap">Diverifikasi petugas saat pengambilan pertama.</div>
+      <div class="cap">Badge · 11 · semibold</div><div><span class="badge b-tersedia"><i data-lucide="check"></i>Tersedia</span></div>
+      <div class="cap">Data · IBM Plex Mono</div><div class="mono" style="display:flex;gap:24px;font-weight:500"><span>PJ-4821</span><span>Sen, 17 Nov 2026</span><span>Rp1.500</span><span>105 / 150</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Kontrol</h2><span class="cap">Satu tombol primer per layar · target sentuh 44 px</span></header>
+    <div class="row">
+      <div class="col">
+        <div class="row" style="gap:8px">
+          <button class="btn btn-primer">Ajukan Pinjaman</button>
+          <button class="btn btn-sekunder"><i data-lucide="plus"></i>Daftar Pinjam</button>
+          <button class="btn btn-tonal">Perpanjang</button>
+          <button class="btn btn-teks">Lupa kata sandi?</button>
+        </div>
+        <div class="row" style="gap:8px">
+          <button class="btn btn-bahaya">Tolak</button>
+          <button class="btn btn-bahaya-isi">Ban Anggota</button>
+          <button class="btn" disabled>Stok habis</button>
+          <button class="btn btn-sekunder btn-sm"><i data-lucide="pencil"></i>Ubah</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Username</label><div class="input">Contoh: rina</div></div>
+      <div class="field"><label>Kata sandi</label><div class="input fokus isi" style="justify-content:space-between"><span class="mono">••••••••</span><i data-lucide="eye"></i></div></div>
+      <div class="field"><label>Nomor HP</label><div class="input galat isi mono">0812345</div><div class="help galat"><i data-lucide="circle-alert" style="width:14px;height:14px"></i>Nomor HP minimal 10 digit.</div></div>
+      <div class="field"><label>Email <span>Opsional</span></label><div class="input">nama@email.com</div><div class="help">Untuk atur ulang kata sandi lewat email.</div></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="badge b-tersedia"><i data-lucide="check"></i>Tersedia 2/3</span>
+      <span class="badge b-terlambat"><i data-lucide="x"></i>Stok habis</span>
+      <span class="badge b-proses"><i data-lucide="clock"></i>Menunggu diambil</span>
+      <span class="badge b-tersedia"><i data-lucide="book-open"></i>Dipinjam</span>
+      <span class="badge b-tenggat"><i data-lucide="alarm-clock"></i>Jatuh tempo besok</span>
+      <span class="badge b-terlambat"><i data-lucide="triangle-alert"></i>Terlambat 2 hari</span>
+      <span class="badge b-garis"><i data-lucide="calendar-plus"></i>Diperpanjang 1×</span>
+      <span class="badge b-selesai"><i data-lucide="check-check"></i>Dikembalikan</span>
+      <span class="badge b-terlambat"><i data-lucide="ban"></i>Diban</span>
+      <span class="badge b-selesai"><i data-lucide="minus"></i>Dihapuskan</span>
+      <span class="badge b-tersedia"><i data-lucide="shield-check"></i>HP terverifikasi</span>
+      <span class="badge b-tenggat"><i data-lucide="shield-alert"></i>HP belum dicek</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Motif</h2><span class="cap">Sampul pengganti dipakai saat buku belum memiliki cover</span></header>
+    <div class="row" style="gap:48px">
+      <div class="col">
+        <div class="covers">
+          <div class="cover" style="background:var(--kain-1)"><div class="rules"></div><div class="t">Laskar Pelangi</div><div class="a">Andrea Hirata</div><div class="label">NOV<br>HIR<br>l</div></div>
+          <div class="cover" style="background:var(--kain-2)"><div class="rules"></div><div class="t">Bumi Manusia</div><div class="a">Pramoedya Ananta Toer</div><div class="label">SAS<br>PRA<br>b</div></div>
+          <div class="cover" style="background:var(--kain-3)"><div class="rules"></div><div class="t">Filosofi Teras</div><div class="a">Henry Manampiring</div><div class="label">PEN<br>MAN<br>f</div></div>
+        </div>
+        <div class="covers">
+          <div class="cover" style="background:var(--kain-4)"><div class="rules"></div><div class="t">Clean Code</div><div class="a">Robert C. Martin</div><div class="label">TEK<br>MAR<br>c</div></div>
+          <div class="cover" style="background:var(--kain-5)"><div class="rules"></div><div class="t">Ronggeng Dukuh Paruk</div><div class="a">Ahmad Tohari</div><div class="label">SAS<br>TOH<br>r</div></div>
+          <div class="cover" style="background:var(--kain-6)"><div class="rules"></div><div class="t">Atomic Habits</div><div class="a">James Clear</div><div class="label">PEN<br>CLE<br>a</div></div>
+        </div>
+        <span class="cap">Label: 3 huruf kategori · 3 huruf pengarang · huruf awal judul</span>
+      </div>
+
+      <div class="col" style="gap:24px">
+        <div class="slip">
+          <div class="head"><span>Kode pengajuan</span><span class="badge b-proses"><i data-lucide="clock"></i>Menunggu diambil</span></div>
+          <div class="kode">PJ-4821</div>
+          <div class="lines">
+            <div><span>Ambil di meja layanan</span><span class="mono">Sen, 17 Nov 2026</span></div>
+            <div><span>Paling lambat</span><span class="mono">15.00 WIB</span></div>
+            <div><span>Jumlah buku</span><span class="mono">2</span></div>
+          </div>
+          <span class="cap">Sebutkan kode ini kepada petugas.</span>
+        </div>
+
+        <div class="anggota">
+          <div class="atas">
+            <span class="kecil">Kartu anggota ProPusta</span>
+            <h2 style="color:#fff">rina</h2>
+            <span class="kecil mono">No. 000002 · sejak Okt 2026</span>
+          </div>
+          <div class="bawah">
+            <div><span class="cap">Skor kredit</span><span class="angka">105<span class="cap mono" style="font-size:12px"> / 150</span></span></div>
+            <div><span class="cap">Kuota pinjam</span><span class="angka">2<span class="cap mono" style="font-size:12px"> dari 3 tersisa</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:24px">
+        <div class="dialog">
+          <h2>Batalkan pengajuan PJ-4821?</h2>
+          <p style="color:var(--tinta-2)">Stok 2 buku dikembalikan ke rak. Skor kredit tidak berubah.</p>
+          <div class="aksi"><button class="btn btn-sekunder">Kembali</button><button class="btn btn-bahaya-isi">Batalkan Pengajuan</button></div>
+        </div>
+        <nav class="nav-bawah">
+          <a href="#" class="aktif"><i data-lucide="library"></i>Katalog</a>
+          <a href="#"><i data-lucide="list-plus"></i><span class="hitung">2</span>Daftar Pinjam</a>
+          <a href="#"><i data-lucide="book-open-check"></i>Pinjaman</a>
+          <a href="#"><i data-lucide="circle-user-round"></i>Profil</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Komposisi</h2><span class="cap">Katalog di HP dan meja layanan petugas</span></header>
+    <div class="row" style="gap:32px;flex-wrap:nowrap">
+      <div style="width:360px;flex:none;border:1px solid var(--garis);border-radius:16px;background:var(--latar);padding:16px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="brand" style="gap:8px"><div class="mark" style="width:32px;height:32px;border-radius:8px"><svg width="14" height="18" viewBox="0 0 20 24" fill="none"><rect x="2" y="1" width="16" height="22" rx="2" stroke="#fff" stroke-width="2"/><rect x="5" y="14" width="10" height="6" rx="1" fill="#fff"/></svg></div><b style="font-size:16px">ProPusta</b></div>
+          <span class="badge b-tersedia"><i data-lucide="door-open"></i>Buka s.d. 15.00</span>
+        </div>
+        <div class="input cari"><i data-lucide="search"></i>Cari judul atau penulis</div>
+        <div style="display:flex;gap:8px;overflow:hidden">
+          <span class="btn btn-sm" style="background:var(--tinta);color:#fff">Semua</span>
+          <span class="btn btn-sm btn-sekunder">Novel</span>
+          <span class="btn btn-sm btn-sekunder">Sastra Indonesia</span>
+        </div>
+        <h2 style="font-size:16px;font-weight:600">Sering dipinjam</h2>
+        <div class="grid-buku">
+          <div class="kartu-buku">
+            <div class="cover" style="background:var(--kain-1)"><div class="rules"></div><div class="t">Laskar Pelangi</div><div class="a">Andrea Hirata</div><div class="label">NOV<br>HIR<br>l</div></div>
+            <div class="judul">Laskar Pelangi</div>
+            <span class="cap" style="margin-top:-4px">Andrea Hirata</span>
+            <span class="badge b-tersedia" style="align-self:flex-start"><i data-lucide="check"></i>Tersedia 2/3</span>
+          </div>
+          <div class="kartu-buku">
+            <div class="cover" style="background:var(--kain-2)"><div class="rules"></div><div class="t">Laut Bercerita</div><div class="a">Leila S. Chudori</div><div class="label">NOV<br>CHU<br>l</div></div>
+            <div class="judul">Laut Bercerita</div>
+            <span class="cap" style="margin-top:-4px">Leila S. Chudori</span>
+            <span class="badge b-terlambat" style="align-self:flex-start"><i data-lucide="x"></i>Stok habis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="desk">
+        <aside class="side">
+          <div class="brand" style="gap:8px;padding:4px 12px 12px"><div class="mark" style="width:32px;height:32px;border-radius:8px"><svg width="14" height="18" viewBox="0 0 20 24" fill="none"><rect x="2" y="1" width="16" height="22" rx="2" stroke="#fff" stroke-width="2"/><rect x="5" y="14" width="10" height="6" rx="1" fill="#fff"/></svg></div><b>ProPusta</b></div>
+          <a href="#" class="aktif"><i data-lucide="layout-dashboard"></i>Ringkasan</a>
+          <a href="#"><i data-lucide="inbox"></i>Antrean Hari Ini<span class="n">5</span></a>
+          <div class="grup">Transaksi</div>
+          <a href="#"><i data-lucide="receipt-text"></i>Denda</a>
+          <a href="#"><i data-lucide="history"></i>Riwayat</a>
+          <div class="grup">Data</div>
+          <a href="#"><i data-lucide="book-copy"></i>Buku</a>
+          <a href="#"><i data-lucide="users"></i>Anggota</a>
+        </aside>
+        <div class="kerja">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div><h1 style="font-size:24px">Ringkasan</h1><span class="cap mono">Sabtu, 15 Nov 2026</span></div>
+            <button class="btn btn-primer"><i data-lucide="inbox"></i>Buka Antrean</button>
+          </div>
+          <div class="strip">
+            <a href="#"><span class="cap">Antrean hari ini</span><span class="besar">5</span><span class="cap">3 ambil · 2 kembali</span></a>
+            <a href="#"><span class="cap">Sedang dipinjam</span><span class="sedang">14</span></a>
+            <a href="#"><span class="cap">Terlambat</span><span class="sedang" style="color:var(--terlambat)">2</span></a>
+            <a href="#"><span class="cap">Denda belum lunas</span><span class="sedang">Rp3.500</span></a>
+          </div>
+          <table>
+            <thead><tr><th>Kode</th><th>Anggota</th><th>Buku</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="mono">PJ-4821</td><td>rina<div class="sub">Skor <span class="mono">105</span></div></td><td>Laskar Pelangi<div class="sub">+1 buku lain</div></td><td><span class="badge b-tersedia"><i data-lucide="shield-check"></i>HP terverifikasi</span></td><td style="text-align:right"><button class="btn btn-sekunder btn-sm">Proses</button></td></tr>
+              <tr><td class="mono">PJ-4822</td><td>sari<div class="sub">Skor <span class="mono" style="color:var(--tenggat)">45</span> · kuota 1</div></td><td>Atomic Habits</td><td><span class="badge b-tenggat"><i data-lucide="shield-alert"></i>HP belum dicek</span></td><td style="text-align:right"><button class="btn btn-sekunder btn-sm">Proses</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>
