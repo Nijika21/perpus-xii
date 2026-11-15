@@ -180,7 +180,8 @@ INSERT INTO buku (id_buku, id_kategori, judul, penulis, penerbit, tahun_terbit, 
 (7,  2, 'Ronggeng Dukuh Paruk', 'Ahmad Tohari', 'Gramedia Pustaka Utama', 1982, 'Kisah seorang ronggeng di sebuah dukuh kecil di Banyumas.', '/uploads/covers/ronggeng-dukuh-paruk.jpg', 1, 1),
 (8,  3, 'Filosofi Teras', 'Henry Manampiring', 'Penerbit Buku Kompas', 2018, 'Pengenalan filsafat Stoa untuk menghadapi kehidupan sehari-hari.', '/uploads/covers/filosofi-teras.jpg', 3, 3),
 (9,  3, 'Atomic Habits', 'James Clear', 'Gramedia Pustaka Utama', 2019, 'Cara membangun kebiasaan baik melalui perubahan kecil.', '/uploads/covers/atomic-habits.jpg', 2, 1),
-(10, 3, 'Sebuah Seni untuk Bersikap Bodo Amat', 'Mark Manson', 'Grasindo', 2018, 'Ajakan untuk memilih hal yang benar-benar penting dalam hidup.', '/uploads/covers/sebuah-seni-untuk-bersikap-bodo-amat.jpg', 2, 1);
+(10, 3, 'Sebuah Seni untuk Bersikap Bodo Amat', 'Mark Manson', 'Grasindo', 2018, 'Ajakan untuk memilih hal yang benar-benar penting dalam hidup.', '/uploads/covers/sebuah-seni-untuk-bersikap-bodo-amat.jpg', 2, 1),
+(11, 4, 'The Origin of Species', 'Charles Darwin', 'Gramedia Pustaka Utama', 2009, 'Karya ilmiah klasik Charles Darwin (terbit pertama 1859) yang memaparkan teori evolusi biologis melalui mekanisme seleksi alam dan adaptasi spesies.', '/uploads/covers/the-origin-of-species.jpg', 1, 0);
 
 INSERT INTO keranjang (id_pengguna, id_buku, ditambahkan_pada) VALUES
 (2, 4, '2026-11-02 21:10:00');
@@ -208,7 +209,8 @@ INSERT INTO peminjaman (id_peminjaman, id_pengajuan, id_buku, status, tanggal_pi
 (8,  8, 2,  'dipinjam',     DATE_SUB(CURDATE(), INTERVAL 9 DAY),  DATE_SUB(CURDATE(), INTERVAL 2 DAY), 0, NULL,      NULL, NULL, NULL),
 (9,  8, 5,  'dipinjam',     DATE_SUB(CURDATE(), INTERVAL 9 DAY),  DATE_SUB(CURDATE(), INTERVAL 2 DAY), 0, NULL,      NULL, NULL, NULL),
 (10, 9, 1,  'diajukan',     NULL,         NULL,         0, NULL,      NULL,         NULL,       NULL),
-(11, 9, 10, 'diajukan',     NULL,         NULL,         0, NULL,      NULL,         NULL,       NULL);
+(11, 9, 10, 'diajukan',     NULL,         NULL,         0, NULL,      NULL,         NULL,       NULL),
+(12, 7, 11, 'dipinjam',     DATE_SUB(CURDATE(), INTERVAL 11 DAY), DATE_ADD(CURDATE(), INTERVAL 1 DAY), 1, CURDATE(), NULL, NULL, NULL);
 
 INSERT INTO denda (id_denda, id_peminjaman, jenis, nominal, status, alasan_hapus, dibuat_pada, dibayar_pada) VALUES
 (1, 1, 'hilang', 89000, 'belum_lunas', NULL, '2026-10-08 14:20:00', NULL),
