@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import { SampulBuku } from '@/components/buku/SampulBuku';
 import Link from 'next/link';
 import { connection } from 'next/server';
 import {
@@ -29,7 +28,22 @@ function KartuBuku({ buku }: { buku: Buku }) {
       href={`/buku/${buku.id_buku}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#66584E]/15 bg-white transition hover:border-[#5C3D2E]/40"
     >
-      <SampulBuku {...buku} />
+      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-[#EFE7DA]">
+        {buku.cover ? (
+          <img
+            src={buku.cover}
+            alt={`Sampul ${buku.judul}`}
+            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div className="flex flex-col items-center gap-2 px-4 text-center text-[#5C3D2E]/70">
+            <BookOpen className="h-10 w-10" strokeWidth={1.5} />
+            <span className="line-clamp-2 text-xs font-medium">
+              {buku.judul}
+            </span>
+          </div>
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col justify-between gap-3 p-4">
         <div>

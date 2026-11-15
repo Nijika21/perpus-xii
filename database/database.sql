@@ -151,14 +151,13 @@ CREATE TABLE denda (
 
 -- =====================================================================
 -- DATA AWAL
--- Akun petugas awal wajib mengganti password pada login pertama.
 -- Akun member contoh hanya untuk demo; di-ban sebelum aplikasi dipakai nyata.
---   admin  / petugas123  (petugas)
+--   admin  / admin123    (petugas)
 --   rina, budi, sari, dimas / member123  (member)
 -- =====================================================================
 
 INSERT INTO pengguna (id_pengguna, username, no_hp, email, password, role, skor, hp_terverifikasi, wajib_ganti_password, status, dibuat_pada) VALUES
-(1, 'admin', '081200000001', 'admin@ganiworks.my.id', '$2y$12$iR9HHGKxW9JZdLF5dDK7/uVvE1ucUbhNXVCJROJcl7tkma70Nig/2', 'petugas', 100, 1, 1, 'aktif', '2026-09-28 08:00:00'),
+(1, 'admin', '081200000001', 'admin@ganiworks.my.id', '$2b$10$naMXeNkJLcOcASgFS8HDgOqTftmdoF5oBoJixhkxbz2Ih.fpQ9h8q', 'petugas', 100, 1, 0, 'aktif', '2026-09-28 08:00:00'),
 (2, 'rina',  '081234560001', 'rina@example.com',      '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member', 105, 1, 0, 'aktif', '2026-10-03 19:12:00'),
 (3, 'budi',  '081234560002', 'budi@example.com',      '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member',  95, 1, 0, 'aktif', '2026-10-05 16:40:00'),
 (4, 'sari',  '081234560003', NULL,                    '$2y$12$VqMdaSMH6XpERWcqlOkfpOoQVVQEjFVyRJBv.bdjLQDD2LCF70ACu', 'member',  45, 1, 0, 'aktif', '2026-09-30 10:05:00'),
@@ -171,17 +170,17 @@ INSERT INTO kategori (id_kategori, nama_kategori) VALUES
 (4, 'Teknologi');
 
 -- stok_tersedia = jumlah_eksemplar - buku yang sedang diajukan/dipinjam
-INSERT INTO buku (id_buku, id_kategori, judul, penulis, penerbit, tahun_terbit, sinopsis, jumlah_eksemplar, stok_tersedia) VALUES
-(1,  1, 'Laskar Pelangi', 'Andrea Hirata', 'Bentang Pustaka', 2005, 'Kisah sepuluh anak di Belitung yang bersekolah di sekolah yang hampir ditutup.', 3, 2),
-(2,  1, 'Negeri 5 Menara', 'Ahmad Fuadi', 'Gramedia Pustaka Utama', 2009, 'Perjalanan seorang santri di pondok pesantren bersama lima sahabatnya.', 2, 1),
-(3,  1, 'Pulang', 'Tere Liye', 'Republika', 2015, 'Kisah seorang anak desa yang tumbuh di dunia keras dan mencari makna pulang.', 2, 2),
-(4,  1, 'Hujan', 'Tere Liye', 'Gramedia Pustaka Utama', 2016, 'Cerita tentang persahabatan, cinta, dan kehilangan di masa depan.', 2, 2),
-(5,  1, 'Laut Bercerita', 'Leila S. Chudori', 'Kepustakaan Populer Gramedia', 2017, 'Kisah para aktivis mahasiswa dan keluarga yang ditinggalkan.', 2, 1),
-(6,  2, 'Bumi Manusia', 'Pramoedya Ananta Toer', 'Hasta Mitra', 1980, 'Kisah Minke, pemuda pribumi pada masa kolonial Hindia Belanda.', 2, 2),
-(7,  2, 'Ronggeng Dukuh Paruk', 'Ahmad Tohari', 'Gramedia Pustaka Utama', 1982, 'Kisah seorang ronggeng di sebuah dukuh kecil di Banyumas.', 1, 1),
-(8,  3, 'Filosofi Teras', 'Henry Manampiring', 'Penerbit Buku Kompas', 2018, 'Pengenalan filsafat Stoa untuk menghadapi kehidupan sehari-hari.', 3, 3),
-(9,  3, 'Atomic Habits', 'James Clear', 'Gramedia Pustaka Utama', 2019, 'Cara membangun kebiasaan baik melalui perubahan kecil.', 2, 1),
-(10, 3, 'Sebuah Seni untuk Bersikap Bodo Amat', 'Mark Manson', 'Grasindo', 2018, 'Ajakan untuk memilih hal yang benar-benar penting dalam hidup.', 2, 1);
+INSERT INTO buku (id_buku, id_kategori, judul, penulis, penerbit, tahun_terbit, sinopsis, cover, jumlah_eksemplar, stok_tersedia) VALUES
+(1,  1, 'Laskar Pelangi', 'Andrea Hirata', 'Bentang Pustaka', 2005, 'Kisah sepuluh anak di Belitung yang bersekolah di sekolah yang hampir ditutup.', '/uploads/covers/laskar-pelangi.jpg', 3, 2),
+(2,  1, 'Negeri 5 Menara', 'Ahmad Fuadi', 'Gramedia Pustaka Utama', 2009, 'Perjalanan seorang santri di pondok pesantren bersama lima sahabatnya.', '/uploads/covers/negeri-5-menara.jpg', 2, 1),
+(3,  1, 'Pulang', 'Tere Liye', 'Republika', 2015, 'Kisah seorang anak desa yang tumbuh di dunia keras dan mencari makna pulang.', '/uploads/covers/pulang.jpg', 2, 2),
+(4,  1, 'Hujan', 'Tere Liye', 'Gramedia Pustaka Utama', 2016, 'Cerita tentang persahabatan, cinta, dan kehilangan di masa depan.', '/uploads/covers/hujan.jpg', 2, 2),
+(5,  1, 'Laut Bercerita', 'Leila S. Chudori', 'Kepustakaan Populer Gramedia', 2017, 'Kisah para aktivis mahasiswa dan keluarga yang ditinggalkan.', '/uploads/covers/laut-bercerita.jpg', 2, 1),
+(6,  2, 'Bumi Manusia', 'Pramoedya Ananta Toer', 'Hasta Mitra', 1980, 'Kisah Minke, pemuda pribumi pada masa kolonial Hindia Belanda.', '/uploads/covers/bumi-manusia.jpg', 2, 2),
+(7,  2, 'Ronggeng Dukuh Paruk', 'Ahmad Tohari', 'Gramedia Pustaka Utama', 1982, 'Kisah seorang ronggeng di sebuah dukuh kecil di Banyumas.', '/uploads/covers/ronggeng-dukuh-paruk.jpg', 1, 1),
+(8,  3, 'Filosofi Teras', 'Henry Manampiring', 'Penerbit Buku Kompas', 2018, 'Pengenalan filsafat Stoa untuk menghadapi kehidupan sehari-hari.', '/uploads/covers/filosofi-teras.jpg', 3, 3),
+(9,  3, 'Atomic Habits', 'James Clear', 'Gramedia Pustaka Utama', 2019, 'Cara membangun kebiasaan baik melalui perubahan kecil.', '/uploads/covers/atomic-habits.jpg', 2, 1),
+(10, 3, 'Sebuah Seni untuk Bersikap Bodo Amat', 'Mark Manson', 'Grasindo', 2018, 'Ajakan untuk memilih hal yang benar-benar penting dalam hidup.', '/uploads/covers/sebuah-seni-untuk-bersikap-bodo-amat.jpg', 2, 1);
 
 INSERT INTO keranjang (id_pengguna, id_buku, ditambahkan_pada) VALUES
 (2, 4, '2026-11-02 21:10:00');

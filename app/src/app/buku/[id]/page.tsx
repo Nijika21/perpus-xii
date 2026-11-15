@@ -1,9 +1,8 @@
 import { Suspense } from 'react';
-import { SampulBuku } from '@/components/buku/SampulBuku';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
-import { ArrowLeft, BookmarkPlus, Send } from 'lucide-react';
+import { ArrowLeft, BookOpen, BookmarkPlus, Send } from 'lucide-react';
 import { getSession } from '@/lib/session';
 import { BukuService } from '@/services/BukuService';
 
@@ -36,7 +35,20 @@ async function DetailBukuKonten({ params }: { params: ParamsProps }) {
     <div className="overflow-hidden rounded-2xl border border-[#66584E]/15 bg-white">
       <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-3 md:p-8">
         <div className="md:col-span-1">
-          <SampulBuku {...buku} className="mx-auto max-w-[240px] md:max-w-none" />
+          <div className="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#66584E]/15 bg-[#EFE7DA]">
+            {buku.cover ? (
+              <img
+                src={buku.cover}
+                alt={`Sampul ${buku.judul}`}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-3 px-6 text-center text-[#5C3D2E]/70">
+                <BookOpen className="h-14 w-14" strokeWidth={1.5} />
+                <span className="text-sm font-medium">{buku.judul}</span>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-col justify-between gap-6 md:col-span-2">
