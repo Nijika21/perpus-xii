@@ -1,11 +1,10 @@
-# Internal notes & IDE workspace
-CLAUDE.md
-GEMINI.md
-HANDOFF.md
-.claude/
+# IDE workspace
 .obsidian/workspace.json
 
 # OS & Temp
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Environment
+.env
