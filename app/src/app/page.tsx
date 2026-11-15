@@ -7,10 +7,10 @@ import {
   LayoutDashboard,
   LogIn,
   LogOut,
-  Search,
   UserCog,
   UserPlus,
 } from 'lucide-react';
+import { FilterKatalog } from './FilterKatalog';
 import { logoutAction } from '@/actions/auth';
 import { getSession } from '@/lib/session';
 import { BukuService } from '@/services/BukuService';
@@ -167,53 +167,11 @@ async function KatalogKonten({
 
   return (
     <div className="space-y-8">
-      <section className="rounded-2xl border border-[#66584E]/15 bg-white p-6">
-        <form
-          method="GET"
-          action="/"
-          className="flex flex-col gap-3 md:flex-row md:items-center"
-        >
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#66584E]" />
-            <input
-              type="text"
-              name="q"
-              defaultValue={q}
-              placeholder="Cari judul buku atau nama penulis..."
-              className="min-h-[44px] w-full rounded-lg border border-[#66584E]/25 bg-[#FAF9F7]/50 pr-3 pl-9 text-sm text-[#261C15] outline-none focus:border-[#5C3D2E] focus:bg-white"
-            />
-          </div>
-
-          <select
-            name="kategori"
-            defaultValue={kategoriStr}
-            className="min-h-[44px] rounded-lg border border-[#66584E]/25 bg-[#FAF9F7]/50 px-3 text-sm text-[#261C15] outline-none focus:border-[#5C3D2E]"
-          >
-            <option value="">Semua Kategori</option>
-            {daftarKategori.map((kat) => (
-              <option key={kat.id_kategori} value={kat.id_kategori}>
-                {kat.nama_kategori}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="submit"
-            className="min-h-[44px] rounded-xl bg-[#5C3D2E] px-6 text-sm font-semibold text-white hover:bg-[#3E271D]"
-          >
-            Cari Buku
-          </button>
-
-          {sedangFilter && (
-            <Link
-              href="/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#66584E]/25 px-4 text-sm font-medium text-[#261C15] hover:bg-[#EFE7DA]"
-            >
-              Reset
-            </Link>
-          )}
-        </form>
-      </section>
+      <FilterKatalog
+        initialQ={q}
+        initialKategori={kategoriStr}
+        daftarKategori={daftarKategori}
+      />
 
       {sedangFilter ? (
         <section className="space-y-4">
