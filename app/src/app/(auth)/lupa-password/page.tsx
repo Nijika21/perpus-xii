@@ -3,22 +3,15 @@
 import { useActionState } from 'react';
 import Link from 'next/link';
 import { mintaResetPasswordAction } from '@/actions/auth';
-import { ArrowLeft, Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
+import { TombolKembali } from '@/components/ui/TombolKembali';
 
 export default function LupaPasswordPage() {
   const [state, formAction, isPending] = useActionState(mintaResetPasswordAction, {});
 
   return (
     <div className="p-6 flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <Link
-          href="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-tinta-2 hover:text-sampul min-h-[44px]"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Masuk</span>
-        </Link>
-      </div>
+      <TombolKembali fallback="/login" />
 
       <div>
         <h1 className="text-xl font-bold text-tinta">Pemulihan Kata Sandi</h1>

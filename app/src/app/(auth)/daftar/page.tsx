@@ -3,7 +3,8 @@
 import { useActionState, useState } from 'react';
 import Link from 'next/link';
 import { daftarAction } from '@/actions/auth';
-import { ArrowLeft, User, Phone, Mail, Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { User, Phone, Mail, Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { TombolKembali } from '@/components/ui/TombolKembali';
 
 export default function DaftarPage() {
   const [state, formAction, isPending] = useActionState(daftarAction, {});
@@ -11,15 +12,7 @@ export default function DaftarPage() {
 
   return (
     <div className="p-6 sm:p-8 flex flex-col gap-5">
-      <div className="flex items-center justify-between">
-        <Link
-          href="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-tinta-2 hover:text-sampul transition-colors min-h-[44px]"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Masuk</span>
-        </Link>
-      </div>
+      <TombolKembali fallback="/login" />
 
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-tinta">Pendaftaran Anggota</h1>

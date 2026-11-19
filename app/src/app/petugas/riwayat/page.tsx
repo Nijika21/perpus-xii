@@ -3,6 +3,7 @@ import { wajibLogin } from '@/lib/auth-guard';
 import { formatTanggalSingkat } from '@/lib/tanggal';
 import { LaporanService } from '@/services/LaporanService';
 import { BadgeStatus, type VarianStatus } from '@/components/ui/BadgeStatus';
+import { FilterUrlBar } from '@/components/petugas/FilterUrlBar';
 
 type SearchParamsProps = Promise<{
   q?: string;
@@ -53,66 +54,15 @@ export default async function RiwayatPetugasPage({
         </p>
       </div>
 
-      <form
-        method="GET"
-        className="flex flex-wrap items-end gap-3 rounded-2xl border border-garis bg-white p-4"
-      >
-        <div className="min-w-[200px] flex-1 space-y-1">
-          <label htmlFor="q" className="text-xs font-semibold text-tinta-2">
-            Anggota / Kode / Judul
-          </label>
-          <input
-            id="q"
-            name="q"
-            type="text"
-            defaultValue={q}
-            placeholder="Cari username, PJ-XXXX, judul..."
-            className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
-          />
-        </div>
-
-        <div className="space-y-1">
-          <label htmlFor="dari" className="text-xs font-semibold text-tinta-2">
-            Dari Tanggal
-          </label>
-          <input
-            id="dari"
-            name="dari"
-            type="date"
-            defaultValue={dari}
-            className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-          />
-        </div>
-
-        <div className="space-y-1">
-          <label htmlFor="sampai" className="text-xs font-semibold text-tinta-2">
-            Sampai Tanggal
-          </label>
-          <input
-            id="sampai"
-            name="sampai"
-            type="date"
-            defaultValue={sampai}
-            className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan"
-        >
-          Terapkan
-        </button>
-
-        {(q || dari || sampai) && (
-          <Link
-            href="/petugas/riwayat"
-            className="inline-flex min-h-[44px] items-center rounded-xl border border-garis px-4 text-sm font-medium text-tinta-2 hover:bg-redup"
-          >
-            Reset
-          </Link>
-        )}
-      </form>
+      <FilterUrlBar
+        basePath="/petugas/riwayat"
+        initialQ={q}
+        initialDari={dari}
+        initialSampai={sampai}
+        tampilkanCari
+        tampilkanTanggal
+        placeholderCari="Cari username, PJ-XXXX, atau judul..."
+      />
 
       <div className="overflow-x-auto rounded-2xl border border-garis bg-white">
         <table className="w-full text-left text-sm">

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Ban,
   CheckCircle2,
@@ -43,7 +44,22 @@ export default function KelolaAnggotaClient({
   daftarAnggota: AnggotaRingkas[];
   filterAwal: FilterAwal;
 }) {
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [q, setQ] = useState(filterAwal.q);
+  const [statusFilter, setStatusFilter] = useState(filterAwal.status);
   const [modal, setModal] = useState<ModalAnggota>(null);
+
+  const terapkanFilter = (nextQ: string, nextStatus: string) => {
+    const p = new URLSearchParams();
+    if (nextQ.trim()) p.set('q', nextQ.trim());
+    if (nextStatus && nextStatus !== 'semua') p.set('status', nextStatus);
+    const qs = p.toString();
+    startTransition(() => {
+      router.replace(qs ? `/petugas/anggota?${qs}` : '/petugas/anggota', { scroll: false });
+    });
+  };
   const [errorModal, setErrorModal] = useState<string | null>(null);
 
   const tutupModal = () => {
@@ -111,39 +127,38 @@ export default function KelolaAnggotaClient({
 
       <section className="rounded-2xl border border-garis bg-white p-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <form
-            method="GET"
-            action="/petugas/anggota"
-            className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
               <input
                 type="text"
-                name="q"
-                defaultValue={filterAwal.q}
+                value={q}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setQ(val);
+                  if (timerRef.current) clearTimeout(timerRef.current);
+                  timerRef.current = setTimeout(() => terapkanFilter(val, statusFilter), 200);
+                }}
                 placeholder="Cari username atau no. HP..."
                 className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul"
               />
             </div>
 
             <select
-              name="status"
-              defaultValue={filterAwal.status}
+              value={statusFilter}
+              onChange={(e) => {
+                const val = e.target.value as 'semua' | 'aktif' | 'diban';
+                setStatusFilter(val);
+                if (timerRef.current) clearTimeout(timerRef.current);
+                terapkanFilter(q, val);
+              }}
               className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
             >
               <option value="semua">Semua Status</option>
               <option value="aktif">Aktif</option>
               <option value="diban">Diban</option>
             </select>
-
-            <button
-              type="submit"
-              className="min-h-[44px] cursor-pointer rounded-xl border border-garis-input bg-white px-4 text-sm font-semibold text-tinta hover:bg-redup"
-            >
-              Terapkan
-            </button>
-          </form>
+          </div>
 
           <button
             type="button"

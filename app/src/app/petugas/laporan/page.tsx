@@ -1,6 +1,7 @@
 import { wajibLogin } from '@/lib/auth-guard';
-import { formatRupiah, formatTanggalSingkat } from '@/lib/tanggal';
+import { ambilWaktuWibSekarang, formatRupiah, formatTanggalSingkat } from '@/lib/tanggal';
 import { LaporanService } from '@/services/LaporanService';
+import { FilterUrlBar } from '@/components/petugas/FilterUrlBar';
 import { TombolCetak } from './TombolCetak';
 
 type SearchParamsProps = Promise<{
@@ -15,6 +16,8 @@ export default async function LaporanPetugasPage({
 }) {
   await wajibLogin('petugas');
   const params = await searchParams;
+  const { tanggal: hariIni } = ambilWaktuWibSekarang();
+  const awalBulan = `${hariIni.slice(0, 7)}-01`;
   const rekap = await LaporanService.rekapLaporanCetak({
     dari: params.dari,
     sampai: params.sampai,
@@ -34,41 +37,15 @@ export default async function LaporanPetugasPage({
         <TombolCetak />
       </div>
 
-      <form
-        method="GET"
-        className="no-print flex flex-wrap items-end gap-3 rounded-2xl border border-garis bg-white p-4"
-      >
-        <div className="space-y-1">
-          <label htmlFor="dari" className="text-xs font-semibold text-tinta-2">
-            Dari Tanggal
-          </label>
-          <input
-            id="dari"
-            name="dari"
-            type="date"
-            defaultValue={rekap.dari}
-            className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-          />
-        </div>
-        <div className="space-y-1">
-          <label htmlFor="sampai" className="text-xs font-semibold text-tinta-2">
-            Sampai Tanggal
-          </label>
-          <input
-            id="sampai"
-            name="sampai"
-            type="date"
-            defaultValue={rekap.sampai}
-            className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-          />
-        </div>
-        <button
-          type="submit"
-          className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-garis-input bg-white px-5 text-sm font-semibold text-tinta hover:bg-redup"
-        >
-          Tampilkan Periode
-        </button>
-      </form>
+      <FilterUrlBar
+        basePath="/petugas/laporan"
+        initialDari={rekap.dari}
+        initialSampai={rekap.sampai}
+        defaultDari={awalBulan}
+        defaultSampai={hariIni}
+        tampilkanCari={false}
+        tampilkanTanggal
+      />
 
       {/* Ringkasan Angka */}
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-3">

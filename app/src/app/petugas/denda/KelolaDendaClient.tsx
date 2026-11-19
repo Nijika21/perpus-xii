@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Ban, Check, Pencil, Search } from 'lucide-react';
 import {
@@ -26,6 +26,7 @@ export function KelolaDendaClient({
   kataKunci: string;
 }) {
   const router = useRouter();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [q, setQ] = useState(kataKunci);
   const [ubahTarget, setUbahTarget] = useState<Denda | null>(null);
   const [nominalBaru, setNominalBaru] = useState('');
@@ -59,22 +60,21 @@ export function KelolaDendaClient({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-garis bg-white p-4">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            terapkanFilter(statusFilter, q);
-          }}
-          className="relative flex-1 min-w-[220px]"
-        >
+        <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
           <input
             type="text"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value;
+              setQ(val);
+              if (timerRef.current) clearTimeout(timerRef.current);
+              timerRef.current = setTimeout(() => terapkanFilter(statusFilter, val), 200);
+            }}
             placeholder="Cari username, kode PJ-XXXX, atau judul buku..."
             className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul"
           />
-        </form>
+        </div>
 
         <div className="flex flex-wrap gap-1.5">
           {(

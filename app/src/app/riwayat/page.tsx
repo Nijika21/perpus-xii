@@ -1,11 +1,10 @@
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { wajibLogin } from '@/lib/auth-guard';
 import { buatPayloadSesi } from '@/lib/session';
 import { formatRupiah, formatTanggalSingkat } from '@/lib/tanggal';
 import { LaporanService } from '@/services/LaporanService';
 import { PengajuanService } from '@/services/PengajuanService';
 import { BadgeStatus, type VarianStatus } from '@/components/ui/BadgeStatus';
+import { TombolKembali } from '@/components/ui/TombolKembali';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 
 function labelStatusPinjam(status: string, statusPengajuan?: string): { teks: string; varian: VarianStatus } {
@@ -33,20 +32,14 @@ export default async function RiwayatMemberPage() {
       />
 
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-12">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <TombolKembali fallback="/pinjaman-saya" />
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-tinta">Riwayat Peminjaman</h1>
-            <p className="mt-1 text-xs text-tinta-2">
+            <p className="mt-0.5 text-xs text-tinta-2">
               Catatan seluruh peminjaman, perubahan skor, dan denda akun Anda.
             </p>
           </div>
-          <Link
-            href="/pinjaman-saya"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-garis bg-white px-4 text-sm font-medium text-tinta hover:bg-redup"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Pinjaman Saya</span>
-          </Link>
         </div>
 
         <section className="space-y-3">

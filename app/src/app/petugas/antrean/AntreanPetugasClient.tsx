@@ -1,12 +1,13 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   AlertTriangle,
   Check,
   CheckCircle2,
   Phone,
+  RefreshCw,
   RotateCcw,
   Search,
   X,
@@ -45,9 +46,22 @@ export function AntreanPetugasClient({
   tabAwal: TabAntrean;
 }) {
   const router = useRouter();
+  const [isRefreshing, startTransition] = useTransition();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [tab, setTab] = useState<TabAntrean>(tabAwal);
   const [q, setQ] = useState(kataKunci);
   const [tgl, setTgl] = useState(tanggalFilter);
+
+  // Muat ulang antrean otomatis saat tab browser kembali aktif agar pengajuan baru langsung muncul.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        startTransition(() => router.refresh());
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [router]);
 
   const [tolakTarget, setTolakTarget] = useState<Pengajuan | null>(null);
   const [alasanTolak, setAlasanTolak] = useState('');
@@ -100,28 +114,28 @@ export function AntreanPetugasClient({
     <div className="space-y-6">
       {/* Bar Pencarian & Tanggal */}
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-garis bg-white p-4">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            terapkanFilter(tab, q, tgl, semuaTanggal);
-          }}
-          className="relative flex-1 min-w-[220px]"
-        >
+        <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
           <input
             type="text"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value;
+              setQ(val);
+              if (timerRef.current) clearTimeout(timerRef.current);
+              timerRef.current = setTimeout(() => terapkanFilter(tab, val, tgl, semuaTanggal), 200);
+            }}
             placeholder="Cari username, kode PJ-XXXX, atau judul..."
             className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul"
           />
-        </form>
+        </div>
 
         <input
           type="date"
           value={tgl}
           onChange={(e) => {
             setTgl(e.target.value);
+            if (timerRef.current) clearTimeout(timerRef.current);
             terapkanFilter(tab, q, e.target.value, false);
           }}
           className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
@@ -136,13 +150,25 @@ export function AntreanPetugasClient({
               : 'border-garis-input bg-white text-tinta hover:bg-redup'
           }`}
         >
-          {semuaTanggal ? 'Menampilkan Semua Tanggal' : 'Tampilkan Semua Tanggal'}
+          {semuaTanggal ? 'Semua Tanggal' : 'Lihat Semua Tanggal'}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => startTransition(() => router.refresh())}
+          disabled={isRefreshing}
+          aria-label="Muat ulang antrean"
+          title="Muat ulang antrean"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-garis-input bg-white text-tinta hover:bg-redup disabled:opacity-50"
+        >
+          <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
         </button>
 
         {(q || semuaTanggal) && (
           <button
             type="button"
             onClick={() => {
+              if (timerRef.current) clearTimeout(timerRef.current);
               setQ('');
               terapkanFilter(tab, '', tanggalFilter, false);
             }}

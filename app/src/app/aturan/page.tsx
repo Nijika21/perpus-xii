@@ -1,8 +1,8 @@
-import Link from 'next/link';
-import { AlertCircle, ArrowLeft, BookOpen, Clock, LayoutDashboard, ShieldCheck } from 'lucide-react';
+import { AlertCircle, BookOpen, Clock, ShieldCheck } from 'lucide-react';
 import { getSession } from '@/lib/session';
 import { PengajuanService } from '@/services/PengajuanService';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
+import { TombolKembali } from '@/components/ui/TombolKembali';
 
 export default async function AturanPage() {
   const session = await getSession();
@@ -16,23 +16,8 @@ export default async function AturanPage() {
       <MemberHeader session={session} jumlahKeranjang={jumlahKeranjang} aktif="katalog" />
 
       <main className={`mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 ${isMember ? 'pb-24 sm:pb-12' : ''}`}>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-garis bg-white px-4 text-sm font-medium text-tinta hover:bg-redup"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Kembali ke Katalog</span>
-          </Link>
-          {session?.role === 'petugas' && (
-            <Link
-              href="/petugas/dashboard"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-garis bg-white px-4 text-sm font-medium text-tinta hover:bg-redup"
-            >
-              <LayoutDashboard className="h-4 w-4 text-sampul" />
-              <span>Panel Petugas</span>
-            </Link>
-          )}
+        <div className="flex items-center gap-2">
+          <TombolKembali fallback="/" />
         </div>
 
         <header className="rounded-2xl border border-garis bg-white p-6">

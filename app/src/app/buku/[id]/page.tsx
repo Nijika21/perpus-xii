@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen, BookmarkPlus, Send } from 'lucide-react';
+import { BookOpen, BookmarkPlus, Send } from 'lucide-react';
 import { getSession } from '@/lib/session';
 import { BukuService } from '@/services/BukuService';
 import { PengajuanService } from '@/services/PengajuanService';
 import { BadgeStatus } from '@/components/ui/BadgeStatus';
+import { TombolKembali } from '@/components/ui/TombolKembali';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 import { AksiDetailBuku } from './AksiDetailBuku';
 
@@ -48,13 +49,7 @@ export default async function DetailBukuPage({ params }: { params: ParamsProps }
       <MemberHeader session={session} jumlahKeranjang={jumlahKeranjang} aktif="katalog" />
 
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-12">
-        <Link
-          href="/"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-garis bg-white px-4 text-sm font-medium text-tinta hover:bg-redup"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Kembali ke Katalog</span>
-        </Link>
+        <TombolKembali fallback="/" />
 
         <div className="overflow-hidden rounded-2xl border border-garis bg-white">
           <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-3 md:p-8">

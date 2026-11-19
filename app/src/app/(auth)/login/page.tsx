@@ -4,7 +4,8 @@ import { Suspense, useActionState, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { loginAction } from '@/actions/auth';
-import { Eye, EyeOff, ArrowLeft, BookOpen } from 'lucide-react';
+import { Eye, EyeOff, BookOpen } from 'lucide-react';
+import { TombolKembali } from '@/components/ui/TombolKembali';
 
 const inputClass =
   'w-full min-h-[44px] px-3 rounded-lg border border-garis-input bg-white text-sm text-tinta placeholder:text-tinta-3 focus:outline-none focus:border-sampul focus:ring-3 focus:ring-sampul/20 transition';
@@ -19,13 +20,7 @@ function LoginForm() {
 
   return (
     <div className="p-6 sm:p-8 flex flex-col gap-6">
-      <Link
-        href="/"
-        className="inline-flex min-h-[44px] items-center gap-1 self-start text-sm font-medium text-tinta-2 hover:text-sampul"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Katalog
-      </Link>
+      <TombolKembali fallback="/" />
 
       <div className="flex flex-col gap-3">
         <div className="w-10 h-10 rounded-xl bg-sampul text-white flex items-center justify-center">
