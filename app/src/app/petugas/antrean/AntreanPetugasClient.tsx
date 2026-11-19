@@ -7,7 +7,6 @@ import {
   Check,
   CheckCircle2,
   Phone,
-  RefreshCw,
   RotateCcw,
   Search,
   X,
@@ -33,7 +32,6 @@ export function AntreanPetugasClient({
   antreanKembali,
   semuaDipinjam,
   tanggalFilter,
-  semuaTanggal,
   kataKunci,
   tabAwal,
 }: {
@@ -41,26 +39,29 @@ export function AntreanPetugasClient({
   antreanKembali: Peminjaman[];
   semuaDipinjam: Peminjaman[];
   tanggalFilter: string;
-  semuaTanggal: boolean;
   kataKunci: string;
   tabAwal: TabAntrean;
 }) {
   const router = useRouter();
-  const [isRefreshing, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [tab, setTab] = useState<TabAntrean>(tabAwal);
   const [q, setQ] = useState(kataKunci);
   const [tgl, setTgl] = useState(tanggalFilter);
 
-  // Muat ulang antrean otomatis saat tab browser kembali aktif agar pengajuan baru langsung muncul.
+  // Muat ulang antrean otomatis saat tab/jendela kembali aktif agar pengajuan baru langsung tampil.
   useEffect(() => {
-    const onVisible = () => {
+    const muatUlang = () => {
       if (document.visibilityState === 'visible') {
         startTransition(() => router.refresh());
       }
     };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
+    document.addEventListener('visibilitychange', muatUlang);
+    window.addEventListener('focus', muatUlang);
+    return () => {
+      document.removeEventListener('visibilitychange', muatUlang);
+      window.removeEventListener('focus', muatUlang);
+    };
   }, [router]);
 
   const [tolakTarget, setTolakTarget] = useState<Pengajuan | null>(null);
@@ -87,15 +88,11 @@ export function AntreanPetugasClient({
   const pesanSukses = stateSetujui.message || stateTolak.message || stateKembali.message;
   const pesanError = stateSetujui.error || stateTolak.error || stateKembali.error;
 
-  const terapkanFilter = (nextTab: TabAntrean, nextQ: string, nextTgl: string, allDate: boolean) => {
+  const terapkanFilter = (nextTab: TabAntrean, nextQ: string, nextTgl: string) => {
     const p = new URLSearchParams();
     p.set('tab', nextTab);
     if (nextQ.trim()) p.set('q', nextQ.trim());
-    if (allDate) {
-      p.set('semua', '1');
-    } else if (nextTgl) {
-      p.set('tanggal', nextTgl);
-    }
+    if (nextTgl) p.set('tanggal', nextTgl);
     router.replace(`/petugas/antrean?${p.toString()}`, { scroll: false });
   };
 
@@ -112,7 +109,7 @@ export function AntreanPetugasClient({
 
   return (
     <div className="space-y-6">
-      {/* Bar Pencarian & Tanggal */}
+      {/* Bar Pencarian & Filter Tanggal Opsional */}
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-garis bg-white p-4">
         <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
@@ -123,7 +120,7 @@ export function AntreanPetugasClient({
               const val = e.target.value;
               setQ(val);
               if (timerRef.current) clearTimeout(timerRef.current);
-              timerRef.current = setTimeout(() => terapkanFilter(tab, val, tgl, semuaTanggal), 200);
+              timerRef.current = setTimeout(() => terapkanFilter(tab, val, tgl), 200);
             }}
             placeholder="Cari username, kode PJ-XXXX, atau judul..."
             className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul"
@@ -133,46 +130,25 @@ export function AntreanPetugasClient({
         <input
           type="date"
           value={tgl}
+          aria-label="Filter tanggal"
           onChange={(e) => {
             setTgl(e.target.value);
             if (timerRef.current) clearTimeout(timerRef.current);
-            terapkanFilter(tab, q, e.target.value, false);
+            terapkanFilter(tab, q, e.target.value);
           }}
           className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
         />
 
-        <button
-          type="button"
-          onClick={() => terapkanFilter(tab, q, tgl, !semuaTanggal)}
-          className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border px-4 text-xs font-semibold transition ${
-            semuaTanggal
-              ? 'border-sampul bg-sampul-muda text-sampul'
-              : 'border-garis-input bg-white text-tinta hover:bg-redup'
-          }`}
-        >
-          {semuaTanggal ? 'Semua Tanggal' : 'Lihat Semua Tanggal'}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => startTransition(() => router.refresh())}
-          disabled={isRefreshing}
-          aria-label="Muat ulang antrean"
-          title="Muat ulang antrean"
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-garis-input bg-white text-tinta hover:bg-redup disabled:opacity-50"
-        >
-          <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-        </button>
-
-        {(q || semuaTanggal) && (
+        {(q || tgl) && (
           <button
             type="button"
             onClick={() => {
               if (timerRef.current) clearTimeout(timerRef.current);
               setQ('');
-              terapkanFilter(tab, '', tanggalFilter, false);
+              setTgl('');
+              terapkanFilter(tab, '', '');
             }}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-xl border border-garis px-3 text-xs font-medium text-tinta-2 hover:bg-redup"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-xl border border-garis-input bg-white px-3.5 text-xs font-medium text-tinta hover:bg-redup"
           >
             <X className="h-4 w-4" />
             <span>Reset</span>
@@ -194,7 +170,7 @@ export function AntreanPetugasClient({
             type="button"
             onClick={() => {
               setTab(item.key);
-              terapkanFilter(item.key, q, tgl, semuaTanggal);
+              terapkanFilter(item.key, q, tgl);
             }}
             className={`min-h-[44px] cursor-pointer rounded-xl px-4 text-sm font-semibold transition ${
               tab === item.key
