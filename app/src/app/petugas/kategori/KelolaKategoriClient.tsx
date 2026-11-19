@@ -53,7 +53,7 @@ export default function KelolaKategoriClient({
       {stateTambah.error && (
         <div
           role="alert"
-          className="rounded-xl border border-[#9E2A2B]/30 bg-[#FCEAEA] px-4 py-3 text-sm text-[#9E2A2B]"
+          className="rounded-xl border border-terlambat/30 bg-terlambat-muda px-4 py-3 text-sm text-terlambat"
         >
           {stateTambah.error}
         </div>
@@ -62,14 +62,14 @@ export default function KelolaKategoriClient({
       {pesanSukses && (
         <div
           role="status"
-          className="rounded-xl border border-[#2D5A43]/30 bg-[#E6F3EC] px-4 py-3 text-sm text-[#2D5A43]"
+          className="rounded-xl border border-tersedia/30 bg-tersedia-muda px-4 py-3 text-sm text-tersedia"
         >
           {pesanSukses}
         </div>
       )}
 
-      <section className="rounded-2xl border border-[#66584E]/15 bg-white p-6">
-        <h2 className="text-base font-semibold text-[#261C15]">Tambah Kategori Baru</h2>
+      <section className="rounded-2xl border border-tinta-2/15 bg-white p-6">
+        <h2 className="text-base font-semibold text-tinta">Tambah Kategori Baru</h2>
         <form
           action={formTambah}
           className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center"
@@ -81,12 +81,12 @@ export default function KelolaKategoriClient({
             minLength={2}
             maxLength={50}
             placeholder="Contoh: Sains & Matematika"
-            className="min-h-[44px] flex-1 rounded-lg border border-[#66584E]/25 bg-[#FAF9F7]/50 px-3 text-sm text-[#261C15] outline-none focus:border-[#5C3D2E] focus:bg-white"
+            className="min-h-[44px] flex-1 rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul focus:bg-white"
           />
           <button
             type="submit"
             disabled={pendingTambah}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#5C3D2E] px-5 text-sm font-semibold text-white transition hover:bg-[#3E271D] disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan disabled:opacity-60"
           >
             <Plus className="h-4 w-4" />
             <span>{pendingTambah ? 'Menyimpan...' : 'Tambah Kategori'}</span>
@@ -94,21 +94,21 @@ export default function KelolaKategoriClient({
         </form>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#66584E]/15 bg-white">
-        <div className="border-b border-[#66584E]/10 px-6 py-4">
-          <h2 className="text-base font-semibold text-[#261C15]">
+      <section className="overflow-hidden rounded-2xl border border-tinta-2/15 bg-white">
+        <div className="border-b border-tinta-2/10 px-6 py-4">
+          <h2 className="text-base font-semibold text-tinta">
             Daftar Kategori ({daftarKategori.length})
           </h2>
         </div>
 
         {daftarKategori.length === 0 ? (
-          <div className="p-8 text-center text-sm text-[#66584E]">
+          <div className="p-8 text-center text-sm text-tinta-2">
             Belum ada kategori terdaftar.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#EFE7DA]/60 text-xs font-semibold uppercase tracking-wide text-[#66584E]">
+              <thead className="bg-katalog/60 text-xs font-semibold uppercase tracking-wide text-tinta-2">
                 <tr>
                   <th className="px-6 py-3">ID</th>
                   <th className="px-6 py-3">Nama Kategori</th>
@@ -116,18 +116,18 @@ export default function KelolaKategoriClient({
                   <th className="px-6 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#66584E]/10">
+              <tbody className="divide-y divide-tinta-2/10">
                 {daftarKategori.map((kat) => {
                   const jmlBuku = kat.jumlah_buku ?? 0;
                   return (
-                    <tr key={kat.id_kategori} className="hover:bg-[#FAF9F7]/50">
-                      <td className="px-6 py-4 font-mono tabular-nums text-xs text-[#66584E]">
+                    <tr key={kat.id_kategori} className="hover:bg-latar/50">
+                      <td className="px-6 py-4 font-mono tabular-nums text-xs text-tinta-2">
                         #{kat.id_kategori}
                       </td>
-                      <td className="px-6 py-4 font-medium text-[#261C15]">
+                      <td className="px-6 py-4 font-medium text-tinta">
                         {kat.nama_kategori}
                       </td>
-                      <td className="px-6 py-4 font-mono tabular-nums text-[#66584E]">
+                      <td className="px-6 py-4 font-mono tabular-nums text-tinta-2">
                         {jmlBuku} judul
                       </td>
                       <td className="px-6 py-4 text-right">
@@ -138,7 +138,7 @@ export default function KelolaKategoriClient({
                               setErrorModal(null);
                               setModal({ mode: 'ubah', item: kat });
                             }}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#66584E]/25 px-3 text-xs font-medium text-[#261C15] transition hover:bg-[#EFE7DA]"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-tinta-2/25 px-3 text-xs font-medium text-tinta transition hover:bg-katalog"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             <span>Ubah</span>
@@ -155,7 +155,7 @@ export default function KelolaKategoriClient({
                                 ? 'Kategori yang masih memiliki buku tidak dapat dihapus'
                                 : 'Hapus kategori'
                             }
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#9E2A2B]/25 px-3 text-xs font-medium text-[#9E2A2B] transition hover:bg-[#FCEAEA] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-terlambat/25 px-3 text-xs font-medium text-terlambat transition hover:bg-terlambat-muda disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>Hapus</span>
@@ -182,7 +182,7 @@ export default function KelolaKategoriClient({
             <div>
               <label
                 htmlFor="edit_nama_kategori"
-                className="mb-1.5 block text-xs font-medium text-[#66584E]"
+                className="mb-1.5 block text-xs font-medium text-tinta-2"
               >
                 Nama Kategori
               </label>
@@ -194,21 +194,21 @@ export default function KelolaKategoriClient({
                 required
                 minLength={2}
                 maxLength={50}
-                className="min-h-[44px] w-full rounded-lg border border-[#66584E]/25 px-3 text-sm text-[#261C15] outline-none focus:border-[#5C3D2E]"
+                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 px-3 text-sm text-tinta outline-none focus:border-sampul"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={tutupModal}
-                className="min-h-[44px] rounded-xl border border-[#66584E]/25 px-4 text-sm font-medium text-[#261C15] hover:bg-[#EFE7DA]"
+                className="min-h-[44px] rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
               >
                 Batal
               </button>
               <button
                 type="submit"
                 disabled={pendingUbah}
-                className="min-h-[44px] rounded-xl bg-[#5C3D2E] px-5 text-sm font-semibold text-white hover:bg-[#3E271D] disabled:opacity-60"
+                className="min-h-[44px] rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan disabled:opacity-60"
               >
                 {pendingUbah ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
@@ -223,7 +223,7 @@ export default function KelolaKategoriClient({
           description={
             <>
               Kategori{' '}
-              <span className="font-semibold text-[#261C15]">
+              <span className="font-semibold text-tinta">
                 {modal.item.nama_kategori}
               </span>{' '}
               akan dihapus permanen dari sistem.

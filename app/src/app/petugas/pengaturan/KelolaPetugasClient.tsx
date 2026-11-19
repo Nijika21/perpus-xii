@@ -45,27 +45,27 @@ export default function KelolaPetugasClient({
     <div className="flex flex-col gap-6">
       <form
         action={tambahAction}
-        className="bg-white p-6 rounded-2xl border border-[#E4DED6] flex flex-col gap-4"
+        className="bg-white p-6 rounded-2xl border border-garis flex flex-col gap-4"
       >
-        <div className="flex items-center gap-2 text-base font-semibold text-[#261C15]">
-          <UserPlus className="w-5 h-5 text-[#5C3D2E]" />
+        <div className="flex items-center gap-2 text-base font-semibold text-tinta">
+          <UserPlus className="w-5 h-5 text-sampul" />
           <h2>Tambah Akun Petugas</h2>
         </div>
 
         {tambahState?.error && (
-          <div className="p-3 rounded-lg bg-[#FCEAEA] border border-[#F5C2C2] text-[#9E2A2B] text-xs font-medium">
+          <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
             {tambahState.error}
           </div>
         )}
         {tambahState?.success && (
-          <div className="p-3 rounded-lg bg-[#E6F3EC] border border-[#BCE2CD] text-[#2D5A43] text-xs font-medium">
+          <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium">
             {tambahState.message}
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
-            <label htmlFor="p-username" className="text-xs font-semibold text-[#261C15]">
+            <label htmlFor="p-username" className="text-xs font-semibold text-tinta">
               Username *
             </label>
             <input
@@ -74,12 +74,12 @@ export default function KelolaPetugasClient({
               type="text"
               required
               placeholder="Contoh: siti_petugas"
-              className="min-h-[44px] px-3 rounded-lg border border-[#9A8C7C] bg-[#FFFFFF] text-sm text-[#261C15] focus:outline-none focus:border-[#5C3D2E]"
+              className="min-h-[44px] px-3 rounded-lg border border-garis-input bg-white text-sm text-tinta focus:outline-none focus:border-sampul"
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="p-hp" className="text-xs font-semibold text-[#261C15]">
+            <label htmlFor="p-hp" className="text-xs font-semibold text-tinta">
               Nomor HP *
             </label>
             <input
@@ -88,12 +88,12 @@ export default function KelolaPetugasClient({
               type="tel"
               required
               placeholder="081234567890"
-              className="min-h-[44px] px-3 rounded-lg border border-[#9A8C7C] bg-[#FFFFFF] text-sm text-[#261C15] font-mono tabular-nums focus:outline-none focus:border-[#5C3D2E]"
+              className="min-h-[44px] px-3 rounded-lg border border-garis-input bg-white text-sm text-tinta font-mono tabular-nums focus:outline-none focus:border-sampul"
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="p-email" className="text-xs font-semibold text-[#261C15]">
+            <label htmlFor="p-email" className="text-xs font-semibold text-tinta">
               Email (Opsional)
             </label>
             <input
@@ -101,12 +101,12 @@ export default function KelolaPetugasClient({
               name="email"
               type="email"
               placeholder="petugas@example.com"
-              className="min-h-[44px] px-3 rounded-lg border border-[#9A8C7C] bg-[#FFFFFF] text-sm text-[#261C15] focus:outline-none focus:border-[#5C3D2E]"
+              className="min-h-[44px] px-3 rounded-lg border border-garis-input bg-white text-sm text-tinta focus:outline-none focus:border-sampul"
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="p-sandi" className="text-xs font-semibold text-[#261C15]">
+            <label htmlFor="p-sandi" className="text-xs font-semibold text-tinta">
               Kata Sandi Sementara (Min. 8 Karakter) *
             </label>
             <input
@@ -116,7 +116,7 @@ export default function KelolaPetugasClient({
               required
               minLength={8}
               placeholder="petugas2026"
-              className="min-h-[44px] px-3 rounded-lg border border-[#9A8C7C] bg-[#FFFFFF] text-sm text-[#261C15] font-mono focus:outline-none focus:border-[#5C3D2E]"
+              className="min-h-[44px] px-3 rounded-lg border border-garis-input bg-white text-sm text-tinta font-mono focus:outline-none focus:border-sampul"
             />
           </div>
         </div>
@@ -124,52 +124,52 @@ export default function KelolaPetugasClient({
         <button
           type="submit"
           disabled={tambahPending}
-          className="self-start min-h-[44px] px-5 rounded-xl bg-[#5C3D2E] hover:bg-[#3E271D] disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
+          className="self-start min-h-[44px] px-5 rounded-xl bg-sampul hover:bg-sampul-tekan disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
         >
           {tambahPending ? 'Menyimpan...' : 'Buat Akun Petugas'}
         </button>
       </form>
 
       {pesanError && (
-        <div className="p-3 rounded-lg bg-[#FCEAEA] border border-[#F5C2C2] text-[#9E2A2B] text-xs font-medium">
+        <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
           {pesanError}
         </div>
       )}
       {pesanSukses && (
-        <div className="p-3 rounded-lg bg-[#E6F3EC] border border-[#BCE2CD] text-[#2D5A43] text-xs font-medium">
+        <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium">
           {pesanSukses}
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-[#E4DED6] overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-garis overflow-x-auto">
         <table className="w-full text-left text-sm border-collapse">
           <thead>
-            <tr className="bg-[#EFE7DA] text-[#261C15] text-xs font-semibold">
+            <tr className="bg-katalog text-tinta text-xs font-semibold">
               <th className="p-3">Username</th>
               <th className="p-3">No. HP</th>
               <th className="p-3">Status</th>
               <th className="p-3">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E4DED6]">
+          <tbody className="divide-y divide-garis">
             {daftarPetugas.map((item) => {
               const adalahDiriSendiri = item.id_pengguna === idPetugasAktif;
               return (
                 <tr key={item.id_pengguna} className="align-top">
                   <td className="p-3">
-                    <div className="font-mono font-semibold text-[#261C15]">
+                    <div className="font-mono font-semibold text-tinta">
                       {item.username}
                       {adalahDiriSendiri && (
-                        <span className="ml-2 text-[11px] font-sans px-2 py-0.5 rounded-lg bg-[#EFE7DA] text-[#5C3D2E]">
+                        <span className="ml-2 text-[11px] font-sans px-2 py-0.5 rounded-lg bg-katalog text-sampul">
                           Anda
                         </span>
                       )}
                     </div>
                     {item.email && (
-                      <div className="text-xs text-[#66584E] mt-0.5">{item.email}</div>
+                      <div className="text-xs text-tinta-2 mt-0.5">{item.email}</div>
                     )}
                     {item.wajib_ganti_password === 1 && (
-                      <div className="text-[11px] text-[#945610] mt-1 font-medium">
+                      <div className="text-[11px] text-tenggat mt-1 font-medium">
                         Memakai sandi sementara
                       </div>
                     )}
@@ -179,8 +179,8 @@ export default function KelolaPetugasClient({
                     <span
                       className={`inline-block text-[11px] font-semibold px-2 py-1 rounded-lg ${
                         item.status === 'aktif'
-                          ? 'bg-[#E6F3EC] text-[#2D5A43]'
-                          : 'bg-[#FCEAEA] text-[#9E2A2B]'
+                          ? 'bg-tersedia-muda text-tersedia'
+                          : 'bg-terlambat-muda text-terlambat'
                       }`}
                     >
                       {item.status === 'aktif' ? 'Aktif' : 'Nonaktif'}
@@ -188,7 +188,7 @@ export default function KelolaPetugasClient({
                   </td>
                   <td className="p-3">
                     {adalahDiriSendiri ? (
-                      <span className="text-xs text-[#66584E]">Kelola di Profil</span>
+                      <span className="text-xs text-tinta-2">Kelola di Profil</span>
                     ) : (
                       <div className="flex flex-col gap-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -199,7 +199,7 @@ export default function KelolaPetugasClient({
                                 targetResetId === item.id_pengguna ? null : item.id_pengguna
                               )
                             }
-                            className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg border border-[#9A8C7C] text-xs font-semibold text-[#261C15] hover:bg-[#EFE7DA] cursor-pointer"
+                            className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg border border-garis-input text-xs font-semibold text-tinta hover:bg-katalog cursor-pointer"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
                             <span>Reset Sandi</span>
@@ -217,8 +217,8 @@ export default function KelolaPetugasClient({
                               disabled={statusPending}
                               className={`min-h-[44px] px-3 rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                                 item.status === 'aktif'
-                                  ? 'bg-[#FCEAEA] text-[#9E2A2B] hover:bg-[#F8D7D7]'
-                                  : 'bg-[#E6F3EC] text-[#2D5A43] hover:bg-[#D4EBDD]'
+                                  ? 'bg-terlambat-muda text-terlambat hover:bg-[#F8D7D7]'
+                                  : 'bg-tersedia-muda text-tersedia hover:bg-[#D4EBDD]'
                               }`}
                             >
                               {item.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}
@@ -235,12 +235,12 @@ export default function KelolaPetugasClient({
                               required
                               minLength={8}
                               placeholder="Sandi sementara (min. 8)"
-                              className="min-h-[44px] px-2.5 rounded-lg border border-[#9A8C7C] bg-[#FFFFFF] text-xs font-mono"
+                              className="min-h-[44px] px-2.5 rounded-lg border border-garis-input bg-white text-xs font-mono"
                             />
                             <button
                               type="submit"
                               disabled={resetPending}
-                              className="min-h-[44px] px-3 rounded-lg bg-[#5C3D2E] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                              className="min-h-[44px] px-3 rounded-lg bg-sampul text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
                             >
                               {resetPending ? '...' : 'Simpan'}
                             </button>

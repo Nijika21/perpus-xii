@@ -26,9 +26,9 @@ function KartuBuku({ buku }: { buku: Buku }) {
   return (
     <Link
       href={`/buku/${buku.id_buku}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#66584E]/15 bg-white transition hover:border-[#5C3D2E]/40"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-tinta-2/15 bg-white transition hover:border-sampul/40"
     >
-      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-[#EFE7DA]">
+      <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-katalog">
         {buku.cover ? (
           <img
             src={buku.cover}
@@ -36,7 +36,7 @@ function KartuBuku({ buku }: { buku: Buku }) {
             className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex flex-col items-center gap-2 px-4 text-center text-[#5C3D2E]/70">
+          <div className="flex flex-col items-center gap-2 px-4 text-center text-sampul/70">
             <BookOpen className="h-10 w-10" strokeWidth={1.5} />
             <span className="line-clamp-2 text-xs font-medium">
               {buku.judul}
@@ -47,24 +47,24 @@ function KartuBuku({ buku }: { buku: Buku }) {
 
       <div className="flex flex-1 flex-col justify-between gap-3 p-4">
         <div>
-          <div className="text-[11px] font-semibold tracking-wide text-[#66584E]">
+          <div className="text-[11px] font-semibold tracking-wide text-tinta-2">
             {buku.nama_kategori || 'Umum'}
           </div>
-          <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#261C15] group-hover:text-[#5C3D2E]">
+          <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-tinta group-hover:text-sampul">
             {buku.judul}
           </h3>
-          <p className="mt-1 line-clamp-1 text-xs text-[#66584E]">
+          <p className="mt-1 line-clamp-1 text-xs text-tinta-2">
             {buku.penulis}
           </p>
         </div>
 
         <div>
           {tersedia ? (
-            <span className="inline-flex rounded-lg bg-[#E6F3EC] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-[#2D5A43]">
+            <span className="inline-flex rounded-lg bg-tersedia-muda px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-tersedia">
               Tersedia ({buku.stok_tersedia})
             </span>
           ) : (
-            <span className="inline-flex rounded-lg bg-[#FCEAEA] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-[#9E2A2B]">
+            <span className="inline-flex rounded-lg bg-terlambat-muda px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-terlambat">
               Stok Habis
             </span>
           )}
@@ -81,9 +81,9 @@ async function NavigasiHeader() {
     <div className="flex flex-wrap items-center gap-2">
       <Link
         href="/aturan"
-        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#66584E]/20 px-4 text-sm font-medium text-[#261C15] hover:bg-[#EFE7DA]"
+        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-tinta-2/20 px-4 text-sm font-medium text-tinta hover:bg-katalog"
       >
-        <Clock className="h-4 w-4 text-[#5C3D2E]" />
+        <Clock className="h-4 w-4 text-sampul" />
         <span>Aturan & Jam Buka</span>
       </Link>
 
@@ -91,14 +91,14 @@ async function NavigasiHeader() {
         <>
           <Link
             href="/login"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5C3D2E] px-4 text-sm font-semibold text-white hover:bg-[#3E271D]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-sampul px-4 text-sm font-semibold text-white hover:bg-sampul-tekan"
           >
             <LogIn className="h-4 w-4" />
             <span>Masuk</span>
           </Link>
           <Link
             href="/daftar"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#5C3D2E] px-4 text-sm font-semibold text-[#5C3D2E] hover:bg-[#EFE7DA]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sampul px-4 text-sm font-semibold text-sampul hover:bg-katalog"
           >
             <UserPlus className="h-4 w-4" />
             <span>Daftar Anggota</span>
@@ -109,7 +109,7 @@ async function NavigasiHeader() {
           {session.role === 'petugas' && (
             <Link
               href="/petugas/dashboard"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5C3D2E] px-4 text-sm font-semibold text-white hover:bg-[#3E271D]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-sampul px-4 text-sm font-semibold text-white hover:bg-sampul-tekan"
             >
               <LayoutDashboard className="h-4 w-4" />
               <span>Panel Petugas</span>
@@ -117,15 +117,15 @@ async function NavigasiHeader() {
           )}
           <Link
             href="/profil"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#5C3D2E]/30 px-4 text-sm font-semibold text-[#261C15] hover:bg-[#EFE7DA]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sampul/30 px-4 text-sm font-semibold text-tinta hover:bg-katalog"
           >
-            <UserCog className="h-4 w-4 text-[#5C3D2E]" />
+            <UserCog className="h-4 w-4 text-sampul" />
             <span>{session.username}</span>
           </Link>
           <form action={logoutAction}>
             <button
               type="submit"
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-[#FCEAEA] px-4 text-sm font-semibold text-[#9E2A2B] hover:bg-[#FCEAEA]/80"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-terlambat-muda px-4 text-sm font-semibold text-terlambat hover:bg-terlambat-muda/80"
             >
               <LogOut className="h-4 w-4" />
               <span>Keluar</span>
@@ -176,13 +176,13 @@ async function KatalogKonten({
       {sedangFilter ? (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[#261C15]">
+            <h2 className="text-lg font-semibold text-tinta">
               Hasil Pencarian ({hasilCari.length})
             </h2>
           </div>
 
           {hasilCari.length === 0 ? (
-            <div className="rounded-2xl border border-[#66584E]/15 bg-white p-8 text-center text-sm text-[#66584E]">
+            <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-center text-sm text-tinta-2">
               Tidak ditemukan buku yang sesuai dengan kata kunci atau kategori
               tersebut.
             </div>
@@ -197,11 +197,11 @@ async function KatalogKonten({
       ) : (
         <>
           <section className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#261C15]">
+            <h2 className="text-lg font-semibold text-tinta">
               Buku Populer
             </h2>
             {bukuPopuler.length === 0 ? (
-              <div className="rounded-2xl border border-[#66584E]/15 bg-white p-8 text-center text-sm text-[#66584E]">
+              <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-center text-sm text-tinta-2">
                 Belum ada koleksi buku tersedia.
               </div>
             ) : (
@@ -214,11 +214,11 @@ async function KatalogKonten({
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-lg font-semibold text-[#261C15]">
+            <h2 className="text-lg font-semibold text-tinta">
               Koleksi Terbaru
             </h2>
             {bukuTerbaru.length === 0 ? (
-              <div className="rounded-2xl border border-[#66584E]/15 bg-white p-8 text-center text-sm text-[#66584E]">
+              <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-center text-sm text-tinta-2">
                 Belum ada koleksi buku tersedia.
               </div>
             ) : (
@@ -241,18 +241,18 @@ export default function Home({
   searchParams: SearchParamsProps;
 }) {
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-[#261C15]">
-      <header className="border-b border-[#66584E]/15 bg-white">
+    <div className="min-h-screen bg-latar text-tinta">
+      <header className="border-b border-tinta-2/15 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#5C3D2E] text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sampul text-white">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-[#261C15]">
+              <h1 className="text-xl font-bold tracking-tight text-tinta">
                 ProPusta
               </h1>
-              <p className="text-xs text-[#66584E]">
+              <p className="text-xs text-tinta-2">
                 Katalog Perpustakaan Umum
               </p>
             </div>
@@ -260,7 +260,7 @@ export default function Home({
 
           <Suspense
             fallback={
-              <div className="h-11 w-48 animate-pulse rounded-xl bg-[#EFE7DA]" />
+              <div className="h-11 w-48 animate-pulse rounded-xl bg-katalog" />
             }
           >
             <NavigasiHeader />
@@ -271,7 +271,7 @@ export default function Home({
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <Suspense
           fallback={
-            <div className="rounded-2xl border border-[#66584E]/15 bg-white p-8 text-sm text-[#66584E]">
+            <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-sm text-tinta-2">
               Memuat katalog buku...
             </div>
           }

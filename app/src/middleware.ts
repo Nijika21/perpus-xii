@@ -32,7 +32,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // 3. Proteksi Halaman Khusus Member Terdaftar
-  const protectedMemberRoutes = ['/pinjaman-saya', '/profil', '/keranjang', '/ajukan'];
+  const protectedMemberRoutes = ['/pinjaman-saya', '/profil', '/keranjang', '/ajukan', '/riwayat'];
   const isProtectedMember = protectedMemberRoutes.some((route) => pathname.startsWith(route));
 
   if (isProtectedMember) {

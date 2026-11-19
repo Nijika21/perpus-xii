@@ -14,7 +14,7 @@ async function ProfilContent() {
       <div className="flex items-center justify-between">
         <Link
           href={user.role === 'petugas' ? '/petugas/dashboard' : '/'}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#66584E] hover:text-[#5C3D2E] min-h-[44px]"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-tinta-2 hover:text-sampul min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali</span>
@@ -23,7 +23,7 @@ async function ProfilContent() {
         <form action={logoutAction}>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9E2A2B] hover:underline min-h-[44px] px-3 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-terlambat hover:underline min-h-[44px] px-3 cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Keluar</span>
@@ -31,20 +31,20 @@ async function ProfilContent() {
         </form>
       </div>
 
-      <header className="bg-white p-6 rounded-2xl border border-[#E4DED6] flex items-center justify-between gap-4">
+      <header className="bg-white p-6 rounded-2xl border border-garis flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#261C15]">Profil Saya</h1>
-          <p className="text-xs text-[#66584E] mt-1">
-            Masuk sebagai <strong className="font-mono text-[#261C15]">{user.username}</strong>
+          <h1 className="text-2xl font-bold text-tinta">Profil Saya</h1>
+          <p className="text-xs text-tinta-2 mt-1">
+            Masuk sebagai <strong className="font-mono text-tinta">{user.username}</strong>
           </p>
         </div>
         {user.role === 'member' && (
           <div className="text-right">
-            <div className="text-xs text-[#66584E]">Skor Kredit</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-[#5C3D2E]">
+            <div className="text-xs text-tinta-2">Skor Kredit</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-sampul">
               {user.skor}
             </div>
-            <div className="text-[11px] font-semibold text-[#66584E]">
+            <div className="text-[11px] font-semibold text-tinta-2">
               Kuota maks {kuotaMaks} buku
             </div>
           </div>
@@ -58,9 +58,9 @@ async function ProfilContent() {
 
 export default function ProfilPage() {
   return (
-    <main className="min-h-screen bg-[#FAF9F7] text-[#261C15] p-4 sm:p-8">
+    <main className="min-h-screen bg-latar text-tinta p-4 sm:p-8">
       <div className="max-w-xl mx-auto flex flex-col gap-6">
-        <Suspense fallback={<div className="text-sm text-[#66584E]">Memuat data profil...</div>}>
+        <Suspense fallback={<div className="text-sm text-tinta-2">Memuat data profil...</div>}>
           <ProfilContent />
         </Suspense>
       </div>

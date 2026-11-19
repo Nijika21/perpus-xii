@@ -14,10 +14,10 @@ async function KelolaPetugasContent({
 
   return (
     <div className="max-w-4xl flex flex-col gap-6">
-      <header className="bg-white p-6 rounded-2xl border border-[#E4DED6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <header className="bg-white p-6 rounded-2xl border border-garis flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#261C15]">Kelola Akun Petugas</h1>
-          <p className="text-xs text-[#66584E] mt-1">
+          <h1 className="text-2xl font-bold text-tinta">Kelola Akun Petugas</h1>
+          <p className="text-xs text-tinta-2 mt-1">
             Total <span className="font-mono font-semibold">{daftarPetugas.length}</span> akun petugas terdaftar.
           </p>
         </div>
@@ -28,11 +28,11 @@ async function KelolaPetugasContent({
             name="q"
             defaultValue={q}
             placeholder="Cari username atau no HP"
-            className="px-3 py-2 rounded-lg border border-[#9A8C7C] bg-[#FFFFFF] text-sm text-[#261C15] focus:outline-none focus:border-[#5C3D2E]"
+            className="px-3 py-2 rounded-lg border border-garis-input bg-white text-sm text-tinta focus:outline-none focus:border-sampul"
           />
           <button
             type="submit"
-            className="min-h-[44px] px-4 rounded-xl bg-[#EFE7DA] text-[#261C15] text-sm font-semibold cursor-pointer"
+            className="min-h-[44px] px-4 rounded-xl bg-katalog text-tinta text-sm font-semibold cursor-pointer"
           >
             Cari
           </button>
@@ -53,7 +53,7 @@ export default function PetugasPengaturanPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="text-sm text-[#66584E]">Memuat data petugas...</div>}>
+    <Suspense fallback={<div className="text-sm text-tinta-2">Memuat data petugas...</div>}>
       <KelolaPetugasContent searchParams={searchParams} />
     </Suspense>
   );

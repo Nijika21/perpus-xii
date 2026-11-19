@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "Katalog dan layanan peminjaman Perpustakaan ProPusta.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="id"

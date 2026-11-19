@@ -10,6 +10,7 @@ import {
   resetRateLimit,
 } from '@/lib/rate-limit';
 import { MIN_PASSWORD_LENGTH } from '@/lib/validasi';
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 export interface ActionState {
@@ -17,6 +18,7 @@ export interface ActionState {
   success?: boolean;
   message?: string;
   devResetUrl?: string;
+  kode_pengajuan?: string;
 }
 
 export async function loginAction(
@@ -68,6 +70,7 @@ export async function loginAction(
 
   resetRateLimit(limitKey);
   await createSession(hasil.user);
+  revalidatePath('/', 'layout');
 
   if (hasil.user.wajib_ganti_password === 1) {
     redirect('/ganti-password');
@@ -151,6 +154,7 @@ export async function gantiPasswordAction(
   }
 
   await createSession(buatPayloadSesi(userAktif, { wajib_ganti_password: 0 }));
+  revalidatePath('/', 'layout');
   redirect(userAktif.role === 'petugas' ? '/petugas/dashboard' : '/');
 }
 
@@ -211,5 +215,6 @@ export async function resetPasswordTokenAction(
 
 export async function logoutAction(): Promise<void> {
   await destroySession();
+  revalidatePath('/', 'layout');
   redirect('/login');
 }

@@ -26,7 +26,7 @@ export default function GantiPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-[#66584E]">
+        <div className="p-8 text-center text-xs text-tinta-2">
           Memeriksa status akun...
         </div>
       }

@@ -14,17 +14,17 @@ export default function KelolaKategoriPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-[#261C15]">
+        <h1 className="text-2xl font-bold tracking-tight text-tinta">
           Kelola Kategori Buku
         </h1>
-        <p className="mt-1 text-sm text-[#66584E]">
+        <p className="mt-1 text-sm text-tinta-2">
           Atur pengelompokan kategori untuk katalog perpustakaan.
         </p>
       </header>
 
       <Suspense
         fallback={
-          <div className="rounded-2xl border border-[#66584E]/15 bg-white p-8 text-sm text-[#66584E]">
+          <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-sm text-tinta-2">
             Memuat daftar kategori...
           </div>
         }

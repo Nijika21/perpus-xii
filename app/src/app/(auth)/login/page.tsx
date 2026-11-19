@@ -35,7 +35,7 @@ function LoginForm() {
       </div>
 
       {(state?.error || statusNonaktif) && (
-        <div role="alert" className="p-3 rounded-lg bg-[#FCEAEA] text-[#9E2A2B] text-sm">
+        <div role="alert" className="p-3 rounded-lg bg-terlambat-muda text-terlambat text-sm">
           {state?.error || 'Sesi berakhir karena akun sedang tidak aktif.'}
         </div>
       )}

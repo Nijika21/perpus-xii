@@ -41,23 +41,23 @@ export function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/40 p-4">
       <div className={`my-8 w-full ${maxWidth} rounded-2xl bg-white p-6 shadow-xl`}>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-lg font-semibold text-[#261C15]">{title}</h3>
+          <h3 className="text-lg font-semibold text-tinta">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#66584E] hover:bg-[#EFE7DA]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-tinta-2 hover:bg-katalog"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {subtitle && <p className="mt-1 text-xs text-[#66584E]">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-xs text-tinta-2">{subtitle}</p>}
 
         {error && (
           <div
             role="alert"
-            className="mt-3 rounded-xl border border-[#9E2A2B]/30 bg-[#FCEAEA] px-3 py-2 text-xs text-[#9E2A2B]"
+            className="mt-3 rounded-xl border border-terlambat/30 bg-terlambat-muda px-3 py-2 text-xs text-terlambat"
           >
             {error}
           </div>
@@ -96,18 +96,18 @@ export function ConfirmModal({
 }) {
   const btnColor =
     variant === 'success'
-      ? 'bg-[#2D5A43] hover:bg-[#234735]'
-      : 'bg-[#9E2A2B] hover:bg-[#7D2021]';
+      ? 'bg-tersedia hover:bg-[#234735]'
+      : 'bg-terlambat hover:bg-[#7D2021]';
 
   return (
     <Modal title={title} error={error} onClose={onClose}>
-      <p className="text-sm text-[#66584E]">{description}</p>
+      <p className="text-sm text-tinta-2">{description}</p>
       <form action={action} className="mt-6 flex justify-end gap-2">
         <input type="hidden" name={hiddenName} value={hiddenValue} />
         <button
           type="button"
           onClick={onClose}
-          className="min-h-[44px] rounded-xl border border-[#66584E]/25 px-4 text-sm font-medium text-[#261C15] hover:bg-[#EFE7DA]"
+          className="min-h-[44px] rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
         >
           Batal
         </button>

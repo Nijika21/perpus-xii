@@ -16,13 +16,13 @@ async function ResetPasswordContent({
 
   if (!hasil.valid || !hasil.username) {
     return (
-      <div className="p-4 rounded-xl bg-[#FCEAEA] border border-[#F5C2C2] text-[#9E2A2B] text-xs flex flex-col gap-3">
+      <div className="p-4 rounded-xl bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs flex flex-col gap-3">
         <p>
           Tautan atur ulang kata sandi tidak valid atau sudah kedaluwarsa (batas berlaku 30 menit).
         </p>
         <Link
           href="/lupa-password"
-          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-[#5C3D2E] text-white font-semibold"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-sampul text-white font-semibold"
         >
           Minta Tautan Baru
         </Link>
@@ -43,15 +43,15 @@ export default function ResetPasswordPage({
       <div>
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#66584E] hover:text-[#5C3D2E] min-h-[44px]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-tinta-2 hover:text-sampul min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali ke Masuk</span>
         </Link>
-        <h1 className="text-xl font-bold text-[#261C15] mt-1">Atur Ulang Kata Sandi</h1>
+        <h1 className="text-xl font-bold text-tinta mt-1">Atur Ulang Kata Sandi</h1>
       </div>
 
-      <Suspense fallback={<div className="text-xs text-[#66584E]">Memeriksa tautan...</div>}>
+      <Suspense fallback={<div className="text-xs text-tinta-2">Memeriksa tautan...</div>}>
         <ResetPasswordContent searchParams={searchParams} />
       </Suspense>
     </div>

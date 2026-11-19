@@ -16,7 +16,7 @@ async function PetugasFooterUser() {
       <form action={logoutAction}>
         <button
           type="submit"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E2A2B] hover:underline min-h-[44px] px-2 cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-terlambat hover:underline min-h-[44px] px-2 cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>Keluar</span>
@@ -32,7 +32,7 @@ export default function PetugasLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-[#261C15] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-latar text-tinta flex flex-col md:flex-row">
       <aside className="w-full md:w-64 md:sticky md:top-0 md:h-screen md:shrink-0 md:overflow-y-auto bg-white border-r border-garis p-6 flex flex-col justify-between gap-6">
         <div className="flex flex-col gap-6">
           <div>

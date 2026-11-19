@@ -31,10 +31,10 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
   const sedangFilter = Boolean(q.trim() || kategori);
 
   return (
-    <section className="rounded-2xl border border-[#66584E]/15 bg-white p-6">
+    <section className="rounded-2xl border border-tinta-2/15 bg-white p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#66584E]" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
           <input
             type="text"
             value={q}
@@ -45,7 +45,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
               timerRef.current = setTimeout(() => terapkanFilter(val, kategori), 200);
             }}
             placeholder="Cari judul buku atau nama penulis..."
-            className="min-h-[44px] w-full rounded-lg border border-[#66584E]/25 bg-[#FAF9F7]/50 pr-3 pl-9 text-sm text-[#261C15] outline-none focus:border-[#5C3D2E] focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 bg-latar/50 pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul focus:bg-white"
           />
         </div>
 
@@ -57,7 +57,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
             if (timerRef.current) clearTimeout(timerRef.current);
             terapkanFilter(q, val);
           }}
-          className="min-h-[44px] rounded-lg border border-[#66584E]/25 bg-[#FAF9F7]/50 px-3 text-sm text-[#261C15] outline-none focus:border-[#5C3D2E]"
+          className="min-h-[44px] rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul"
         >
           <option value="">Semua Kategori</option>
           {daftarKategori.map((kat) => (
@@ -76,7 +76,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
               setKategori('');
               terapkanFilter('', '');
             }}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#66584E]/25 px-4 text-sm font-medium text-[#261C15] hover:bg-[#EFE7DA]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
           >
             <X className="h-4 w-4" />
             <span>Reset</span>
