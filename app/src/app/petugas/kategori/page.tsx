@@ -1,37 +1,23 @@
-import { Suspense } from 'react';
 import { wajibLogin } from '@/lib/auth-guard';
 import { BukuService } from '@/services/BukuService';
 import KelolaKategoriClient from './KelolaKategoriClient';
 
-async function KelolaKategoriKonten() {
+export default async function KelolaKategoriPage() {
   await wajibLogin('petugas');
   const daftarKategori = await BukuService.daftarKategori();
 
-  return <KelolaKategoriClient daftarKategori={daftarKategori} />;
-}
-
-export default function KelolaKategoriPage() {
   return (
-    <div className="space-y-6">
-      <header>
+    <div className="max-w-5xl space-y-6">
+      <div>
         <h1 className="text-2xl font-bold tracking-tight text-tinta">
           Kelola Kategori Buku
         </h1>
-        <p className="mt-1 text-sm text-tinta-2">
+        <p className="mt-1 text-xs text-tinta-2">
           Atur pengelompokan kategori untuk katalog perpustakaan.
         </p>
-      </header>
+      </div>
 
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-sm text-tinta-2">
-            Memuat daftar kategori...
-          </div>
-        }
-      >
-        <KelolaKategoriKonten />
-      </Suspense>
+      <KelolaKategoriClient daftarKategori={daftarKategori} />
     </div>
   );
 }
-

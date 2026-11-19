@@ -31,7 +31,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
   const sedangFilter = Boolean(q.trim() || kategori);
 
   return (
-    <section className="rounded-2xl border border-tinta-2/15 bg-white p-6">
+    <section className="rounded-2xl border border-garis bg-white p-4 sm:p-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
@@ -45,7 +45,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
               timerRef.current = setTimeout(() => terapkanFilter(val, kategori), 200);
             }}
             placeholder="Cari judul buku atau nama penulis..."
-            className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 bg-latar/50 pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul focus:bg-white"
+            className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta placeholder:text-tinta-3 outline-none focus:border-sampul"
           />
         </div>
 
@@ -57,7 +57,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
             if (timerRef.current) clearTimeout(timerRef.current);
             terapkanFilter(q, val);
           }}
-          className="min-h-[44px] rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul"
+          className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
         >
           <option value="">Semua Kategori</option>
           {daftarKategori.map((kat) => (
@@ -76,7 +76,7 @@ export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Pro
               setKategori('');
               terapkanFilter('', '');
             }}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-garis-input bg-white px-4 text-sm font-medium text-tinta hover:bg-redup"
           >
             <X className="h-4 w-4" />
             <span>Reset</span>

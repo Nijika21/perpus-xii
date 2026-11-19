@@ -68,7 +68,7 @@ export default function KelolaKategoriClient({
         </div>
       )}
 
-      <section className="rounded-2xl border border-tinta-2/15 bg-white p-6">
+      <section className="rounded-2xl border border-garis bg-white p-5">
         <h2 className="text-base font-semibold text-tinta">Tambah Kategori Baru</h2>
         <form
           action={formTambah}
@@ -81,12 +81,12 @@ export default function KelolaKategoriClient({
             minLength={2}
             maxLength={50}
             placeholder="Contoh: Sains & Matematika"
-            className="min-h-[44px] flex-1 rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul focus:bg-white"
+            className="min-h-[44px] flex-1 rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
           />
           <button
             type="submit"
             disabled={pendingTambah}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan disabled:opacity-60"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan disabled:opacity-60"
           >
             <Plus className="h-4 w-4" />
             <span>{pendingTambah ? 'Menyimpan...' : 'Tambah Kategori'}</span>
@@ -94,8 +94,8 @@ export default function KelolaKategoriClient({
         </form>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-tinta-2/15 bg-white">
-        <div className="border-b border-tinta-2/10 px-6 py-4">
+      <section className="overflow-hidden rounded-2xl border border-garis bg-white">
+        <div className="border-b border-garis px-5 py-4">
           <h2 className="text-base font-semibold text-tinta">
             Daftar Kategori ({daftarKategori.length})
           </h2>
@@ -108,29 +108,29 @@ export default function KelolaKategoriClient({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-katalog/60 text-xs font-semibold uppercase tracking-wide text-tinta-2">
+              <thead className="border-b border-garis bg-redup text-xs font-semibold text-tinta-2">
                 <tr>
-                  <th className="px-6 py-3">ID</th>
-                  <th className="px-6 py-3">Nama Kategori</th>
-                  <th className="px-6 py-3">Jumlah Buku</th>
-                  <th className="px-6 py-3 text-right">Aksi</th>
+                  <th className="px-5 py-3">ID</th>
+                  <th className="px-5 py-3">Nama Kategori</th>
+                  <th className="px-5 py-3">Jumlah Buku</th>
+                  <th className="px-5 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-tinta-2/10">
+              <tbody className="divide-y divide-garis">
                 {daftarKategori.map((kat) => {
                   const jmlBuku = kat.jumlah_buku ?? 0;
                   return (
-                    <tr key={kat.id_kategori} className="hover:bg-latar/50">
-                      <td className="px-6 py-4 font-mono tabular-nums text-xs text-tinta-2">
+                    <tr key={kat.id_kategori} className="hover:bg-latar">
+                      <td className="px-5 py-4 font-mono text-xs tabular-nums text-tinta-2">
                         #{kat.id_kategori}
                       </td>
-                      <td className="px-6 py-4 font-medium text-tinta">
+                      <td className="px-5 py-4 font-medium text-tinta">
                         {kat.nama_kategori}
                       </td>
-                      <td className="px-6 py-4 font-mono tabular-nums text-tinta-2">
+                      <td className="px-5 py-4 font-mono tabular-nums text-tinta-2">
                         {jmlBuku} judul
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-5 py-4 text-right">
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
@@ -138,7 +138,7 @@ export default function KelolaKategoriClient({
                               setErrorModal(null);
                               setModal({ mode: 'ubah', item: kat });
                             }}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-tinta-2/25 px-3 text-xs font-medium text-tinta transition hover:bg-katalog"
+                            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-garis-input bg-white px-3 text-xs font-semibold text-tinta transition hover:bg-redup"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             <span>Ubah</span>

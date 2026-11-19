@@ -20,12 +20,12 @@ export default function ProfilForms({ user }: { user: Pengguna }) {
         <h2 className="text-lg font-semibold text-tinta">Data Akun</h2>
 
         {profilState?.error && (
-          <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
+          <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium">
             {profilState.error}
           </div>
         )}
         {profilState?.success && (
-          <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium">
+          <div className="p-3 rounded-lg bg-tersedia-muda border border-tersedia/30 text-tersedia text-xs font-medium">
             {profilState.message}
           </div>
         )}
@@ -113,12 +113,12 @@ export default function ProfilForms({ user }: { user: Pengguna }) {
         </div>
 
         {passState?.error && (
-          <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
+          <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium">
             {passState.error}
           </div>
         )}
         {passState?.success && (
-          <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium">
+          <div className="p-3 rounded-lg bg-tersedia-muda border border-tersedia/30 text-tersedia text-xs font-medium">
             {passState.message}
           </div>
         )}
@@ -167,7 +167,7 @@ export default function ProfilForms({ user }: { user: Pengguna }) {
         <button
           type="submit"
           disabled={passPending}
-          className="min-h-[44px] px-4 rounded-xl border border-sampul text-sampul hover:bg-katalog disabled:opacity-60 text-sm font-semibold cursor-pointer"
+          className="min-h-[44px] px-4 rounded-xl border border-sampul text-sampul hover:bg-sampul-muda disabled:opacity-60 text-sm font-semibold cursor-pointer"
         >
           {passPending ? 'Memperbarui...' : 'Perbarui Kata Sandi'}
         </button>

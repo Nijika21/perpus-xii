@@ -125,7 +125,7 @@ export function MemberHeader({
               )}
               <Link
                 href="/profil"
-                className={`hidden min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition sm:inline-flex ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition ${
                   aktif === 'profil'
                     ? 'border-sampul bg-sampul-muda text-sampul'
                     : 'border-garis-input bg-white text-tinta hover:bg-redup'

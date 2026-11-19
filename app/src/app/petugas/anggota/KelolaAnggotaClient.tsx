@@ -109,8 +109,8 @@ export default function KelolaAnggotaClient({
         </div>
       )}
 
-      <section className="rounded-2xl border border-tinta-2/15 bg-white p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <section className="rounded-2xl border border-garis bg-white p-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <form
             method="GET"
             action="/petugas/anggota"
@@ -123,14 +123,14 @@ export default function KelolaAnggotaClient({
                 name="q"
                 defaultValue={filterAwal.q}
                 placeholder="Cari username atau no. HP..."
-                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 bg-latar/50 pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul focus:bg-white"
+                className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul"
               />
             </div>
 
             <select
               name="status"
               defaultValue={filterAwal.status}
-              className="min-h-[44px] rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul"
+              className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
             >
               <option value="semua">Semua Status</option>
               <option value="aktif">Aktif</option>
@@ -139,7 +139,7 @@ export default function KelolaAnggotaClient({
 
             <button
               type="submit"
-              className="min-h-[44px] rounded-xl border border-tinta-2/25 bg-katalog px-4 text-sm font-medium text-tinta hover:bg-katalog/70"
+              className="min-h-[44px] cursor-pointer rounded-xl border border-garis-input bg-white px-4 text-sm font-semibold text-tinta hover:bg-redup"
             >
               Terapkan
             </button>
@@ -148,7 +148,7 @@ export default function KelolaAnggotaClient({
           <button
             type="button"
             onClick={() => bukaModal({ mode: 'tambah' })}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan"
           >
             <Plus className="h-4 w-4" />
             <span>Daftarkan Anggota</span>
@@ -156,8 +156,8 @@ export default function KelolaAnggotaClient({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-tinta-2/15 bg-white">
-        <div className="border-b border-tinta-2/10 px-6 py-4">
+      <section className="overflow-hidden rounded-2xl border border-garis bg-white">
+        <div className="border-b border-garis px-5 py-4">
           <h2 className="text-base font-semibold text-tinta">
             Daftar Anggota ({daftarAnggota.length})
           </h2>
@@ -170,21 +170,21 @@ export default function KelolaAnggotaClient({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-katalog/60 text-xs font-semibold uppercase tracking-wide text-tinta-2">
+              <thead className="border-b border-garis bg-redup text-xs font-semibold text-tinta-2">
                 <tr>
-                  <th className="px-6 py-3">Anggota</th>
-                  <th className="px-6 py-3">Kontak & Verifikasi</th>
-                  <th className="px-6 py-3">Skor & Status</th>
-                  <th className="px-6 py-3">Aktivitas</th>
-                  <th className="px-6 py-3 text-right">Aksi</th>
+                  <th className="px-5 py-3">Anggota</th>
+                  <th className="px-5 py-3">Kontak &amp; Verifikasi</th>
+                  <th className="px-5 py-3">Skor &amp; Status</th>
+                  <th className="px-5 py-3">Aktivitas</th>
+                  <th className="px-5 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-tinta-2/10">
+              <tbody className="divide-y divide-garis">
                 {daftarAnggota.map((m) => {
                   const diban = m.status === 'diban';
                   return (
-                    <tr key={m.id_pengguna} className="hover:bg-latar/50">
-                      <td className="px-6 py-4">
+                    <tr key={m.id_pengguna} className="hover:bg-latar">
+                      <td className="px-5 py-4">
                         <div className="font-semibold text-tinta">{m.username}</div>
                         <div className="text-xs text-tinta-2">
                           {m.email || 'Tanpa email'}

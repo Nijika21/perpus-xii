@@ -11,14 +11,14 @@ export default function GantiPasswordForm() {
   return (
     <div className="p-6 sm:p-8 flex flex-col gap-5">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-tenggat-muda text-tenggat inline-flex items-center gap-1.5 border border-[#F6DDAE]">
+        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-tenggat-muda text-tenggat inline-flex items-center gap-1.5 border border-tenggat/30">
           <ShieldAlert className="w-3.5 h-3.5" />
           <span>Sandi Sementara Aktif</span>
         </span>
         <form action={logoutAction}>
           <button
             type="submit"
-            className="text-xs font-semibold text-terlambat hover:text-[#7A1D1E] inline-flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-xs font-semibold text-terlambat hover:opacity-80 inline-flex items-center gap-1 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Keluar</span>
@@ -34,7 +34,7 @@ export default function GantiPasswordForm() {
       </div>
 
       {state?.error && (
-        <div className="p-3 rounded-xl bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium leading-relaxed">
+        <div className="p-3 rounded-xl bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium leading-relaxed">
           {state.error}
         </div>
       )}

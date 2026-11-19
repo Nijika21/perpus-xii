@@ -96,8 +96,8 @@ export function ConfirmModal({
 }) {
   const btnColor =
     variant === 'success'
-      ? 'bg-tersedia hover:bg-[#234735]'
-      : 'bg-terlambat hover:bg-[#7D2021]';
+      ? 'bg-tersedia hover:opacity-90'
+      : 'bg-terlambat hover:opacity-90';
 
   return (
     <Modal title={title} error={error} onClose={onClose}>

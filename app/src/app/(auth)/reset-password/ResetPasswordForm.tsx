@@ -17,7 +17,7 @@ export default function ResetPasswordForm({
 
   if (state?.success) {
     return (
-      <div className="p-4 rounded-xl bg-tersedia-muda border border-[#BCE2CD] text-tersedia flex flex-col items-center text-center gap-3">
+      <div className="p-4 rounded-xl bg-tersedia-muda border border-tersedia/30 text-tersedia flex flex-col items-center text-center gap-3">
         <CheckCircle2 className="w-7 h-7" />
         <p className="text-sm font-semibold">{state.message}</p>
         <Link
@@ -34,12 +34,12 @@ export default function ResetPasswordForm({
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="token" value={token} />
 
-      <div className="p-3 rounded-lg bg-katalog/70 border border-[#DFD3C0] text-xs text-tinta">
+      <div className="p-3 rounded-lg bg-katalog/70 border border-garis text-xs text-tinta">
         Akun terverifikasi: <strong className="font-mono">{username}</strong>
       </div>
 
       {state?.error && (
-        <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
+        <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium">
           {state.error}
         </div>
       )}

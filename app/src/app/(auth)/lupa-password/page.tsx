@@ -28,16 +28,16 @@ export default function LupaPasswordPage() {
       </div>
 
       {state?.error && (
-        <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
+        <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium">
           {state.error}
         </div>
       )}
 
       {state?.success && (
-        <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium flex flex-col gap-2">
+        <div className="p-3 rounded-lg bg-tersedia-muda border border-tersedia/30 text-tersedia text-xs font-medium flex flex-col gap-2">
           <p>{state.message}</p>
           {state.devResetUrl && (
-            <div className="p-2 rounded bg-white border border-[#BCE2CD] break-all">
+            <div className="p-2 rounded bg-white border border-tersedia/30 break-all">
               <span className="block font-semibold mb-1">Tautan Uji Lokal (Resend belum aktif):</span>
               <Link href={state.devResetUrl} className="underline text-sampul">
                 {state.devResetUrl}

@@ -53,12 +53,12 @@ export default function KelolaPetugasClient({
         </div>
 
         {tambahState?.error && (
-          <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
+          <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium">
             {tambahState.error}
           </div>
         )}
         {tambahState?.success && (
-          <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium">
+          <div className="p-3 rounded-lg bg-tersedia-muda border border-tersedia/30 text-tersedia text-xs font-medium">
             {tambahState.message}
           </div>
         )}
@@ -131,12 +131,12 @@ export default function KelolaPetugasClient({
       </form>
 
       {pesanError && (
-        <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium">
+        <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium">
           {pesanError}
         </div>
       )}
       {pesanSukses && (
-        <div className="p-3 rounded-lg bg-tersedia-muda border border-[#BCE2CD] text-tersedia text-xs font-medium">
+        <div className="p-3 rounded-lg bg-tersedia-muda border border-tersedia/30 text-tersedia text-xs font-medium">
           {pesanSukses}
         </div>
       )}
@@ -144,11 +144,11 @@ export default function KelolaPetugasClient({
       <div className="bg-white rounded-2xl border border-garis overflow-x-auto">
         <table className="w-full text-left text-sm border-collapse">
           <thead>
-            <tr className="bg-katalog text-tinta text-xs font-semibold">
-              <th className="p-3">Username</th>
-              <th className="p-3">No. HP</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Aksi</th>
+            <tr className="border-b border-garis bg-redup text-tinta-2 text-xs font-semibold">
+              <th className="px-4 py-3">Username</th>
+              <th className="px-4 py-3">No. HP</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-garis">
@@ -217,8 +217,8 @@ export default function KelolaPetugasClient({
                               disabled={statusPending}
                               className={`min-h-[44px] px-3 rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                                 item.status === 'aktif'
-                                  ? 'bg-terlambat-muda text-terlambat hover:bg-[#F8D7D7]'
-                                  : 'bg-tersedia-muda text-tersedia hover:bg-[#D4EBDD]'
+                                  ? 'bg-terlambat-muda text-terlambat hover:opacity-85'
+                                  : 'bg-tersedia-muda text-tersedia hover:opacity-85'
                               }`}
                             >
                               {item.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}

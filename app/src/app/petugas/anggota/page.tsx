@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { wajibLogin } from '@/lib/auth-guard';
 import { PenggunaService } from '@/services/PenggunaService';
 import KelolaAnggotaClient from './KelolaAnggotaClient';
@@ -8,7 +7,7 @@ type SearchParamsProps = Promise<{
   status?: string;
 }>;
 
-async function KelolaAnggotaKonten({
+export default async function KelolaAnggotaPage({
   searchParams,
 }: {
   searchParams: SearchParamsProps;
@@ -24,40 +23,20 @@ async function KelolaAnggotaKonten({
   const daftarAnggota = await PenggunaService.daftarAnggota({ q, status });
 
   return (
-    <KelolaAnggotaClient
-      daftarAnggota={daftarAnggota}
-      filterAwal={{ q, status }}
-    />
-  );
-}
-
-export default function KelolaAnggotaPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsProps;
-}) {
-  return (
-    <div className="space-y-6">
-      <header>
+    <div className="max-w-5xl space-y-6">
+      <div>
         <h1 className="text-2xl font-bold tracking-tight text-tinta">
           Kelola Anggota
         </h1>
-        <p className="mt-1 text-sm text-tinta-2">
-          Pendaftaran di loket, verifikasi nomor HP, pengaturan ulang kata sandi,
-          dan status keanggotaan.
+        <p className="mt-1 text-xs text-tinta-2">
+          Pendaftaran di loket, verifikasi nomor HP, reset sandi, dan status pinjaman anggota.
         </p>
-      </header>
+      </div>
 
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-sm text-tinta-2">
-            Memuat data anggota...
-          </div>
-        }
-      >
-        <KelolaAnggotaKonten searchParams={searchParams} />
-      </Suspense>
+      <KelolaAnggotaClient
+        daftarAnggota={daftarAnggota}
+        filterAwal={{ q, status }}
+      />
     </div>
   );
 }
-

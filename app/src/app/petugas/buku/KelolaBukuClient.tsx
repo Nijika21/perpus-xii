@@ -128,8 +128,8 @@ export default function KelolaBukuClient({
         </div>
       )}
 
-      <section className="rounded-2xl border border-tinta-2/15 bg-white p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <section className="rounded-2xl border border-garis bg-white p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <form
             method="GET"
             action="/petugas/buku"
@@ -142,14 +142,14 @@ export default function KelolaBukuClient({
                 name="q"
                 defaultValue={filterAwal.q}
                 placeholder="Cari judul atau penulis..."
-                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 bg-latar/50 pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul focus:bg-white"
+                className="min-h-[44px] w-full rounded-lg border border-garis-input bg-white pr-3 pl-9 text-sm text-tinta outline-none focus:border-sampul"
               />
             </div>
 
             <select
               name="kategori"
               defaultValue={filterAwal.kategoriId}
-              className="min-h-[44px] rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul"
+              className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
             >
               <option value="">Semua Kategori</option>
               {daftarKategori.map((kat) => (
@@ -162,7 +162,7 @@ export default function KelolaBukuClient({
             <select
               name="status"
               defaultValue={filterAwal.statusArsip}
-              className="min-h-[44px] rounded-lg border border-tinta-2/25 bg-latar/50 px-3 text-sm text-tinta outline-none focus:border-sampul"
+              className="min-h-[44px] rounded-lg border border-garis-input bg-white px-3 text-sm text-tinta outline-none focus:border-sampul"
             >
               <option value="semua">Semua Status</option>
               <option value="aktif">Aktif di Katalog</option>
@@ -171,7 +171,7 @@ export default function KelolaBukuClient({
 
             <button
               type="submit"
-              className="min-h-[44px] rounded-xl border border-tinta-2/25 bg-katalog px-4 text-sm font-medium text-tinta hover:bg-katalog/70"
+              className="min-h-[44px] cursor-pointer rounded-xl border border-garis-input bg-white px-4 text-sm font-semibold text-tinta hover:bg-redup"
             >
               Terapkan
             </button>
@@ -180,7 +180,7 @@ export default function KelolaBukuClient({
           <button
             type="button"
             onClick={() => bukaModal({ mode: 'tambah' })}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-sampul px-5 text-sm font-semibold text-white transition hover:bg-sampul-tekan"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah Buku</span>
@@ -188,8 +188,8 @@ export default function KelolaBukuClient({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-tinta-2/15 bg-white">
-        <div className="border-b border-tinta-2/10 px-6 py-4">
+      <section className="overflow-hidden rounded-2xl border border-garis bg-white">
+        <div className="border-b border-garis px-5 py-4">
           <h2 className="text-base font-semibold text-tinta">
             Koleksi Buku ({daftarBuku.length})
           </h2>
@@ -202,33 +202,33 @@ export default function KelolaBukuClient({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-katalog/60 text-xs font-semibold uppercase tracking-wide text-tinta-2">
+              <thead className="border-b border-garis bg-redup text-xs font-semibold text-tinta-2">
                 <tr>
-                  <th className="px-6 py-3">Buku</th>
-                  <th className="px-6 py-3">Kategori</th>
-                  <th className="px-6 py-3">Stok</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Aksi</th>
+                  <th className="px-5 py-3">Buku</th>
+                  <th className="px-5 py-3">Kategori</th>
+                  <th className="px-5 py-3">Stok</th>
+                  <th className="px-5 py-3">Status</th>
+                  <th className="px-5 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-tinta-2/10">
+              <tbody className="divide-y divide-garis">
                 {daftarBuku.map((buku) => {
                   const sedangDipakai = buku.sedang_dipakai ?? 0;
                   const totalRiwayat = buku.total_riwayat ?? 0;
                   const diarsipkan = buku.diarsipkan === 1;
 
                   return (
-                    <tr key={buku.id_buku} className="hover:bg-latar/50">
-                      <td className="px-6 py-4">
+                    <tr key={buku.id_buku} className="hover:bg-latar">
+                      <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           {buku.cover ? (
                             <img
                               src={buku.cover}
                               alt={`Sampul ${buku.judul}`}
-                              className="h-14 w-10 shrink-0 rounded-lg border border-tinta-2/15 object-cover"
+                              className="h-14 w-10 shrink-0 rounded-lg border border-garis object-cover"
                             />
                           ) : (
-                            <div className="flex h-14 w-10 shrink-0 items-center justify-center rounded-lg border border-tinta-2/15 bg-katalog text-sampul">
+                            <div className="flex h-14 w-10 shrink-0 items-center justify-center rounded-lg border border-garis bg-katalog text-sampul">
                               <BookOpen className="h-4 w-4" />
                             </div>
                           )}
@@ -241,10 +241,10 @@ export default function KelolaBukuClient({
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-xs text-tinta-2">
+                      <td className="px-5 py-4 text-xs text-tinta-2">
                         {buku.nama_kategori || '-'}
                       </td>
-                      <td className="px-6 py-4 font-mono tabular-nums text-xs text-tinta">
+                      <td className="px-5 py-4 font-mono text-xs tabular-nums text-tinta">
                         <div>
                           {buku.stok_tersedia} / {buku.jumlah_eksemplar} tersedia
                         </div>
@@ -254,9 +254,9 @@ export default function KelolaBukuClient({
                           </div>
                         )}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-5 py-4">
                         {diarsipkan ? (
-                          <span className="inline-flex rounded-lg bg-katalog px-2.5 py-1 text-[11px] font-semibold text-tinta-2">
+                          <span className="inline-flex rounded-lg bg-selesai-muda px-2.5 py-1 text-[11px] font-semibold text-tinta-2">
                             Diarsipkan
                           </span>
                         ) : (
@@ -265,12 +265,12 @@ export default function KelolaBukuClient({
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-5 py-4 text-right">
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => bukaModal({ mode: 'ubah', buku })}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-tinta-2/25 px-3 text-xs font-medium text-tinta hover:bg-katalog"
+                            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-garis-input bg-white px-3 text-xs font-semibold text-tinta hover:bg-redup"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             <span>Ubah</span>

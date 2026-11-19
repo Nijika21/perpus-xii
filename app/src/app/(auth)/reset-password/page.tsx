@@ -16,7 +16,7 @@ async function ResetPasswordContent({
 
   if (!hasil.valid || !hasil.username) {
     return (
-      <div className="p-4 rounded-xl bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs flex flex-col gap-3">
+      <div className="p-4 rounded-xl bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs flex flex-col gap-3">
         <p>
           Tautan atur ulang kata sandi tidak valid atau sudah kedaluwarsa (batas berlaku 30 menit).
         </p>

@@ -29,12 +29,12 @@ export default function DaftarPage() {
       </div>
 
       {state?.success ? (
-        <div className="p-4 rounded-xl bg-tersedia-muda border border-[#BCE2CD] text-tersedia flex flex-col items-center text-center gap-2">
+        <div className="p-4 rounded-xl bg-tersedia-muda border border-tersedia/30 text-tersedia flex flex-col items-center text-center gap-2">
           <CheckCircle2 className="w-8 h-8 text-tersedia" />
           <div className="text-sm font-semibold">{state.message}</div>
           <Link
             href="/login"
-            className="mt-2 w-full min-h-[44px] flex items-center justify-center px-4 rounded-xl bg-tersedia hover:bg-[#234634] text-white text-xs font-semibold transition"
+            className="mt-2 w-full min-h-[44px] flex items-center justify-center px-4 rounded-xl bg-tersedia hover:opacity-90 text-white text-xs font-semibold transition"
           >
             Masuk Sekarang
           </Link>
@@ -42,7 +42,7 @@ export default function DaftarPage() {
       ) : (
         <>
           {state?.error && (
-            <div className="p-3 rounded-lg bg-terlambat-muda border border-[#F5C2C2] text-terlambat text-xs font-medium leading-relaxed">
+            <div className="p-3 rounded-lg bg-terlambat-muda border border-terlambat/30 text-terlambat text-xs font-medium leading-relaxed">
               {state.error}
             </div>
           )}

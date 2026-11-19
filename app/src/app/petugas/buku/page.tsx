@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { wajibLogin } from '@/lib/auth-guard';
 import { BukuService } from '@/services/BukuService';
 import KelolaBukuClient from './KelolaBukuClient';
@@ -9,7 +8,7 @@ type SearchParamsProps = Promise<{
   status?: string;
 }>;
 
-async function KelolaBukuKonten({
+export default async function KelolaBukuPage({
   searchParams,
 }: {
   searchParams: SearchParamsProps;
@@ -32,40 +31,21 @@ async function KelolaBukuKonten({
   ]);
 
   return (
-    <KelolaBukuClient
-      daftarBuku={daftarBuku}
-      daftarKategori={daftarKategori}
-      filterAwal={{ q, kategoriId: kategoriStr, statusArsip }}
-    />
-  );
-}
-
-export default function KelolaBukuPage({
-  searchParams,
-}: {
-  searchParams: SearchParamsProps;
-}) {
-  return (
-    <div className="space-y-6">
-      <header>
+    <div className="max-w-5xl space-y-6">
+      <div>
         <h1 className="text-2xl font-bold tracking-tight text-tinta">
           Kelola Koleksi Buku
         </h1>
-        <p className="mt-1 text-sm text-tinta-2">
+        <p className="mt-1 text-xs text-tinta-2">
           Tambah, ubah, unggah sampul, arsipkan, atau pulihkan koleksi buku.
         </p>
-      </header>
+      </div>
 
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-sm text-tinta-2">
-            Memuat koleksi buku...
-          </div>
-        }
-      >
-        <KelolaBukuKonten searchParams={searchParams} />
-      </Suspense>
+      <KelolaBukuClient
+        daftarBuku={daftarBuku}
+        daftarKategori={daftarKategori}
+        filterAwal={{ q, kategoriId: kategoriStr, statusArsip }}
+      />
     </div>
   );
 }
-
