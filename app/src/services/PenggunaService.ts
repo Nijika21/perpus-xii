@@ -1,4 +1,5 @@
 import { db } from '@/lib/db';
+import { ambilWaktuWibSekarang, tambahHariKalender } from '@/lib/tanggal';
 import { Pengguna, AnggotaRingkas } from '@/types/database';
 import { AuthService } from '@/services/AuthService';
 import { validasiIdentitasAkun, validasiPasswordBaru } from '@/lib/validasi';
@@ -246,6 +247,9 @@ export class PenggunaService {
       params.push(opsi.status);
     }
 
+    const { tanggal: hariIni } = ambilWaktuWibSekarang();
+    const besok = tambahHariKalender(hariIni, 1);
+
     const [rows] = await db.query<RowDataPacket[]>(
       `SELECT u.id_pengguna, u.username, u.no_hp, u.email, u.role, u.skor,
               u.hp_terverifikasi, u.wajib_ganti_password, u.status,
@@ -253,7 +257,10 @@ export class PenggunaService {
               COUNT(DISTINCT CASE WHEN pg.status = 'diajukan' THEN pg.id_pengajuan END) AS jumlah_diajukan,
               COUNT(DISTINCT CASE WHEN pm.status = 'dipinjam' THEN pm.id_peminjaman END) AS jumlah_dipinjam,
               COUNT(DISTINCT pg.id_pengajuan) AS jumlah_riwayat,
-              COUNT(DISTINCT CASE WHEN d.status = 'belum_lunas' THEN d.id_denda END) AS jumlah_denda_belum_lunas
+              COUNT(DISTINCT CASE WHEN d.status = 'belum_lunas' THEN d.id_denda END) AS jumlah_denda_belum_lunas,
+              MAX(CASE WHEN pm.status = 'dipinjam' AND pm.jatuh_tempo < ? THEN 1 ELSE 0 END) AS ada_terlambat,
+              MAX(CASE WHEN pm.status = 'dipinjam' AND pm.jatuh_tempo BETWEEN ? AND ? THEN 1 ELSE 0 END) AS ada_h1,
+              MAX(CASE WHEN pm.status = 'dipinjam' AND pm.jumlah_perpanjangan > 0 THEN 1 ELSE 0 END) AS ada_diperpanjang
        FROM pengguna u
        LEFT JOIN pengajuan pg ON pg.id_member = u.id_pengguna
        LEFT JOIN peminjaman pm ON pm.id_pengajuan = pg.id_pengajuan
@@ -263,16 +270,30 @@ export class PenggunaService {
                 u.hp_terverifikasi, u.wajib_ganti_password, u.status,
                 u.dibuat_pada, u.diubah_pada
        ORDER BY u.dibuat_pada DESC`,
-      params
+      [hariIni, hariIni, besok, ...params]
     );
 
-    return rows.map((row) => ({
-      ...(row as Pengguna),
-      jumlah_diajukan: Number(row.jumlah_diajukan ?? 0),
-      jumlah_dipinjam: Number(row.jumlah_dipinjam ?? 0),
-      jumlah_riwayat: Number(row.jumlah_riwayat ?? 0),
-      jumlah_denda_belum_lunas: Number(row.jumlah_denda_belum_lunas ?? 0),
-    }));
+    return rows.map((row) => {
+      const dipinjam = Number(row.jumlah_dipinjam ?? 0);
+      const warna_pinjaman =
+        Number(row.ada_terlambat ?? 0) === 1
+          ? 'merah'
+          : Number(row.ada_h1 ?? 0) === 1
+            ? 'kuning'
+            : dipinjam > 0
+              ? 'hijau'
+              : 'normal';
+
+      return {
+        ...(row as Pengguna),
+        jumlah_diajukan: Number(row.jumlah_diajukan ?? 0),
+        jumlah_dipinjam: dipinjam,
+        jumlah_riwayat: Number(row.jumlah_riwayat ?? 0),
+        jumlah_denda_belum_lunas: Number(row.jumlah_denda_belum_lunas ?? 0),
+        warna_pinjaman,
+        ada_diperpanjang: Number(row.ada_diperpanjang ?? 0) === 1,
+      };
+    });
   }
 
   static async tambahAnggotaOlehPetugas(data: {

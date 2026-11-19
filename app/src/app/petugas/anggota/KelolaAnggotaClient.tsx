@@ -232,6 +232,28 @@ export default function KelolaAnggotaClient({
                       </td>
 
                       <td className="px-6 py-4 font-mono tabular-nums text-xs text-tinta-2">
+                        <div className="mb-1 flex flex-wrap gap-1 font-sans">
+                          {m.warna_pinjaman === 'merah' && (
+                            <span className="inline-flex rounded-md bg-terlambat-muda px-2 py-0.5 text-[11px] font-semibold text-terlambat">
+                              Terlambat
+                            </span>
+                          )}
+                          {m.warna_pinjaman === 'kuning' && (
+                            <span className="inline-flex rounded-md bg-tenggat-muda px-2 py-0.5 text-[11px] font-semibold text-tenggat">
+                              Mendekati Jatuh Tempo
+                            </span>
+                          )}
+                          {m.warna_pinjaman === 'hijau' && (
+                            <span className="inline-flex rounded-md bg-tersedia-muda px-2 py-0.5 text-[11px] font-semibold text-tersedia">
+                              Sedang Meminjam
+                            </span>
+                          )}
+                          {m.ada_diperpanjang && (
+                            <span className="inline-flex rounded-md border border-garis-input px-2 py-0.5 text-[11px] font-semibold text-tinta-2">
+                              Diperpanjang
+                            </span>
+                          )}
+                        </div>
                         <div>
                           Dipinjam: {m.jumlah_dipinjam} · Diajukan: {m.jumlah_diajukan}
                         </div>

@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { wajibLogin } from '@/lib/auth-guard';
 import { parseIdPositif } from '@/lib/validasi';
 import { PengajuanService } from '@/services/PengajuanService';
+import { PengembalianService } from '@/services/PengembalianService';
 import type { ActionState } from '@/actions/auth';
 
 function revalidasiTransaksi() {
@@ -20,6 +21,8 @@ function revalidasiTransaksi() {
   revalidatePath('/petugas/anggota');
   revalidatePath('/petugas/buku');
 }
+
+// --- Aksi Member ---
 
 export async function tambahKeranjangAction(
   _prev: ActionState,
@@ -96,6 +99,52 @@ export async function batalkanPengajuanAction(
   return { success: true, message: hasil.pesan };
 }
 
+export async function perpanjangPinjamanAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const member = await wajibLogin('member');
+  const idPeminjaman = parseIdPositif(formData.get('id_peminjaman'));
+  const tambahHari = parseIdPositif(formData.get('tambah_hari'));
+  if (!idPeminjaman || !tambahHari) {
+    return { error: 'Data perpanjangan tidak valid.' };
+  }
+
+  const hasil = await PengembalianService.perpanjangPinjaman(
+    member.id_pengguna,
+    idPeminjaman,
+    tambahHari
+  );
+  if (!hasil.sukses) return { error: hasil.pesan };
+
+  revalidasiTransaksi();
+  return { success: true, message: hasil.pesan };
+}
+
+export async function jadwalkanKembaliAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const member = await wajibLogin('member');
+  const idPeminjaman = parseIdPositif(formData.get('id_peminjaman'));
+  const tanggalRencana = ((formData.get('tanggal_rencana') as string) || '').trim();
+  if (!idPeminjaman || !tanggalRencana) {
+    return { error: 'Pilih tanggal rencana pengembalian terlebih dahulu.' };
+  }
+
+  const hasil = await PengembalianService.jadwalkanKembali(
+    member.id_pengguna,
+    idPeminjaman,
+    tanggalRencana
+  );
+  if (!hasil.sukses) return { error: hasil.pesan };
+
+  revalidasiTransaksi();
+  return { success: true, message: hasil.pesan };
+}
+
+// --- Aksi Petugas ---
+
 export async function setujuiPengajuanAction(
   _prev: ActionState,
   formData: FormData
@@ -130,6 +179,83 @@ export async function tolakPengajuanAction(
     petugas.id_pengguna,
     alasanTolak
   );
+  if (!hasil.sukses) return { error: hasil.pesan };
+
+  revalidasiTransaksi();
+  return { success: true, message: hasil.pesan };
+}
+
+export async function prosesPengembalianAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await wajibLogin('petugas');
+  const idPeminjaman = parseIdPositif(formData.get('id_peminjaman'));
+  const kondisiRaw = ((formData.get('kondisi') as string) || '').trim();
+  if (!idPeminjaman || !['baik', 'rusak', 'hilang'].includes(kondisiRaw)) {
+    return { error: 'Data pengembalian tidak valid.' };
+  }
+
+  const kondisi = kondisiRaw as 'baik' | 'rusak' | 'hilang';
+  const nominalRaw = formData.get('nominal_denda_fisik');
+  const nominalDendaFisik = nominalRaw ? Number(nominalRaw) : 0;
+  const langsungLunas = formData.get('langsung_lunas') === '1';
+
+  const hasil = await PengembalianService.prosesPengembalian({
+    idPeminjaman,
+    kondisi,
+    nominalDendaFisik,
+    langsungLunas,
+  });
+  if (!hasil.sukses) return { error: hasil.pesan };
+
+  revalidasiTransaksi();
+  return { success: true, message: hasil.pesan };
+}
+
+export async function tandaiLunasDendaAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await wajibLogin('petugas');
+  const idDenda = parseIdPositif(formData.get('id_denda'));
+  if (!idDenda) return { error: 'ID denda tidak valid.' };
+
+  const hasil = await PengembalianService.tandaiLunasDenda(idDenda);
+  if (!hasil.sukses) return { error: hasil.pesan };
+
+  revalidasiTransaksi();
+  return { success: true, message: hasil.pesan };
+}
+
+export async function ubahNominalDendaAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await wajibLogin('petugas');
+  const idDenda = parseIdPositif(formData.get('id_denda'));
+  const nominalBaru = parseIdPositif(formData.get('nominal'));
+  if (!idDenda || !nominalBaru) {
+    return { error: 'Nominal denda harus berupa angka bulat lebih dari Rp0.' };
+  }
+
+  const hasil = await PengembalianService.ubahNominalDenda(idDenda, nominalBaru);
+  if (!hasil.sukses) return { error: hasil.pesan };
+
+  revalidasiTransaksi();
+  return { success: true, message: hasil.pesan };
+}
+
+export async function hapuskanDendaAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  await wajibLogin('petugas');
+  const idDenda = parseIdPositif(formData.get('id_denda'));
+  if (!idDenda) return { error: 'ID denda tidak valid.' };
+
+  const alasanHapus = ((formData.get('alasan_hapus') as string) || '').trim();
+  const hasil = await PengembalianService.hapuskanDenda(idDenda, alasanHapus);
   if (!hasil.sukses) return { error: hasil.pesan };
 
   revalidasiTransaksi();

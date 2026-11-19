@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/__tests__/validasi.test.ts"
+    "test": "node --test src/lib/__tests__/validasi.test.ts src/lib/__tests__/tanggal.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
