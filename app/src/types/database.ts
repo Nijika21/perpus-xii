@@ -20,11 +20,15 @@ export interface Pengguna {
   diubah_pada: string | null;
 }
 
+export type StatusWarnaAnggota = 'merah' | 'kuning' | 'hijau' | 'normal';
+
 export interface AnggotaRingkas extends Pengguna {
   jumlah_diajukan: number;
   jumlah_dipinjam: number;
   jumlah_riwayat: number;
   jumlah_denda_belum_lunas: number;
+  warna_pinjaman?: StatusWarnaAnggota;
+  ada_diperpanjang?: boolean;
 }
 
 export interface Kategori {
@@ -48,7 +52,6 @@ export interface Buku {
   diarsipkan: number; // 0 atau 1
   dibuat_pada: string;
   diubah_pada: string | null;
-  // Kolom turunan dari query JOIN/agregat
   total_pinjam?: number;
   sedang_dipakai?: number;
   total_riwayat?: number;
@@ -58,11 +61,11 @@ export interface KeranjangItem {
   id_pengguna: number;
   id_buku: number;
   ditambahkan_pada: string;
-  // Kolom JOIN
-  judul?: string;
-  penulis?: string;
-  cover?: string | null;
-  stok_tersedia?: number;
+  judul: string;
+  penulis: string;
+  nama_kategori?: string;
+  cover: string | null;
+  stok_tersedia: number;
 }
 
 export interface Pengajuan {
@@ -75,11 +78,12 @@ export interface Pengajuan {
   id_petugas: number | null;
   diajukan_pada: string;
   diproses_pada: string | null;
-  // Kolom JOIN
   username?: string;
   no_hp?: string;
   hp_terverifikasi?: number;
   skor?: number;
+  jumlah_denda_belum_lunas?: number;
+  buku_items?: Peminjaman[];
 }
 
 export interface Peminjaman {
@@ -94,10 +98,20 @@ export interface Peminjaman {
   tanggal_kembali: string | null;
   kondisi: 'baik' | 'rusak' | 'hilang' | null;
   perubahan_skor: number | null;
-  // Kolom JOIN
   judul?: string;
+  penulis?: string;
   cover?: string | null;
   kode_pengajuan?: string;
+  tanggal_ambil?: string;
+  status_pengajuan?: Pengajuan['status'];
+  alasan_tolak?: string | null;
+  id_member?: number;
+  username?: string;
+  no_hp?: string;
+  skor?: number;
+  hp_terverifikasi?: number;
+  hari_terlambat?: number;
+  estimasi_denda_telat?: number;
 }
 
 export interface Denda {
@@ -109,6 +123,22 @@ export interface Denda {
   alasan_hapus: string | null;
   dibuat_pada: string;
   dibayar_pada: string | null;
+  id_buku?: number;
+  judul?: string;
+  kode_pengajuan?: string;
+  id_member?: number;
+  username?: string;
+  tanggal_kembali?: string | null;
+}
+
+export interface InfoKuotaMember {
+  skor: number;
+  kuota_maks: number;
+  sedang_aktif: number;
+  sisa_kuota: number;
+  jumlah_keranjang: number;
+  total_denda_belum_lunas: number;
+  jumlah_denda_belum_lunas: number;
 }
 
 /**

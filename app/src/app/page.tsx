@@ -1,19 +1,11 @@
-import { Suspense } from 'react';
 import Link from 'next/link';
-import { connection } from 'next/server';
-import {
-  BookOpen,
-  Clock,
-  LayoutDashboard,
-  LogIn,
-  LogOut,
-  UserCog,
-  UserPlus,
-} from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { FilterKatalog } from './FilterKatalog';
-import { logoutAction } from '@/actions/auth';
 import { getSession } from '@/lib/session';
 import { BukuService } from '@/services/BukuService';
+import { PengajuanService } from '@/services/PengajuanService';
+import { BadgeStatus } from '@/components/ui/BadgeStatus';
+import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 import type { Buku } from '@/types/database';
 
 type SearchParamsProps = Promise<{
@@ -26,7 +18,7 @@ function KartuBuku({ buku }: { buku: Buku }) {
   return (
     <Link
       href={`/buku/${buku.id_buku}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-tinta-2/15 bg-white transition hover:border-sampul/40"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-garis bg-white transition hover:border-sampul/40"
     >
       <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-katalog">
         {buku.cover ? (
@@ -38,9 +30,7 @@ function KartuBuku({ buku }: { buku: Buku }) {
         ) : (
           <div className="flex flex-col items-center gap-2 px-4 text-center text-sampul/70">
             <BookOpen className="h-10 w-10" strokeWidth={1.5} />
-            <span className="line-clamp-2 text-xs font-medium">
-              {buku.judul}
-            </span>
+            <span className="line-clamp-2 text-xs font-medium">{buku.judul}</span>
           </div>
         )}
       </div>
@@ -53,20 +43,16 @@ function KartuBuku({ buku }: { buku: Buku }) {
           <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-tinta group-hover:text-sampul">
             {buku.judul}
           </h3>
-          <p className="mt-1 line-clamp-1 text-xs text-tinta-2">
-            {buku.penulis}
-          </p>
+          <p className="mt-1 line-clamp-1 text-xs text-tinta-2">{buku.penulis}</p>
         </div>
 
         <div>
           {tersedia ? (
-            <span className="inline-flex rounded-lg bg-tersedia-muda px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-tersedia">
+            <BadgeStatus varian="tersedia" mono>
               Tersedia ({buku.stok_tersedia})
-            </span>
+            </BadgeStatus>
           ) : (
-            <span className="inline-flex rounded-lg bg-terlambat-muda px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-terlambat">
-              Stok Habis
-            </span>
+            <BadgeStatus varian="terlambat">Stok Habis</BadgeStatus>
           )}
         </div>
       </div>
@@ -74,211 +60,102 @@ function KartuBuku({ buku }: { buku: Buku }) {
   );
 }
 
-async function NavigasiHeader() {
-  const session = await getSession();
+export default async function Home({ searchParams }: { searchParams: SearchParamsProps }) {
+  const [params, session, daftarKategori] = await Promise.all([
+    searchParams,
+    getSession(),
+    BukuService.daftarKategori(),
+  ]);
 
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Link
-        href="/aturan"
-        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-tinta-2/20 px-4 text-sm font-medium text-tinta hover:bg-katalog"
-      >
-        <Clock className="h-4 w-4 text-sampul" />
-        <span>Aturan & Jam Buka</span>
-      </Link>
-
-      {!session ? (
-        <>
-          <Link
-            href="/login"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-sampul px-4 text-sm font-semibold text-white hover:bg-sampul-tekan"
-          >
-            <LogIn className="h-4 w-4" />
-            <span>Masuk</span>
-          </Link>
-          <Link
-            href="/daftar"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sampul px-4 text-sm font-semibold text-sampul hover:bg-katalog"
-          >
-            <UserPlus className="h-4 w-4" />
-            <span>Daftar Anggota</span>
-          </Link>
-        </>
-      ) : (
-        <>
-          {session.role === 'petugas' && (
-            <Link
-              href="/petugas/dashboard"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-sampul px-4 text-sm font-semibold text-white hover:bg-sampul-tekan"
-            >
-              <LayoutDashboard className="h-4 w-4" />
-              <span>Panel Petugas</span>
-            </Link>
-          )}
-          <Link
-            href="/profil"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sampul/30 px-4 text-sm font-semibold text-tinta hover:bg-katalog"
-          >
-            <UserCog className="h-4 w-4 text-sampul" />
-            <span>{session.username}</span>
-          </Link>
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-terlambat-muda px-4 text-sm font-semibold text-terlambat hover:bg-terlambat-muda/80"
-            >
-              <LogOut className="h-4 w-4" />
-              <span>Keluar</span>
-            </button>
-          </form>
-        </>
-      )}
-    </div>
-  );
-}
-
-async function KatalogKonten({
-  searchParams,
-}: {
-  searchParams: SearchParamsProps;
-}) {
-  await connection();
-  const params = await searchParams;
   const q = params.q?.trim() ?? '';
   const kategoriStr = params.kategori?.trim() ?? '';
   const kategoriNum = Number(kategoriStr);
   const kategoriId =
     kategoriStr && !Number.isNaN(kategoriNum) ? kategoriNum : undefined;
-
   const sedangFilter = Boolean(q || kategoriId);
-  const daftarKategori = await BukuService.daftarKategori();
 
-  const [hasilCari, bukuPopuler, bukuTerbaru] = sedangFilter
-    ? [
-        await BukuService.cariKatalog({ q, kategoriId, urut: 'terbaru' }),
-        [] as Buku[],
-        [] as Buku[],
-      ]
-    : await Promise.all([
-        Promise.resolve([] as Buku[]),
-        BukuService.cariKatalog({ urut: 'populer', limit: 4 }),
-        BukuService.cariKatalog({ urut: 'terbaru', limit: 12 }),
-      ]);
+  const [jumlahKeranjang, hasilCari, bukuPopuler, bukuTerbaru] = await Promise.all([
+    session?.role === 'member'
+      ? PengajuanService.infoKuotaMember(session.id_pengguna).then((k) => k.jumlah_keranjang)
+      : Promise.resolve(0),
+    sedangFilter
+      ? BukuService.cariKatalog({ q, kategoriId, urut: 'terbaru' })
+      : Promise.resolve([] as Buku[]),
+    sedangFilter
+      ? Promise.resolve([] as Buku[])
+      : BukuService.cariKatalog({ urut: 'populer', limit: 4 }),
+    sedangFilter
+      ? Promise.resolve([] as Buku[])
+      : BukuService.cariKatalog({ urut: 'terbaru', limit: 12 }),
+  ]);
 
   return (
-    <div className="space-y-8">
-      <FilterKatalog
-        initialQ={q}
-        initialKategori={kategoriStr}
-        daftarKategori={daftarKategori}
-      />
+    <div className="min-h-screen bg-latar text-tinta">
+      <MemberHeader session={session} jumlahKeranjang={jumlahKeranjang} aktif="katalog" />
 
-      {sedangFilter ? (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-12">
+        <FilterKatalog
+          initialQ={q}
+          initialKategori={kategoriStr}
+          daftarKategori={daftarKategori}
+        />
+
+        {sedangFilter ? (
+          <section className="space-y-4">
             <h2 className="text-lg font-semibold text-tinta">
               Hasil Pencarian ({hasilCari.length})
             </h2>
-          </div>
 
-          {hasilCari.length === 0 ? (
-            <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-center text-sm text-tinta-2">
-              Tidak ditemukan buku yang sesuai dengan kata kunci atau kategori
-              tersebut.
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {hasilCari.map((buku) => (
-                <KartuBuku key={buku.id_buku} buku={buku} />
-              ))}
-            </div>
-          )}
-        </section>
-      ) : (
-        <>
-          <section className="space-y-4">
-            <h2 className="text-lg font-semibold text-tinta">
-              Buku Populer
-            </h2>
-            {bukuPopuler.length === 0 ? (
-              <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-center text-sm text-tinta-2">
-                Belum ada koleksi buku tersedia.
+            {hasilCari.length === 0 ? (
+              <div className="rounded-2xl border border-garis bg-white p-8 text-center text-sm text-tinta-2">
+                Tidak ditemukan buku yang sesuai dengan kata kunci atau kategori tersebut.
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {bukuPopuler.map((buku) => (
+                {hasilCari.map((buku) => (
                   <KartuBuku key={buku.id_buku} buku={buku} />
                 ))}
               </div>
             )}
           </section>
+        ) : (
+          <>
+            <section className="space-y-4">
+              <h2 className="text-lg font-semibold text-tinta">Buku Populer</h2>
+              {bukuPopuler.length === 0 ? (
+                <div className="rounded-2xl border border-garis bg-white p-8 text-center text-sm text-tinta-2">
+                  Belum ada koleksi buku tersedia.
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {bukuPopuler.map((buku) => (
+                    <KartuBuku key={buku.id_buku} buku={buku} />
+                  ))}
+                </div>
+              )}
+            </section>
 
-          <section className="space-y-4">
-            <h2 className="text-lg font-semibold text-tinta">
-              Koleksi Terbaru
-            </h2>
-            {bukuTerbaru.length === 0 ? (
-              <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-center text-sm text-tinta-2">
-                Belum ada koleksi buku tersedia.
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {bukuTerbaru.map((buku) => (
-                  <KartuBuku key={buku.id_buku} buku={buku} />
-                ))}
-              </div>
-            )}
-          </section>
-        </>
-      )}
-    </div>
-  );
-}
-
-export default function Home({
-  searchParams,
-}: {
-  searchParams: SearchParamsProps;
-}) {
-  return (
-    <div className="min-h-screen bg-latar text-tinta">
-      <header className="border-b border-tinta-2/15 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sampul text-white">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-tinta">
-                ProPusta
-              </h1>
-              <p className="text-xs text-tinta-2">
-                Katalog Perpustakaan Umum
-              </p>
-            </div>
-          </Link>
-
-          <Suspense
-            fallback={
-              <div className="h-11 w-48 animate-pulse rounded-xl bg-katalog" />
-            }
-          >
-            <NavigasiHeader />
-          </Suspense>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <Suspense
-          fallback={
-            <div className="rounded-2xl border border-tinta-2/15 bg-white p-8 text-sm text-tinta-2">
-              Memuat katalog buku...
-            </div>
-          }
-        >
-          <KatalogKonten searchParams={searchParams} />
-        </Suspense>
+            <section className="space-y-4">
+              <h2 className="text-lg font-semibold text-tinta">Koleksi Terbaru</h2>
+              {bukuTerbaru.length === 0 ? (
+                <div className="rounded-2xl border border-garis bg-white p-8 text-center text-sm text-tinta-2">
+                  Belum ada koleksi buku tersedia.
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {bukuTerbaru.map((buku) => (
+                    <KartuBuku key={buku.id_buku} buku={buku} />
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
       </main>
+
+      {session?.role === 'member' && (
+        <MemberBottomNav aktif="katalog" jumlahKeranjang={jumlahKeranjang} />
+      )}
     </div>
   );
 }
