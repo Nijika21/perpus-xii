@@ -92,7 +92,7 @@ Aplikasi juga mengantisipasi buku yang dipinjam tetapi tidak dikembalikan. Untuk
 | Login | satu halaman untuk semua pengguna, diarahkan sesuai role. Dilengkapi tautan **"Lupa password?"** dan **"Aturan & Jam Buka"**. Tidak ada tombol khusus "login sebagai petugas" | perlindungan berasal dari pemeriksaan role, bukan dari tautan tersembunyi |
 | Akun petugas | petugas pertama dibuat melalui `database.sql`. Semua petugas memiliki hak yang setara; petugas dapat menambahkan petugas baru dengan password sementara, me-reset password petugas lain menjadi password sementara, serta menonaktifkan atau mengaktifkan kembali akun petugas lain. Petugas tidak dapat menonaktifkan akunnya sendiri. Akun petugas tidak dihapus | menjaga keamanan akses pengelola |
 | Password sementara | wajib diganti pada login pertama (petugas baru, member yang didaftarkan petugas, atau akun yang password-nya di-reset petugas) | |
-| Lupa password | pengguna yang mendaftarkan email dapat me-reset password secara mandiri melalui tautan email (menggunakan layanan Resend). Pengguna yang tidak mendaftarkan email datang ke perpustakaan agar petugas me-reset password menjadi password sementara | memberikan kemudahan reset mandiri tanpa mewajibkan email saat pendaftaran |
+| Lupa password | pengguna yang lupa kata sandi datang ke meja layanan perpustakaan dengan menyebutkan username dan nomor HP terdaftar agar petugas me-reset password menjadi password sementara | menghindari ketergantungan layanan email pihak ketiga dan menjaga kesederhanaan layanan |
 | Penghapusan member | diperbolehkan apabila member belum memiliki riwayat transaksi; apabila sudah memiliki riwayat, member di-ban | riwayat transaksi harus terjaga |
 | Penghapusan buku | buku yang belum pernah dipinjam dapat dihapus; buku yang sudah memiliki riwayat peminjaman diarsipkan (`diarsipkan = 1`) sehingga disembunyikan dari katalog sementara riwayatnya tetap utuh | menjaga integritas referensial riwayat peminjaman |
 | Log peminjaman dan denda | disimpan permanen dan tidak dihapus secara fisik dari basis data | diperlukan untuk riwayat dan laporan |
@@ -111,7 +111,7 @@ Aplikasi juga mengantisipasi buku yang dipinjam tetapi tidak dikembalikan. Untuk
 
 | ID | Kebutuhan |
 |---|---|
-| FR-01 | Sistem dapat menampilkan satu halaman login untuk semua pengguna, mengarahkan sesuai role (member/petugas), serta menyediakan fitur lupa password mandiri via email (Resend) bagi akun yang memiliki email dan petunjuk reset di perpustakaan bagi akun tanpa email. |
+| FR-01 | Sistem dapat menampilkan satu halaman login untuk semua pengguna, mengarahkan sesuai role (member/petugas), serta menyediakan halaman petunjuk pemulihan kata sandi di meja layanan perpustakaan. |
 | FR-02 | Sistem dapat memproses logout dan menghapus session aktif. |
 | FR-03 | Sistem dapat menampilkan dan mengubah data profil (username, nomor HP, email opsional) serta mengganti password; perubahan nomor HP oleh member otomatis me-reset status verifikasi nomor HP. |
 | FR-04 | Sistem dapat mewajibkan pengguna mengganti password saat login menggunakan password sementara. |
@@ -189,35 +189,28 @@ Pada PDF soal (`reference/tugas-project-kelas-xii.pdf`), fitur "Peminjaman dan P
 
 ## 6. Spesifikasi stack
 
-Versi diperiksa pada perangkat pengembangan (`php -v`, `composer -V`, `mysql --version`, `httpd -v`, `git --version`, `node -v`, `code --version`).
+Spesifikasi teknologi yang digunakan pada implementasi aplikasi (diperbarui melalui keputusan perubahan stack tahap pengembangan):
 
 | Komponen | Nama | Versi | Fungsi |
 |---|---|---|---|
-| Bahasa | PHP | 8.5.12 | bahasa sisi server |
-| Framework | Laravel | 12.x | routing, Blade, validasi, session, CSRF, pengiriman email |
-| Query | Raw SQL (`DB::select/insert/update/delete` + binding `?`) | — | seluruh query ditulis manual tanpa Eloquent |
-| Database | MariaDB | 10.4.32 | penyimpanan data relasional |
-| Layanan email | Resend (SMTP / HTTP API) | gratis (tier pengembang) | pengiriman tautan reset password bagi pengguna yang mendaftarkan email |
-| Server pengembangan | `php artisan serve` (PHP 8.5.12) | — | menjalankan aplikasi selama pengembangan |
-| Paket lokal | XAMPP 8.2.12 (Apache 2.4.58) | — | digunakan untuk MariaDB dan phpMyAdmin |
-| Administrasi database | phpMyAdmin (XAMPP) | bawaan XAMPP 8.2.12 | impor `database.sql`, pemeriksaan data |
-| Package manager PHP | Composer | 2.11.1 | instalasi Laravel dan pustaka |
-| Runtime frontend | Node.js + npm | 24.18.1 / 11.11.1 | build aset CSS (Vite + Tailwind CSS) |
-| CSS | Tailwind CSS | mengikuti Laravel 12 | tampilan modern, mobile first |
+| Runtime & Bahasa | Node.js + TypeScript | 24.18.1 / 5.x | bahasa sisi server dan klien |
+| Framework | Next.js (App Router) + React | 16.4.6 / 19.3.0 | routing, Server Components, Server Actions, middleware autentikasi |
+| Query | Raw SQL (`mysql2/promise` + binding `?`) | 3.24.6 | seluruh query ditulis manual tanpa ORM |
+| Database | MariaDB | 10.4.32 | penyimpanan data relasional (`perpus_xii`) |
+| Keamanan Sesi & Sandi | `bcryptjs` + `jose` | 3.0.3 / 6.2.17 | hashing password bcrypt dan enkripsi cookie sesi HTTP-only (JWE A256GCM) |
+| Paket lokal | XAMPP 8.2.12 | — | digunakan untuk MariaDB lokal dan phpMyAdmin |
+| Package manager | pnpm | 11.x | pengelolaan pustaka dan skrip build/pengujian |
+| CSS & Ikon | Tailwind CSS + Lucide React | 4.x / 1.71.0 | antarmuka mobile first dan ikon SVG |
 | Version control | Git | 2.51.0 | pencatatan riwayat kode |
-| Editor | VS Code | 1.142.0 | penulisan kode |
-| Dokumentasi | Obsidian (Markdown) | — | dokumen PRL dan catatan harian |
-| Diagram | draw.io (web, app.diagrams.net) | — | use case, activity, sequence, flowchart, ERD |
-| Desain UI | Figma (web) | — | wireframe, desain hi-fi, prototype |
-| Domain | `ganiworks.my.id` | — | aplikasi direncanakan berada di `perpus.ganiworks.my.id` |
-| Hosting | ditentukan pada perancangan arsitektur | — | layanan yang mendukung PHP dan MySQL/MariaDB |
+| Dokumentasi & Desain | Obsidian (Markdown), draw.io, Figma | — | dokumen PRL, diagram, dan sistem desain |
+| Domain & Hosting | `perpus.ganiworks.my.id` (Vercel) | — | deployment daring produksi |
 | Browser target | Chrome, Edge, Firefox | versi terbaru | sesuai NFR-12 |
 | Metode pengembangan | Scrum (1 orang, dengan Sprint 0) | — | rincian pada `02-metodologi.md` |
 
 ## 7. Batasan dan asumsi
 
 ### Batasan
-- Waktu pengerjaan sekitar 3 minggu (29 Okt – 20 Nov 2026, batas pengumpulan 20 Nov 2026), dikerjakan secara individu.
+- Waktu pengerjaan sekitar 4 minggu (29 Okt – 27 Nov 2026, batas pengumpulan 27 Nov 2026), dikerjakan secara individu.
 - Seluruh layanan yang digunakan menggunakan paket gratis.
 
 ### Asumsi

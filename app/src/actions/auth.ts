@@ -6,7 +6,6 @@ import {
   catatKegagalanRateLimit,
   cekStatusRateLimit,
   dapatkanIpKlien,
-  periksaRateLimit,
   resetRateLimit,
 } from '@/lib/rate-limit';
 import { MIN_PASSWORD_LENGTH } from '@/lib/validasi';
@@ -17,7 +16,6 @@ export interface ActionState {
   error?: string;
   success?: boolean;
   message?: string;
-  devResetUrl?: string;
   kode_pengajuan?: string;
 }
 
@@ -156,61 +154,6 @@ export async function gantiPasswordAction(
   await createSession(buatPayloadSesi(userAktif, { wajib_ganti_password: 0 }));
   revalidatePath('/', 'layout');
   redirect(userAktif.role === 'petugas' ? '/petugas/dashboard' : '/');
-}
-
-export async function mintaResetPasswordAction(
-  _prevState: ActionState,
-  formData: FormData
-): Promise<ActionState> {
-  const email = (formData.get('email') as string) || '';
-
-  const ip = await dapatkanIpKlien();
-  const cekLimit = periksaRateLimit(`reset:${ip}`);
-  if (!cekLimit.diizinkan) {
-    return {
-      error: `Terlalu banyak permintaan pemulihan sandi. Silakan tunggu ${cekLimit.sisaDetik} detik.`,
-    };
-  }
-
-  // Gunakan APP_URL tepercaya dari konfigurasi server untuk mencegah Host Header Injection
-  const baseUrl = process.env.APP_URL || 'http://localhost:3000';
-  const hasil = await AuthService.buatTokenReset(email, baseUrl);
-  if (!hasil.sukses) {
-    return { error: hasil.pesan };
-  }
-
-  return {
-    success: true,
-    message: hasil.pesan,
-    devResetUrl: hasil.devResetUrl,
-  };
-}
-
-export async function resetPasswordTokenAction(
-  _prevState: ActionState,
-  formData: FormData
-): Promise<ActionState> {
-  const token = (formData.get('token') as string) || '';
-  const password_baru = (formData.get('password_baru') as string) || '';
-  const konfirmasi_password = (formData.get('konfirmasi_password') as string) || '';
-
-  if (!password_baru || !konfirmasi_password) {
-    return { error: 'Semua kolom kata sandi wajib diisi.' };
-  }
-
-  if (password_baru !== konfirmasi_password) {
-    return { error: 'Konfirmasi kata sandi tidak sama dengan kata sandi baru.' };
-  }
-
-  const hasil = await AuthService.resetPasswordDenganToken(token, password_baru);
-  if (!hasil.sukses) {
-    return { error: hasil.pesan };
-  }
-
-  return {
-    success: true,
-    message: hasil.pesan,
-  };
 }
 
 export async function logoutAction(): Promise<void> {

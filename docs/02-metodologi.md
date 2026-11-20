@@ -51,15 +51,15 @@ Faktor pendukung:
 
 ## 3. Tahapan dan jadwal sprint
 
-Prinsip penjadwalan: **fase pengembangan aplikasi mendapat porsi waktu utama**, dan apabila satu sprint selesai lebih cepat, story pada sprint berikutnya langsung dimajukan. Batas pengumpulan proyek adalah **20 Nov 2026**.
+Prinsip penjadwalan: **fase pengembangan aplikasi mendapat porsi waktu utama**, dan apabila satu sprint selesai lebih cepat, story pada sprint berikutnya langsung dimajukan. Batas pengumpulan proyek adalah **27 Nov 2026**.
 
 | Sprint | Tanggal | Tujuan | Hasil |
 |---|---|---|---|
 | 0 | 29 Okt – 8 Nov | analisis dan desain: requirement dan metodologi, use case, activity, sequence, dan flowchart, perancangan basis data (`database.sql`), audit kelengkapan fitur, arsitektur, serta UI/UX | dokumen PRL dan skema basis data siap digunakan |
-| 1 | 8 – 10 Nov | inisialisasi repositori dan aplikasi Laravel, koneksi basis data, autentikasi (login, daftar, logout, lupa password via email Resend, ganti password sementara), profil, halaman aturan & jam buka, kelola petugas | kerangka aplikasi dan autentikasi berjalan |
-| 2 | 11 – 13 Nov | kelola kategori, kelola buku dan cover (termasuk arsip buku), kelola anggota (tambah anggota, ban, reset password), katalog publik (pencarian, filter, detail, populer/terbaru) | katalog publik dan pengelolaan data master berjalan |
-| 3 | 14 – 17 Nov | keranjang, pengajuan peminjaman, pembatalan dan kedaluwarsa otomatis, perpanjangan, penjadwalan pengembalian, antrean petugas, konfirmasi peminjaman dan pengembalian beserta denda dan skor kredit, kelola denda, riwayat, dashboard, laporan cetak | seluruh fitur transaksi dan laporan berjalan |
-| 4 | 18 – 19 Nov | pengujian menyeluruh (`08-pengujian.md`), perbaikan bug, deploy produksi, penyusunan README, dan persiapan presentasi | aplikasi final dan dokumentasi lengkap, dikumpulkan 20 Nov |
+| 1 | 11 – 12 Nov | inisialisasi aplikasi Next.js + TypeScript, koneksi MariaDB raw SQL, autentikasi (login, daftar, logout, petunjuk lupa password di loket, ganti password sementara), profil, halaman aturan & jam buka, kelola petugas | kerangka aplikasi dan autentikasi berjalan |
+| 2 | 13 – 15 Nov | kelola kategori, kelola buku dan cover (termasuk arsip buku), kelola anggota (tambah anggota, ban, reset password), katalog publik (pencarian & filter otomatis, detail, populer/terbaru), penyeragaman token desain | katalog publik dan pengelolaan data master berjalan |
+| 3 | 16 – 20 Nov | keranjang, pengajuan peminjaman, pembatalan dan kedaluwarsa otomatis, perpanjangan, penjadwalan pengembalian, antrean petugas, konfirmasi peminjaman dan pengembalian beserta denda dan skor kredit, kelola denda, riwayat, dashboard, laporan cetak | seluruh fitur transaksi dan laporan berjalan |
+| 4 | 20 – 23 Nov | pengujian menyeluruh (`08-pengujian.md`), perbaikan bug, penyusunan README, sinkronisasi dokumen, deploy produksi, serta persiapan presentasi dan tes lisan (buffer 24–26 Nov) | aplikasi final dan dokumentasi lengkap, dikumpulkan 27 Nov |
 
 ## 4. Product backlog
 
@@ -69,7 +69,7 @@ Pembagian sprint mengikuti urutan ketergantungan (autentikasi terlebih dahulu, k
 
 | ID | User story | Acceptance criteria | Prioritas |
 |---|---|---|---|
-| FR-01 | Sebagai pengguna, saya ingin login dari satu halaman dan dapat memulihkan password, agar dapat mengakses akun sesuai peran saya. | • Username/password yang salah memunculkan pesan yang jelas.<br>• Member diarahkan ke beranda member, petugas ke dashboard petugas.<br>• Lebih dari 5 percobaan gagal per menit ditahan sementara.<br>• Akun yang memiliki email dapat meminta tautan reset password via email (Resend), sedangkan akun tanpa email diarahkan ke petunjuk reset di meja petugas. | Must |
+| FR-01 | Sebagai pengguna, saya ingin login dari satu halaman dan mengetahui cara memulihkan password, agar dapat mengakses akun sesuai peran saya. | • Username/password yang salah memunculkan pesan yang jelas.<br>• Member diarahkan ke katalog/beranda member, petugas ke dashboard petugas.<br>• Lebih dari 5 percobaan gagal per menit ditahan sementara.<br>• Halaman lupa kata sandi menampilkan petunjuk pemulihan melalui petugas di meja layanan. | Must |
 | FR-02 | Sebagai pengguna, saya ingin logout, agar akun saya aman di perangkat orang lain. | • Setelah logout, halaman yang memerlukan login tidak dapat dibuka lagi.<br>• Session lama tidak dapat digunakan ulang. | Must |
 | FR-03 | Sebagai pengguna, saya ingin melihat dan mengubah profil serta mengganti password, agar data saya selalu benar. | • Pengguna dapat mengubah username, nomor HP, dan email opsional.<br>• Apabila member mengubah nomor HP, status verifikasi nomor HP kembali menjadi belum terverifikasi.<br>• Penggantian password wajib menyertakan password lama, minimal 8 karakter, dan disimpan dalam bentuk hash. | Must |
 | FR-04 | Sebagai pengguna dengan password sementara, saya wajib mengganti password saat login, agar password sementara tidak dapat digunakan lagi. | • Selama password belum diganti, seluruh halaman lain dialihkan ke halaman ganti password.<br>• Setelah diganti, tanda password sementara dihapus. | Must |

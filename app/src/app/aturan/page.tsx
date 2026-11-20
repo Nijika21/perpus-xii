@@ -115,8 +115,8 @@ export default async function AturanPage() {
               anggota mengubah nomor HP.
             </li>
             <li>
-              Pemulihan kata sandi dapat dilakukan lewat email (apabila dicantumkan) atau dengan
-              menemui petugas secara langsung di meja layanan.
+              Pemulihan kata sandi dilakukan dengan menemui petugas secara langsung di meja layanan
+              perpustakaan.
             </li>
           </ul>
         </section>

@@ -51,14 +51,13 @@ export function FilterUrlBar({
     Boolean(tampilkanCari && q.trim()) ||
     Boolean(
       tampilkanTanggal &&
-        ((dari && dari !== defaultDari) || (sampai && sampai !== defaultSampai))
+      ((dari && dari !== defaultDari) || (sampai && sampai !== defaultSampai))
     );
 
   return (
     <div className="no-print flex flex-wrap items-end gap-3 rounded-2xl border border-garis bg-white p-4">
       {tampilkanCari && (
         <div className="min-w-[220px] flex-1">
-          <label className="mb-1 block text-xs font-semibold text-tinta-2">Pencarian</label>
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-tinta-2" />
             <input
