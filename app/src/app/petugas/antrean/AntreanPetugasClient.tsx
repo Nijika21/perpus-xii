@@ -503,7 +503,7 @@ export function AntreanPetugasClient({
                   name="nominal_denda_fisik"
                   type="number"
                   min={1}
-                  step={500}
+                  step={1}
                   required
                   value={nominalFisik}
                   onChange={(e) => setNominalFisik(e.target.value)}

@@ -240,7 +240,7 @@ export function KelolaDendaClient({
                 name="nominal"
                 type="number"
                 min={1}
-                step={500}
+                step={1}
                 required
                 value={nominalBaru}
                 onChange={(e) => setNominalBaru(e.target.value)}
