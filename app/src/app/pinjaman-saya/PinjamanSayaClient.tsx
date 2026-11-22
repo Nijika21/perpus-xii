@@ -433,7 +433,7 @@ export function PinjamanSayaClient({
                       : 'border-garis-input bg-white text-tinta hover:bg-redup'
                   }`}
                 >
-                  +{h}
+                  {h}
                 </button>
               ))}
             </div>
@@ -451,7 +451,7 @@ export function PinjamanSayaClient({
                 disabled={pendingPerpanjang}
                 className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan disabled:opacity-50"
               >
-                {pendingPerpanjang ? 'Menyimpan...' : `Perpanjang +${tambahHari} Hari`}
+                {pendingPerpanjang ? 'Menyimpan...' : `Perpanjang ${tambahHari} Hari`}
               </button>
             </div>
           </form>
