@@ -129,7 +129,7 @@ export default async function DetailBukuPage({ params }: { params: ParamsProps }
                         className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-garis-input bg-white px-5 text-sm font-semibold text-tinta hover:bg-redup"
                       >
                         <BookmarkPlus className="h-4 w-4" />
-                        <span>+ Daftar Pinjam</span>
+                        <span>Tambah ke Daftar</span>
                       </Link>
                       <Link
                         href={loginRedirectUrl}
@@ -147,7 +147,7 @@ export default async function DetailBukuPage({ params }: { params: ParamsProps }
                         className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 rounded-xl bg-redup px-5 text-sm font-semibold text-tinta-3"
                       >
                         <BookmarkPlus className="h-4 w-4" />
-                        <span>+ Daftar Pinjam</span>
+                        <span>Tambah ke Daftar</span>
                       </button>
                       <button
                         type="button"

@@ -71,7 +71,7 @@ export function AksiDetailBuku({
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-garis-input bg-white px-5 text-sm font-semibold text-tinta hover:bg-redup disabled:cursor-not-allowed disabled:border-transparent disabled:bg-redup disabled:text-tinta-3"
             >
               <BookmarkPlus className="h-4 w-4" />
-              <span>{pending ? 'Menambahkan...' : '+ Daftar Pinjam'}</span>
+              <span>{pending ? 'Menambahkan...' : 'Tambah ke Daftar'}</span>
             </button>
           </form>
         )}
