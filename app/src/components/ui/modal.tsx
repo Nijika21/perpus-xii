@@ -6,6 +6,7 @@ import type { ActionState } from '@/actions/auth';
 
 const INITIAL_STATE: ActionState = {};
 
+// Hook pembantu untuk menghubungkan Server Action dengan auto-close modal saat berhasil.
 export function useModalAction(
   serverAction: (prev: ActionState, fd: FormData) => Promise<ActionState>,
   onSuccess: () => void,
@@ -22,6 +23,7 @@ export function useModalAction(
   }, INITIAL_STATE);
 }
 
+// Dialog modal dasar dengan tombol tutup, overlay klik luar, dan dukungan tombol Escape.
 export function Modal({
   title,
   subtitle,
@@ -69,6 +71,7 @@ export function Modal({
   );
 }
 
+// Dialog modal konfirmasi siap pakai untuk aksi penting seperti hapus, tolak, atau ban.
 export function ConfirmModal({
   title,
   description,

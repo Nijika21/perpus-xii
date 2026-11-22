@@ -27,6 +27,7 @@ const INITIAL_STATE: ActionState = {};
 
 type TabAntrean = 'ambil' | 'kembali' | 'dipinjam';
 
+// Komponen antrean layanan petugas untuk menyetujui, menolak, dan memproses pengembalian buku.
 export function AntreanPetugasClient({
   antreanAmbil,
   antreanKembali,

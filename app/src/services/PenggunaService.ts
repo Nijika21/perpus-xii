@@ -1,4 +1,4 @@
-import { db } from '@/lib/db';
+import { db, jalankanTransaksi } from '@/lib/db';
 import { ambilWaktuWibSekarang, tambahHariKalender } from '@/lib/tanggal';
 import { Pengguna, AnggotaRingkas } from '@/types/database';
 import { AuthService } from '@/services/AuthService';
@@ -13,6 +13,7 @@ export interface HasilOperasiPengguna {
 }
 
 export class PenggunaService {
+  // Memperbarui data profil pengguna sendiri dan mereset verifikasi HP jika nomor HP member berubah.
   static async ubahProfil(
     idPengguna: number,
     data: { username: string; no_hp: string; email?: string | null }
@@ -56,6 +57,7 @@ export class PenggunaService {
     };
   }
 
+  // Mengubah kata sandi pengguna secara mandiri setelah memverifikasi kata sandi lama.
   static async ubahPasswordMandiri(
     idPengguna: number,
     passwordLama: string,
@@ -80,6 +82,7 @@ export class PenggunaService {
     return { sukses: true, pesan: 'Kata sandi berhasil diubah.' };
   }
 
+  // Mengambil daftar semua akun petugas dengan opsi filter pencarian username atau nomor HP.
   static async daftarPetugas(pencarian?: string): Promise<Pengguna[]> {
     const kataKunci = pencarian?.trim();
     const kondisi = ["role = 'petugas'"];
@@ -102,6 +105,7 @@ export class PenggunaService {
     return rows as Pengguna[];
   }
 
+  // Helper internal untuk membuat akun petugas atau anggota di loket dengan kata sandi sementara.
   private static async buatAkunOlehPetugas(
     role: 'petugas' | 'member',
     data: {
@@ -138,6 +142,7 @@ export class PenggunaService {
     };
   }
 
+  // Helper internal untuk menyetel ulang kata sandi sementara sesuai role target.
   private static async resetPasswordSementaraByRole(
     idTarget: number,
     roleTarget: 'petugas' | 'member',
@@ -168,6 +173,7 @@ export class PenggunaService {
     };
   }
 
+  // Menambahkan akun petugas baru.
   static async tambahPetugas(data: {
     username: string;
     no_hp: string;
@@ -177,6 +183,7 @@ export class PenggunaService {
     return this.buatAkunOlehPetugas('petugas', data);
   }
 
+  // Menyetel kata sandi sementara untuk akun petugas lain.
   static async resetPasswordPetugas(
     idTarget: number,
     idPelaku: number,
@@ -192,6 +199,7 @@ export class PenggunaService {
     return this.resetPasswordSementaraByRole(idTarget, 'petugas', passwordSementara);
   }
 
+  // Mengaktifkan atau menonaktifkan akun petugas lain.
   static async ubahStatusPetugas(
     idTarget: number,
     idPelaku: number,
@@ -229,6 +237,7 @@ export class PenggunaService {
   // KELOLA ANGGOTA / MEMBER OLEH PETUGAS (FR-22)
   // =========================================================================
 
+  // Mengambil daftar anggota beserta ringkasan pinjaman, denda, dan indikator warna status.
   static async daftarAnggota(opsi?: {
     q?: string;
     status?: 'semua' | 'aktif' | 'diban';
@@ -296,6 +305,7 @@ export class PenggunaService {
     });
   }
 
+  // Mendaftarkan akun anggota baru langsung dari loket petugas.
   static async tambahAnggotaOlehPetugas(data: {
     username: string;
     no_hp: string;
@@ -305,6 +315,7 @@ export class PenggunaService {
     return this.buatAkunOlehPetugas('member', data);
   }
 
+  // Memperbarui data identitas dan status verifikasi HP anggota oleh petugas.
   static async ubahAnggotaOlehPetugas(
     idMember: number,
     data: {
@@ -339,6 +350,7 @@ export class PenggunaService {
     return { sukses: true, pesan: `Data anggota "${identitas.username}" berhasil diperbarui.` };
   }
 
+  // Menyetel kata sandi sementara untuk anggota yang lupa kata sandi di loket.
   static async resetPasswordAnggota(
     idMember: number,
     passwordSementara: string
@@ -346,29 +358,23 @@ export class PenggunaService {
     return this.resetPasswordSementaraByRole(idMember, 'member', passwordSementara);
   }
 
+  // Mem-ban anggota, membatalkan pengajuan yang masih antre, dan mengembalikan stok bukunya.
   static async banAnggota(idMember: number, idPetugas: number): Promise<HasilOperasiPengguna> {
-    const conn = await db.getConnection();
-    let usernameMember = '';
-    let jumlahPengajuanDibatalkan = 0;
-
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi<HasilOperasiPengguna>(async (conn) => {
       const [memberRows] = await conn.query<RowDataPacket[]>(
         "SELECT id_pengguna, username, status FROM pengguna WHERE id_pengguna = ? AND role = 'member' FOR UPDATE",
         [idMember]
       );
       if (memberRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Data anggota tidak ditemukan.' };
       }
 
       if (memberRows[0].status === 'diban') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Anggota ini sudah dalam status diban.' };
       }
 
-      usernameMember = memberRows[0].username as string;
+      const usernameMember = memberRows[0].username as string;
+      let jumlahPengajuanDibatalkan = 0;
 
       await conn.query(
         "UPDATE pengguna SET status = 'diban', diubah_pada = CURRENT_TIMESTAMP WHERE id_pengguna = ?",
@@ -418,25 +424,19 @@ export class PenggunaService {
         );
       }
 
-      await conn.commit();
-    } catch (error) {
-      await conn.rollback();
-      throw error;
-    } finally {
-      conn.release();
-    }
+      const infoBatal =
+        jumlahPengajuanDibatalkan > 0
+          ? ` ${jumlahPengajuanDibatalkan} pengajuan aktif dibatalkan dan stok dikembalikan.`
+          : '';
 
-    const infoBatal =
-      jumlahPengajuanDibatalkan > 0
-        ? ` ${jumlahPengajuanDibatalkan} pengajuan aktif dibatalkan dan stok dikembalikan.`
-        : '';
-
-    return {
-      sukses: true,
-      pesan: `Anggota "${usernameMember}" berhasil diban.${infoBatal}`,
-    };
+      return {
+        sukses: true,
+        pesan: `Anggota "${usernameMember}" berhasil diban.${infoBatal}`,
+      };
+    });
   }
 
+  // Mengaktifkan kembali akun anggota yang sebelumnya berstatus diban.
   static async cabutBanAnggota(idMember: number): Promise<HasilOperasiPengguna> {
     const target = await AuthService.cariBerdasarkanId(idMember);
     if (!target || target.role !== 'member') {
@@ -454,30 +454,24 @@ export class PenggunaService {
     };
   }
 
+  // Menghapus akun anggota secara permanen jika belum memiliki riwayat transaksi.
   static async hapusAnggota(idMember: number): Promise<HasilOperasiPengguna> {
-    const conn = await db.getConnection();
-    let usernameMember = '';
-
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi<HasilOperasiPengguna>(async (conn) => {
       const [memberRows] = await conn.query<RowDataPacket[]>(
         "SELECT id_pengguna, username FROM pengguna WHERE id_pengguna = ? AND role = 'member' FOR UPDATE",
         [idMember]
       );
       if (memberRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Data anggota tidak ditemukan.' };
       }
 
-      usernameMember = memberRows[0].username as string;
+      const usernameMember = memberRows[0].username as string;
 
       const [riwayatRows] = await conn.query<RowDataPacket[]>(
         'SELECT COUNT(*) AS total FROM pengajuan WHERE id_member = ?',
         [idMember]
       );
       if (Number(riwayatRows[0]?.total ?? 0) > 0) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: `Anggota "${usernameMember}" memiliki riwayat transaksi sehingga tidak dapat dihapus. Gunakan Ban untuk menonaktifkannya.`,
@@ -487,17 +481,10 @@ export class PenggunaService {
       await conn.query('DELETE FROM keranjang WHERE id_pengguna = ?', [idMember]);
       await conn.query("DELETE FROM pengguna WHERE id_pengguna = ? AND role = 'member'", [idMember]);
 
-      await conn.commit();
-    } catch (error) {
-      await conn.rollback();
-      throw error;
-    } finally {
-      conn.release();
-    }
-
-    return {
-      sukses: true,
-      pesan: `Akun anggota "${usernameMember}" berhasil dihapus permanen.`,
-    };
+      return {
+        sukses: true,
+        pesan: `Akun anggota "${usernameMember}" berhasil dihapus permanen.`,
+      };
+    });
   }
 }

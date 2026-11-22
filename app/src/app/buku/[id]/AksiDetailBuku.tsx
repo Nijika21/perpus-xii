@@ -8,6 +8,7 @@ import type { ActionState } from '@/actions/auth';
 
 const INITIAL_STATE: ActionState = {};
 
+// Tombol aksi tambah ke keranjang dan pinjam langsung pada halaman detail buku.
 export function AksiDetailBuku({
   idBuku,
   tersedia,

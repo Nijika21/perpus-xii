@@ -8,6 +8,7 @@ type SearchParamsProps = Promise<{
   status?: string;
 }>;
 
+// Halaman kelola koleksi buku yang memuat data buku dan kategori untuk petugas.
 export default async function KelolaBukuPage({
   searchParams,
 }: {

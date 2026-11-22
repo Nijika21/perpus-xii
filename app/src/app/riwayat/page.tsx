@@ -3,19 +3,11 @@ import { buatPayloadSesi } from '@/lib/session';
 import { formatRupiah, formatTanggalSingkat } from '@/lib/tanggal';
 import { LaporanService } from '@/services/LaporanService';
 import { PengajuanService } from '@/services/PengajuanService';
-import { BadgeStatus, type VarianStatus } from '@/components/ui/BadgeStatus';
+import { BadgeStatus, labelStatusPinjam } from '@/components/ui/BadgeStatus';
 import { TombolKembali } from '@/components/ui/TombolKembali';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 
-function labelStatusPinjam(status: string, statusPengajuan?: string): { teks: string; varian: VarianStatus } {
-  if (status === 'dikembalikan') return { teks: 'Dikembalikan', varian: 'tersedia' };
-  if (status === 'dipinjam') return { teks: 'Dipinjam', varian: 'proses' };
-  if (status === 'diajukan') return { teks: 'Diajukan', varian: 'tenggat' };
-  if (statusPengajuan === 'ditolak') return { teks: 'Ditolak', varian: 'terlambat' };
-  if (statusPengajuan === 'kedaluwarsa') return { teks: 'Kedaluwarsa', varian: 'selesai' };
-  return { teks: 'Dibatalkan', varian: 'selesai' };
-}
-
+// Halaman riwayat peminjaman dan denda milik member yang sedang login
 export default async function RiwayatMemberPage() {
   const user = await wajibLogin('member');
   const [kuota, { riwayatPinjaman, riwayatDenda }] = await Promise.all([

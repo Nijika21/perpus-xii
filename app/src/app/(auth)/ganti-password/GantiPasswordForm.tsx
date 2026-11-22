@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react';
 import { gantiPasswordAction, logoutAction } from '@/actions/auth';
 import { Lock, Eye, EyeOff, ShieldAlert, LogOut } from 'lucide-react';
 
+// Menampilkan formulir penggantian kata sandi baru setelah reset sementara.
 export default function GantiPasswordForm() {
   const [state, formAction, isPending] = useActionState(gantiPasswordAction, {});
   const [showPassword, setShowPassword] = useState(false);

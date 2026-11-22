@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description: "Katalog dan layanan peminjaman Perpustakaan ProPusta.",
 };
 
+// Layout utama aplikasi yang memuat font dan gaya global untuk semua halaman.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html

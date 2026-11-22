@@ -32,6 +32,7 @@ const MENU_MASTER = [
   { href: '/profil', label: 'Profil Saya', icon: UserCog },
 ];
 
+// Menu navigasi sidebar petugas dengan indikator aktif sesuai rute saat ini.
 export function PetugasSidebarNav() {
   const pathname = usePathname();
 

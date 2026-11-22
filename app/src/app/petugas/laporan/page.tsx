@@ -9,6 +9,7 @@ type SearchParamsProps = Promise<{
   sampai?: string;
 }>;
 
+// Halaman laporan ramah cetak yang menampilkan statistik, transaksi, dan rekap denda per periode.
 export default async function LaporanPetugasPage({
   searchParams,
 }: {

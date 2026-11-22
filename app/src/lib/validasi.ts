@@ -1,5 +1,6 @@
 export const MIN_PASSWORD_LENGTH = 8;
 
+// Memvalidasi format username (3-30 karakter huruf kecil, angka, atau garis bawah)
 export function validasiUsername(raw: string): { valid: boolean; nilai: string; pesan?: string } {
   const nilai = raw.trim().toLowerCase();
   if (!/^[a-z0-9_]{3,30}$/.test(nilai)) {
@@ -12,6 +13,7 @@ export function validasiUsername(raw: string): { valid: boolean; nilai: string; 
   return { valid: true, nilai };
 }
 
+// Memvalidasi nomor HP (10-15 digit angka)
 export function validasiNoHp(raw: string): { valid: boolean; nilai: string; pesan?: string } {
   const nilai = raw.trim().replace(/[^0-9]/g, '');
   if (nilai.length < 10 || nilai.length > 15) {
@@ -24,6 +26,7 @@ export function validasiNoHp(raw: string): { valid: boolean; nilai: string; pesa
   return { valid: true, nilai };
 }
 
+// Memvalidasi alamat email opsional (boleh kosong, jika diisi harus format email valid)
 export function validasiEmailOpsional(raw?: string | null): {
   valid: boolean;
   nilai: string | null;
@@ -39,6 +42,7 @@ export function validasiEmailOpsional(raw?: string | null): {
   return { valid: true, nilai };
 }
 
+// Memvalidasi panjang minimal kata sandi baru (8 karakter)
 export function validasiPasswordBaru(password: string): { valid: boolean; pesan?: string } {
   if (password.length < MIN_PASSWORD_LENGTH) {
     return {

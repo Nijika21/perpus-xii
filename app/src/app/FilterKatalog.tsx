@@ -11,6 +11,7 @@ type Props = {
   daftarKategori: Kategori[];
 };
 
+// Menyediakan kolom pencarian dan tombol filter kategori katalog yang memperbarui URL otomatis.
 export function FilterKatalog({ initialQ, initialKategori, daftarKategori }: Props) {
   const router = useRouter();
   const [, startTransition] = useTransition();

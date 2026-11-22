@@ -7,6 +7,7 @@ type SearchParamsProps = Promise<{
   status?: string;
 }>;
 
+// Halaman kelola anggota yang memuat daftar member sesuai filter pencarian dan status.
 export default async function KelolaAnggotaPage({
   searchParams,
 }: {

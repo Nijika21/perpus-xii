@@ -1,3 +1,4 @@
+// Layout khusus halaman autentikasi (login, daftar, lupa kata sandi).
 export default function AuthLayout({
   children,
 }: {

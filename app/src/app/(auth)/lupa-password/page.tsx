@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Clock, MapPin } from 'lucide-react';
 import { TombolKembali } from '@/components/ui/TombolKembali';
 
+// Menampilkan panduan reset kata sandi melalui loket petugas perpustakaan.
 export default function LupaPasswordPage() {
   return (
     <div className="flex flex-col gap-5 p-6 sm:p-8">

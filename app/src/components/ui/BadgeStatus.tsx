@@ -17,10 +17,20 @@ const KELAS_VARIAN: Record<VarianStatus, string> = {
   garis: 'border border-garis-input bg-transparent text-tinta-2',
 };
 
-/**
- * Badge status semantik sesuai docs/diagram/style-tile.html.
- * Selalu menampilkan teks (dan opsional ikon) agar makna tidak bergantung pada warna saja.
- */
+// Memetakan status peminjaman dan pengajuan menjadi teks dan warna badge
+export function labelStatusPinjam(
+  status: string,
+  statusPengajuan?: string
+): { teks: string; varian: VarianStatus } {
+  if (status === 'dikembalikan') return { teks: 'Dikembalikan', varian: 'tersedia' };
+  if (status === 'dipinjam') return { teks: 'Dipinjam', varian: 'proses' };
+  if (status === 'diajukan') return { teks: 'Diajukan', varian: 'tenggat' };
+  if (statusPengajuan === 'ditolak') return { teks: 'Ditolak', varian: 'terlambat' };
+  if (statusPengajuan === 'kedaluwarsa') return { teks: 'Kedaluwarsa', varian: 'selesai' };
+  return { teks: 'Dibatalkan', varian: 'selesai' };
+}
+
+// Komponen badge status semantik dengan teks agar tidak bergantung pada warna saja
 export function BadgeStatus({
   varian,
   ikon,

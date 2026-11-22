@@ -25,7 +25,7 @@ const KOLOM_PENGGUNA_AMAN = `id_pengguna, username, no_hp, email, role, skor,
   hp_terverifikasi, wajib_ganti_password, status, dibuat_pada, diubah_pada`;
 
 export class AuthService {
-
+  // Mencari data pengguna lengkap (termasuk hash password) berdasarkan username.
   static async cariBerdasarkanUsername(username: string): Promise<Pengguna | null> {
     const [rows] = await db.query<RowDataPacket[]>(
       'SELECT * FROM pengguna WHERE username = ? LIMIT 1',
@@ -34,6 +34,7 @@ export class AuthService {
     return rows.length > 0 ? (rows[0] as Pengguna) : null;
   }
 
+  // Mencari data profil pengguna tanpa kolom password berdasarkan ID.
   static async cariBerdasarkanId(id_pengguna: number): Promise<Pengguna | null> {
     const [rows] = await db.query<RowDataPacket[]>(
       `SELECT ${KOLOM_PENGGUNA_AMAN} FROM pengguna WHERE id_pengguna = ? LIMIT 1`,
@@ -42,6 +43,7 @@ export class AuthService {
     return rows.length > 0 ? (rows[0] as Pengguna) : null;
   }
 
+  // Memeriksa apakah username atau email sudah digunakan oleh akun lain.
   static async cekDuplikatKredensial(
     username: string,
     email: string | null,
@@ -72,9 +74,7 @@ export class AuthService {
     return null;
   }
 
-  /**
-   * Membuat baris pengguna baru di database setelah validasi identitas, sandi, dan keunikan.
-   */
+  // Membuat baris pengguna baru di database setelah validasi identitas, sandi, dan keunikan.
   static async buatPenggunaBaru(
     data: {
       username: string;
@@ -120,6 +120,7 @@ export class AuthService {
     };
   }
 
+  // Memverifikasi username, password, dan status aktif akun saat proses login.
   static async login(username: string, passwordPolos: string): Promise<HasilLogin> {
     const user = await this.cariBerdasarkanUsername(username);
     if (!user || !user.password) {
@@ -150,6 +151,7 @@ export class AuthService {
     return { sukses: true, user: buatPayloadSesi(user) };
   }
 
+  // Mendaftarkan akun anggota (member) baru melalui formulir publik.
   static async daftar(data: {
     username: string;
     no_hp: string;
@@ -170,6 +172,7 @@ export class AuthService {
     };
   }
 
+  // Menyimpan kata sandi baru yang sudah di-hash dan menonaktifkan penanda wajib ganti sandi.
   static async gantiPassword(
     id_pengguna: number,
     passwordBaru: string

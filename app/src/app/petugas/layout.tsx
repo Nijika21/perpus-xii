@@ -4,6 +4,7 @@ import { wajibLogin } from '@/lib/auth-guard';
 import { logoutAction } from '@/actions/auth';
 import { PetugasSidebarNav } from './PetugasSidebarNav';
 
+// Layout area petugas dengan sidebar navigasi dan header identitas petugas aktif.
 export default async function PetugasLayout({ children }: { children: React.ReactNode }) {
   const petugas = await wajibLogin('petugas');
 

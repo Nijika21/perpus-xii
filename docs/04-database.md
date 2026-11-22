@@ -9,7 +9,7 @@
 | Engine | InnoDB, karena mendukung foreign key dan transaksi (NFR-17) |
 | Charset / collation | `utf8mb4` / `utf8mb4_unicode_ci` |
 | Berkas skema dan data awal | `database/database.sql` |
-| Akses data dari aplikasi | raw SQL dengan parameter binding `?` (NFR-03), tanpa Eloquent dan query builder |
+| Akses data dari aplikasi | raw SQL dengan parameter binding `?` (NFR-03), tanpa ORM dan query builder |
 | Sumber diagram | `diagram/xml/erd.xml` (ERD) dan `diagram/xml/skema-relasi.xml` (skema relasi) |
 
 Basis data terdiri dari 7 tabel: `pengguna`, `kategori`, `buku`, `keranjang`, `pengajuan`, `peminjaman`, dan `denda`.
@@ -65,7 +65,7 @@ Kolom `Null` bernilai "Ya" apabila kolom boleh kosong. Seluruh `id_*` bertipe `I
 | id_pengguna | INT UNSIGNED | 10 | Tidak | PK | auto increment | identitas pengguna |
 | username | VARCHAR | 30 | Tidak | UQ | | nama yang ditampilkan, unik |
 | no_hp | VARCHAR | 15 | Tidak | | | disimpan sebagai teks karena dapat diawali angka 0 |
-| email | VARCHAR | 100 | Ya | UQ | NULL | opsional, unik apabila diisi; digunakan untuk reset password mandiri via email (Resend) |
+| email | VARCHAR | 100 | Ya | UQ | NULL | opsional, unik apabila diisi; digunakan sebagai data kontak tambahan anggota |
 | password | VARCHAR | 255 | Tidak | | | hash bcrypt (NFR-01), bukan teks asli |
 | role | ENUM | 'member', 'petugas' | Tidak | | 'member' | menentukan halaman setelah login |
 | skor | TINYINT UNSIGNED | 0–150 | Tidak | | 100 | skor kredit; hanya digunakan untuk member |
@@ -210,7 +210,7 @@ Berkas `database/database.sql` membuat database, seluruh tabel, dan data awal be
 | Data | Isi | Keterangan |
 |---|---|---|
 | Akun petugas awal | username `admin` | wajib mengganti password pada login pertama (`wajib_ganti_password = 1`) |
-| Akun member contoh | `rina`, `budi`, `sari`, `dimas` | `rina` dan `budi` memiliki email contoh untuk pengujian reset password via Resend, sedangkan `sari` dan `dimas` tanpa email |
+| Akun member contoh | `rina`, `budi`, `sari`, `dimas` | `rina` dan `budi` memiliki email contoh, sedangkan `sari` dan `dimas` tanpa email |
 | Kategori | Novel, Sastra Indonesia, Pengembangan Diri, Teknologi | kategori Teknologi sengaja dibiarkan kosong untuk demo penghapusan kategori |
 | Buku | 10 judul | stok tersedia sudah disesuaikan dengan peminjaman yang masih aktif |
 | Riwayat | 9 pengajuan, 11 peminjaman, 4 denda | transaksi aktif menggunakan tanggal relatif terhadap `CURDATE()` agar pada hari demonstrasi selalu terdapat antrean pengambilan hari ini (`PJ-7415`), antrean rencana pengembalian hari ini, pinjaman H-1 jatuh tempo (label kuning), dan pinjaman terlambat (label merah). Member `sari` memiliki skor 45 untuk demo tanda peringatan skor di bawah 50 |

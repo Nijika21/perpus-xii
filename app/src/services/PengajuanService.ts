@@ -1,8 +1,9 @@
-import { db } from '@/lib/db';
+import { db, jalankanTransaksi } from '@/lib/db';
 import {
   ambilWaktuWibSekarang,
   daftarHariBukaKeDepan,
   hitungJatuhTempoAwal,
+  hitungKuotaMaks,
 } from '@/lib/tanggal';
 import type {
   InfoKuotaMember,
@@ -19,26 +20,23 @@ export interface HasilPengajuan {
   id_pengajuan?: number;
 }
 
-const globalForExpiry = globalThis as unknown as {
-  __lastExpiryCheckMs?: number;
-};
+// Simpan waktu pengecekan kedaluwarsa terakhir di memori (throttle 15 detik)
+declare global {
+  var __lastExpiryCheckMs: number | undefined;
+}
 
 /**
  * Layanan OOP untuk keranjang, pengajuan peminjaman, pembatalan/kedaluwarsa,
- * serta persetujuan/penolakan oleh petugas (FR-08, FR-09, FR-10, FR-15, FR-16, FR-17).
- * Seluruh query menggunakan raw SQL dengan parameter binding `?`.
+ * serta persetujuan/penolakan antrean oleh petugas.
  */
 export class PengajuanService {
-  /**
-   * Pemeriksaan kedaluwarsa otomatis tanpa cron (NFR-14, FR-10, FR-11).
-   * Menggunakan tanggal & jam WIB dari aplikasi agar aman terhadap perbedaan timezone DB.
-   */
+  // Memeriksa dan membatalkan otomatis pengajuan atau jadwal kembali yang lewat jam tutup (15.00 WIB)
   static async periksaKedaluwarsa(paksa = false): Promise<void> {
     const now = Date.now();
-    if (!paksa && globalForExpiry.__lastExpiryCheckMs && now - globalForExpiry.__lastExpiryCheckMs < 15_000) {
+    if (!paksa && globalThis.__lastExpiryCheckMs && now - globalThis.__lastExpiryCheckMs < 15_000) {
       return;
     }
-    globalForExpiry.__lastExpiryCheckMs = now;
+    globalThis.__lastExpiryCheckMs = now;
 
     const { tanggal: hariIni, jam } = ambilWaktuWibSekarang(now);
     const sudahTutup = jam >= 15 ? 1 : 0;
@@ -58,10 +56,7 @@ export class PengajuanService {
     const jmlRk = Number(cek[0]?.jml_rk ?? 0);
     if (jmlPg === 0 && jmlRk === 0) return;
 
-    const conn = await db.getConnection();
-    try {
-      await conn.beginTransaction();
-
+    await jalankanTransaksi(async (conn) => {
       if (jmlPg > 0) {
         const [expiredRows] = await conn.query<RowDataPacket[]>(
           `SELECT id_pengajuan
@@ -114,17 +109,10 @@ export class PengajuanService {
           [hariIni, hariIni, sudahTutup]
         );
       }
-
-      await conn.commit();
-    } catch (err) {
-      await conn.rollback();
-      throw err;
-    } finally {
-      conn.release();
-    }
+    });
   }
 
-  /** Memuat daftar buku untuk kumpulan id_pengajuan dalam satu query. */
+  // Memuat daftar buku untuk kumpulan id_pengajuan dalam satu query
   static async muatItemBukuPengajuan(idsPengajuan: number[]): Promise<Map<number, Peminjaman[]>> {
     const mapItems = new Map<number, Peminjaman[]>();
     if (idsPengajuan.length === 0) return mapItems;
@@ -165,7 +153,7 @@ export class PengajuanService {
     return mapItems;
   }
 
-  /** Menghitung skor, kuota, sisa kuota, jumlah keranjang, dan denda belum lunas member. */
+  // Menghitung skor, sisa kuota, jumlah keranjang, dan denda belum lunas member
   static async infoKuotaMember(idMember: number): Promise<InfoKuotaMember> {
     await this.periksaKedaluwarsa();
 
@@ -199,7 +187,7 @@ export class PengajuanService {
     );
 
     const skor = Number(rows[0]?.skor ?? 100);
-    const kuota_maks = skor >= 50 ? 3 : 1;
+    const kuota_maks = hitungKuotaMaks(skor);
     const sedang_aktif = Number(rows[0]?.sedang_aktif ?? 0);
 
     return {
@@ -213,7 +201,7 @@ export class PengajuanService {
     };
   }
 
-  /** Mengecek status satu buku terhadap member (di keranjang / sedang diajukan atau dipinjam). */
+  // Mengecek apakah buku sudah ada di keranjang atau sedang dipinjam/diajukan member
   static async statusBukuUntukMember(
     idMember: number,
     idBuku: number
@@ -236,6 +224,7 @@ export class PengajuanService {
     };
   }
 
+  // Mengambil daftar buku di keranjang (Daftar Pinjam) milik member
   static async daftarKeranjang(idMember: number): Promise<KeranjangItem[]> {
     const [rows] = await db.query<RowDataPacket[]>(
       `SELECT k.id_pengguna, k.id_buku,
@@ -262,7 +251,7 @@ export class PengajuanService {
     }));
   }
 
-  /** Menambahkan buku ke keranjang tanpa mengurangi stok (FR-08). */
+  // Menambahkan buku ke keranjang tanpa mengurangi stok buku
   static async tambahKeKeranjang(idMember: number, idBuku: number): Promise<HasilPengajuan> {
     const info = await this.infoKuotaMember(idMember);
     if (info.sisa_kuota <= 0) {
@@ -298,10 +287,10 @@ export class PengajuanService {
       };
     }
 
-    await db.query(
-      'INSERT IGNORE INTO keranjang (id_pengguna, id_buku) VALUES (?, ?)',
-      [idMember, idBuku]
-    );
+    await db.query('INSERT IGNORE INTO keranjang (id_pengguna, id_buku) VALUES (?, ?)', [
+      idMember,
+      idBuku,
+    ]);
 
     return {
       sukses: true,
@@ -309,6 +298,7 @@ export class PengajuanService {
     };
   }
 
+  // Menghapus satu buku dari keranjang milik member
   static async hapusDariKeranjang(idMember: number, idBuku: number): Promise<HasilPengajuan> {
     await db.query('DELETE FROM keranjang WHERE id_pengguna = ? AND id_buku = ?', [
       idMember,
@@ -317,10 +307,7 @@ export class PengajuanService {
     return { sukses: true, pesan: 'Buku dihapus dari Daftar Pinjam.' };
   }
 
-  /**
-   * Membuat pengajuan peminjaman dari keranjang atau "Pinjam Sekarang" (FR-09, NFR-17).
-   * Dijalankan dalam satu transaksi database dengan penguncian baris (FOR UPDATE).
-   */
+  // Membuat pengajuan pinjaman baru, menahan stok buku, dan menghasilkan kode PJ-XXXX
   static async buatPengajuan(
     idMember: number,
     tanggalAmbil: string,
@@ -336,16 +323,12 @@ export class PengajuanService {
       };
     }
 
-    const conn = await db.getConnection();
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi(async (conn) => {
       const [userRows] = await conn.query<RowDataPacket[]>(
         "SELECT id_pengguna, skor, status FROM pengguna WHERE id_pengguna = ? AND role = 'member' FOR UPDATE",
         [idMember]
       );
       if (userRows.length === 0 || userRows[0].status !== 'aktif') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Akun anggota tidak aktif.' };
       }
 
@@ -358,7 +341,6 @@ export class PengajuanService {
         [idMember]
       );
       if (Number(dendaRows[0]?.jml ?? 0) > 0) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: 'Anda masih memiliki denda yang belum lunas. Silakan selesaikan di meja layanan.',
@@ -381,11 +363,10 @@ export class PengajuanService {
       }
 
       if (idBukuList.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Daftar Pinjam masih kosong.' };
       }
 
-      const kuotaMaks = Number(userRows[0].skor) >= 50 ? 3 : 1;
+      const kuotaMaks = hitungKuotaMaks(Number(userRows[0].skor));
       const [aktifRows] = await conn.query<RowDataPacket[]>(
         `SELECT pm.id_buku
          FROM peminjaman pm
@@ -396,7 +377,6 @@ export class PengajuanService {
 
       const sisaKuota = Math.max(0, kuotaMaks - aktifRows.length);
       if (idBukuList.length > sisaKuota) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: `Jumlah buku (${idBukuList.length}) melebihi sisa kuota Anda (${sisaKuota} dari maks ${kuotaMaks} buku).`,
@@ -405,7 +385,6 @@ export class PengajuanService {
 
       const aktifSet = new Set(aktifRows.map((r) => Number(r.id_buku)));
       if (idBukuList.some((idB) => aktifSet.has(idB))) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: 'Salah satu buku yang dipilih sedang Anda ajukan atau sedang Anda pinjam.',
@@ -422,17 +401,14 @@ export class PengajuanService {
       );
 
       if (bukuRows.length !== idBukuList.length) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Salah satu buku tidak ditemukan.' };
       }
 
       for (const b of bukuRows) {
         if (Number(b.diarsipkan) === 1) {
-          await conn.rollback();
           return { sukses: false, pesan: `Buku "${b.judul}" sudah tidak tersedia di katalog.` };
         }
         if (Number(b.stok_tersedia) < 1) {
-          await conn.rollback();
           return { sukses: false, pesan: `Stok buku "${b.judul}" baru saja habis.` };
         }
       }
@@ -465,10 +441,9 @@ export class PengajuanService {
           `INSERT INTO peminjaman (id_pengajuan, id_buku, status) VALUES (?, ?, 'diajukan')`,
           [idPengajuan, idBuku]
         );
-        await conn.query(
-          'UPDATE buku SET stok_tersedia = stok_tersedia - 1 WHERE id_buku = ?',
-          [idBuku]
-        );
+        await conn.query('UPDATE buku SET stok_tersedia = stok_tersedia - 1 WHERE id_buku = ?', [
+          idBuku,
+        ]);
       }
 
       await conn.query(
@@ -476,37 +451,26 @@ export class PengajuanService {
         [idMember, ...idBukuList]
       );
 
-      await conn.commit();
       return {
         sukses: true,
         kode_pengajuan: kodePengajuan,
         id_pengajuan: idPengajuan,
         pesan: `Pengajuan ${kodePengajuan} berhasil dibuat.`,
       };
-    } catch (err) {
-      await conn.rollback();
-      throw err;
-    } finally {
-      conn.release();
-    }
+    });
   }
 
-  /** Pembatalan pengajuan oleh member selama buku belum diambil (FR-10). */
+  // Membatalkan pengajuan oleh member selama buku belum diambil dan mengembalikan stok
   static async batalkanPengajuan(idMember: number, idPengajuan: number): Promise<HasilPengajuan> {
-    const conn = await db.getConnection();
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi(async (conn) => {
       const [pgRows] = await conn.query<RowDataPacket[]>(
         'SELECT id_pengajuan, kode_pengajuan, status FROM pengajuan WHERE id_pengajuan = ? AND id_member = ? FOR UPDATE',
         [idPengajuan, idMember]
       );
       if (pgRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Data pengajuan tidak ditemukan.' };
       }
       if (pgRows[0].status !== 'diajukan') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Pengajuan ini sudah diproses dan tidak dapat dibatalkan.' };
       }
 
@@ -531,20 +495,14 @@ export class PengajuanService {
         [idPengajuan]
       );
 
-      await conn.commit();
       return {
         sukses: true,
         pesan: `Pengajuan ${pgRows[0].kode_pengajuan} dibatalkan dan stok buku dikembalikan.`,
       };
-    } catch (err) {
-      await conn.rollback();
-      throw err;
-    } finally {
-      conn.release();
-    }
+    });
   }
 
-  /** Daftar antrean pengambilan buku untuk petugas (FR-15). */
+  // Mengambil daftar antrean pengajuan yang menunggu diambil di meja petugas
   static async daftarAntreanPengambilan(opsi?: {
     tanggal?: string;
     q?: string;
@@ -608,16 +566,13 @@ export class PengajuanService {
     }));
   }
 
-  /** Persetujuan pengajuan dalam satu langkah + opsional verifikasi HP (FR-16, FR-17). */
+  // Menyetujui pengajuan dalam satu langkah, menetapkan jatuh tempo 7 hari, dan opsional verifikasi HP
   static async setujuiPengajuan(
     idPengajuan: number,
     idPetugas: number,
     verifikasiHp: boolean
   ): Promise<HasilPengajuan> {
-    const conn = await db.getConnection();
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi(async (conn) => {
       const [pgRows] = await conn.query<RowDataPacket[]>(
         `SELECT pg.id_pengajuan, pg.kode_pengajuan, pg.id_member, pg.status,
                 u.status AS status_member,
@@ -634,19 +589,15 @@ export class PengajuanService {
       );
 
       if (pgRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Pengajuan tidak ditemukan.' };
       }
       if (pgRows[0].status !== 'diajukan') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Pengajuan ini sudah diproses sebelumnya.' };
       }
       if (pgRows[0].status_member !== 'aktif') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Akun anggota tidak aktif atau sedang diban.' };
       }
       if (Number(pgRows[0].denda_aktif ?? 0) > 0) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: 'Anggota masih memiliki denda belum lunas. Selesaikan denda terlebih dahulu.',
@@ -677,20 +628,14 @@ export class PengajuanService {
         );
       }
 
-      await conn.commit();
       return {
         sukses: true,
         pesan: `Pengajuan ${pgRows[0].kode_pengajuan} disetujui. Jatuh tempo: ${jatuhTempo}.`,
       };
-    } catch (err) {
-      await conn.rollback();
-      throw err;
-    } finally {
-      conn.release();
-    }
+    });
   }
 
-  /** Penolakan pengajuan dengan alasan wajib dan pengembalian stok (FR-16). */
+  // Menolak pengajuan dengan alasan wajib dan mengembalikan stok buku
   static async tolakPengajuan(
     idPengajuan: number,
     idPetugas: number,
@@ -701,20 +646,15 @@ export class PengajuanService {
       return { sukses: false, pesan: 'Alasan penolakan wajib diisi (maksimal 255 karakter).' };
     }
 
-    const conn = await db.getConnection();
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi(async (conn) => {
       const [pgRows] = await conn.query<RowDataPacket[]>(
         'SELECT id_pengajuan, kode_pengajuan, status FROM pengajuan WHERE id_pengajuan = ? FOR UPDATE',
         [idPengajuan]
       );
       if (pgRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Pengajuan tidak ditemukan.' };
       }
       if (pgRows[0].status !== 'diajukan') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Pengajuan ini sudah diproses sebelumnya.' };
       }
 
@@ -741,16 +681,10 @@ export class PengajuanService {
         [alasan, idPetugas, idPengajuan]
       );
 
-      await conn.commit();
       return {
         sukses: true,
         pesan: `Pengajuan ${pgRows[0].kode_pengajuan} ditolak dan stok buku dikembalikan.`,
       };
-    } catch (err) {
-      await conn.rollback();
-      throw err;
-    } finally {
-      conn.release();
-    }
+    });
   }
 }

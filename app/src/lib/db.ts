@@ -1,15 +1,13 @@
-import mysql, { Pool } from 'mysql2/promise';
+import mysql, { Pool, PoolConnection } from 'mysql2/promise';
 
-const globalForDb = globalThis as unknown as {
-  __mysqlPool?: Pool;
-};
+// Simpan pool koneksi di global agar tidak bocor saat hot-reload development
+declare global {
+  var __mysqlPool: Pool | undefined;
+}
 
-/**
- * Pool koneksi MariaDB / MySQL Lokal (XAMPP) dengan singleton pada globalThis agar tidak bocor saat HMR.
- * Menggunakan dateStrings: true dan timezone WIB (+07:00) sesuai aturan operasional aplikasi.
- */
+// Pool koneksi MariaDB / MySQL lokal dengan zona waktu WIB (+07:00)
 const pool =
-  globalForDb.__mysqlPool ??
+  globalThis.__mysqlPool ??
   mysql.createPool({
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT) || 3306,
@@ -24,8 +22,25 @@ const pool =
   });
 
 if (process.env.NODE_ENV !== 'production') {
-  globalForDb.__mysqlPool = pool;
+  globalThis.__mysqlPool = pool;
 }
 
 export const db = pool;
-export default pool;
+
+// Menjalankan beberapa query dalam satu transaksi InnoDB (otomatis rollback jika error)
+export async function jalankanTransaksi<T>(
+  callback: (conn: PoolConnection) => Promise<T>
+): Promise<T> {
+  const conn = await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    const hasil = await callback(conn);
+    await conn.commit();
+    return hasil;
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+}

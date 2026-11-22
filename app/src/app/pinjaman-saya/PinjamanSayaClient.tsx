@@ -25,6 +25,7 @@ import { Modal } from '@/components/ui/modal';
 
 const INITIAL_STATE: ActionState = {};
 
+// Komponen interaktif untuk membatalkan pengajuan, memperpanjang pinjaman, dan menjadwalkan pengembalian.
 export function PinjamanSayaClient({
   ringkasan,
   pilihanHariBuka,

@@ -12,6 +12,7 @@ type SearchParamsProps = Promise<{
   buku?: string;
 }>;
 
+// Halaman pengajuan pinjam buku dari keranjang atau pinjam langsung satu judul.
 export default async function AjukanPage({ searchParams }: { searchParams: SearchParamsProps }) {
   const [user, params] = await Promise.all([wajibLogin('member'), searchParams]);
   const idBukuLangsung = params.buku ? parseIdPositif(params.buku) ?? undefined : undefined;

@@ -6,6 +6,7 @@ import { daftarAction } from '@/actions/auth';
 import { User, Phone, Mail, Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 import { TombolKembali } from '@/components/ui/TombolKembali';
 
+// Menampilkan halaman formulir pendaftaran akun anggota baru.
 export default function DaftarPage() {
   const [state, formAction, isPending] = useActionState(daftarAction, {});
   const [showPassword, setShowPassword] = useState(false);

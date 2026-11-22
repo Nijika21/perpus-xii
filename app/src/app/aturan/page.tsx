@@ -4,6 +4,7 @@ import { PengajuanService } from '@/services/PengajuanService';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 import { TombolKembali } from '@/components/ui/TombolKembali';
 
+// Menampilkan halaman syarat, ketentuan, dan aturan layanan perpustakaan.
 export default async function AturanPage() {
   const session = await getSession();
   const isMember = session?.role === 'member';

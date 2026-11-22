@@ -18,6 +18,7 @@ type ModalKategori =
   | { mode: 'hapus'; item: Kategori }
   | null;
 
+// Komponen tabel dan modal CRUD kategori buku untuk petugas.
 export default function KelolaKategoriClient({
   daftarKategori,
 }: {

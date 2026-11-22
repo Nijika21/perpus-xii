@@ -8,6 +8,7 @@ const SESSION_SECRET =
 
 let cachedKeyPromise: Promise<Uint8Array> | null = null;
 
+// Menghasilkan kunci enkripsi 256-bit dari SESSION_SECRET menggunakan SHA-256
 function getEncryptionKey(): Promise<Uint8Array> {
   if (!cachedKeyPromise) {
     const secretBytes = new TextEncoder().encode(SESSION_SECRET);
@@ -18,6 +19,7 @@ function getEncryptionKey(): Promise<Uint8Array> {
   return cachedKeyPromise;
 }
 
+// Menyusun objek payload sesi dari data pengguna
 export function buatPayloadSesi(
   user: Pick<
     Pengguna,
@@ -36,6 +38,7 @@ export function buatPayloadSesi(
   };
 }
 
+// Mengenkripsi payload sesi dan menyimpannya ke cookie HTTP-only selama 7 hari
 export async function createSession(payload: SessionPayload): Promise<string> {
   const key = await getEncryptionKey();
   const expiredInDays = 7;
@@ -57,6 +60,7 @@ export async function createSession(payload: SessionPayload): Promise<string> {
   return token;
 }
 
+// Mendekripsi token cookie sesi menjadi data pengguna (atau null jika tidak valid)
 export async function decryptSession(token: string): Promise<SessionPayload | null> {
   try {
     const key = await getEncryptionKey();
@@ -74,12 +78,14 @@ export async function decryptSession(token: string): Promise<SessionPayload | nu
   }
 }
 
+// Membaca sesi pengguna yang sedang login dari cookie request saat ini
 export async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
   return token ? decryptSession(token) : null;
 }
 
+// Menghapus cookie sesi saat pengguna logout
 export async function destroySession(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.delete(COOKIE_NAME);

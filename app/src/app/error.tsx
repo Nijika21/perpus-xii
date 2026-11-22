@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { AlertTriangle } from 'lucide-react';
 
+// Menampilkan halaman fallback ramah saat terjadi galat tak terduga di aplikasi.
 export default function GlobalError({
   reset,
 }: {

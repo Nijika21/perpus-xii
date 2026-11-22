@@ -4,6 +4,7 @@ import { PengajuanService } from '@/services/PengajuanService';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 import { KeranjangClient } from './KeranjangClient';
 
+// Halaman keranjang pinjam yang memuat isi keranjang dan info kuota member.
 export default async function KeranjangPage() {
   const user = await wajibLogin('member');
   const [items, kuota] = await Promise.all([

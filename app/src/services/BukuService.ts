@@ -1,4 +1,4 @@
-import { db } from '@/lib/db';
+import { db, jalankanTransaksi } from '@/lib/db';
 import { Buku, Kategori } from '@/types/database';
 import { hapusCoverLokal } from '@/lib/upload';
 import { RowDataPacket, ResultSetHeader } from 'mysql2/promise';
@@ -21,6 +21,7 @@ export interface InputBuku {
   jumlah_eksemplar: number;
 }
 
+// Mengubah baris hasil query SQL buku menjadi objek bertipe Buku.
 function mapBukuRow(row: RowDataPacket): Buku {
   return {
     ...(row as Buku),
@@ -35,6 +36,7 @@ export class BukuService {
   // KATEGORI (FR-21)
   // =========================================================================
 
+  // Mengambil semua kategori buku beserta jumlah buku pada masing-masing kategori.
   static async daftarKategori(): Promise<Kategori[]> {
     const [rows] = await db.query<RowDataPacket[]>(
       `SELECT k.id_kategori, k.nama_kategori, COUNT(b.id_buku) AS jumlah_buku
@@ -50,6 +52,7 @@ export class BukuService {
     }));
   }
 
+  // Memvalidasi panjang nama kategori dan mencegah duplikasi nama.
   private static async validasiNamaKategori(
     namaRaw: string,
     kecualiId?: number
@@ -75,6 +78,7 @@ export class BukuService {
     return { valid: true, nama };
   }
 
+  // Menambahkan kategori buku baru ke database.
   static async tambahKategori(namaRaw: string): Promise<{ sukses: boolean; pesan: string }> {
     const cek = await this.validasiNamaKategori(namaRaw);
     if (!cek.valid) return { sukses: false, pesan: cek.pesan };
@@ -83,6 +87,7 @@ export class BukuService {
     return { sukses: true, pesan: `Kategori "${cek.nama}" berhasil ditambahkan.` };
   }
 
+  // Mengubah nama kategori buku yang sudah ada.
   static async ubahKategori(
     idKategori: number,
     namaRaw: string
@@ -97,6 +102,7 @@ export class BukuService {
     return { sukses: true, pesan: `Kategori berhasil diperbarui menjadi "${cek.nama}".` };
   }
 
+  // Menghapus kategori jika tidak ada buku yang menggunakannya.
   static async hapusKategori(idKategori: number): Promise<{ sukses: boolean; pesan: string }> {
     const [rows] = await db.query<RowDataPacket[]>(
       'SELECT COUNT(*) AS total FROM buku WHERE id_kategori = ?',
@@ -119,6 +125,7 @@ export class BukuService {
   // KATALOG PUBLIK & DETAIL BUKU (FR-06, FR-07)
   // =========================================================================
 
+  // Mencari dan menyaring daftar buku aktif untuk katalog publik.
   static async cariKatalog(opsi?: {
     q?: string;
     kategoriId?: number;
@@ -165,6 +172,7 @@ export class BukuService {
     return rows.map(mapBukuRow);
   }
 
+  // Mengambil detail lengkap satu buku beserta jumlah eksemplar yang sedang dipakai.
   static async detailBuku(idBuku: number, sertakanDiarsipkan = false): Promise<Buku | null> {
     const whereArsip = sertakanDiarsipkan ? '' : 'AND b.diarsipkan = 0';
     const [rows] = await db.query<RowDataPacket[]>(
@@ -187,6 +195,7 @@ export class BukuService {
   // KELOLA BUKU PETUGAS (FR-20)
   // =========================================================================
 
+  // Mengambil daftar semua buku (aktif maupun arsip) untuk halaman kelola petugas.
   static async daftarBukuPetugas(opsi?: {
     q?: string;
     kategoriId?: number;
@@ -228,6 +237,7 @@ export class BukuService {
     return rows.map(mapBukuRow);
   }
 
+  // Memvalidasi isian form tambah atau ubah data buku.
   static validasiInputBuku(data: InputBuku): string | null {
     if (!data.judul.trim() || data.judul.trim().length > 150) {
       return 'Judul buku wajib diisi (maksimal 150 karakter).';
@@ -250,6 +260,7 @@ export class BukuService {
     return null;
   }
 
+  // Menyimpan data buku baru ke database dengan stok awal sama dengan jumlah eksemplar.
   static async tambahBuku(data: InputBuku): Promise<HasilOperasiBuku> {
     const err = this.validasiInputBuku(data);
     if (err) return { sukses: false, pesan: err };
@@ -286,6 +297,7 @@ export class BukuService {
     };
   }
 
+  // Memperbarui data buku, menghitung ulang stok tersedia, dan menghapus file cover lama jika diganti.
   static async ubahBuku(
     idBuku: number,
     data: InputBuku & { hapusCover?: boolean }
@@ -293,18 +305,14 @@ export class BukuService {
     const err = this.validasiInputBuku(data);
     if (err) return { sukses: false, pesan: err };
 
-    const conn = await db.getConnection();
     let coverLamaUntukHapus: string | null = null;
 
-    try {
-      await conn.beginTransaction();
-
+    const hasil = await jalankanTransaksi<HasilOperasiBuku>(async (conn) => {
       const [katRows] = await conn.query<RowDataPacket[]>(
         'SELECT id_kategori FROM kategori WHERE id_kategori = ? LIMIT 1',
         [data.id_kategori]
       );
       if (katRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Kategori yang dipilih tidak ditemukan.' };
       }
 
@@ -313,7 +321,6 @@ export class BukuService {
         [idBuku]
       );
       if (bukuRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Buku tidak ditemukan.' };
       }
 
@@ -326,7 +333,6 @@ export class BukuService {
       const sedangDipakai = Number(dipakaiRows[0]?.sedang_dipakai ?? 0);
 
       if (data.jumlah_eksemplar < sedangDipakai) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: `Jumlah eksemplar tidak boleh kurang dari ${sedangDipakai} karena masih ada buku yang sedang diajukan/dipinjam.`,
@@ -365,40 +371,30 @@ export class BukuService {
         ]
       );
 
-      await conn.commit();
-    } catch (error) {
-      await conn.rollback();
-      throw error;
-    } finally {
-      conn.release();
-    }
+      return { sukses: true, id_buku: idBuku, pesan: 'Data buku berhasil diperbarui.' };
+    });
 
-    if (coverLamaUntukHapus) {
+    if (hasil.sukses && coverLamaUntukHapus) {
       await hapusCoverLokal(coverLamaUntukHapus);
     }
 
-    return { sukses: true, id_buku: idBuku, pesan: 'Data buku berhasil diperbarui.' };
+    return hasil;
   }
 
+  // Mengarsipkan buku jika sudah punya riwayat peminjaman, atau menghapus permanen jika belum pernah dipinjam.
   static async arsipAtauHapusBuku(idBuku: number): Promise<HasilOperasiBuku> {
-    const conn = await db.getConnection();
     let coverUntukHapus: string | null = null;
-    let mode: 'dihapus' | 'diarsipkan' = 'dihapus';
-    let judulBuku = '';
 
-    try {
-      await conn.beginTransaction();
-
+    const hasil = await jalankanTransaksi<HasilOperasiBuku>(async (conn) => {
       const [bukuRows] = await conn.query<RowDataPacket[]>(
         'SELECT id_buku, judul, cover FROM buku WHERE id_buku = ? FOR UPDATE',
         [idBuku]
       );
       if (bukuRows.length === 0) {
-        await conn.rollback();
         return { sukses: false, pesan: 'Buku tidak ditemukan.' };
       }
 
-      judulBuku = bukuRows[0].judul as string;
+      const judulBuku = bukuRows[0].judul as string;
 
       const [statusRows] = await conn.query<RowDataPacket[]>(
         `SELECT
@@ -411,7 +407,6 @@ export class BukuService {
 
       const sedangDipakai = Number(statusRows[0]?.sedang_dipakai ?? 0);
       if (sedangDipakai > 0) {
-        await conn.rollback();
         return {
           sukses: false,
           pesan: `Buku "${judulBuku}" masih memiliki ${sedangDipakai} transaksi aktif sehingga tidak dapat dihapus atau diarsipkan.`,
@@ -420,40 +415,36 @@ export class BukuService {
 
       const punyaRiwayat = Number(statusRows[0]?.total_riwayat ?? 0) > 0;
       if (punyaRiwayat) {
-        mode = 'diarsipkan';
         await conn.query(
           'UPDATE buku SET diarsipkan = 1, diubah_pada = CURRENT_TIMESTAMP WHERE id_buku = ?',
           [idBuku]
         );
-      } else {
-        mode = 'dihapus';
-        coverUntukHapus = bukuRows[0].cover as string | null;
-        await conn.query('DELETE FROM keranjang WHERE id_buku = ?', [idBuku]);
-        await conn.query('DELETE FROM buku WHERE id_buku = ?', [idBuku]);
+        return {
+          sukses: true,
+          mode: 'diarsipkan',
+          pesan: `Buku "${judulBuku}" memiliki riwayat peminjaman sehingga diarsipkan dari katalog.`,
+        };
       }
 
-      await conn.commit();
-    } catch (error) {
-      await conn.rollback();
-      throw error;
-    } finally {
-      conn.release();
-    }
+      coverUntukHapus = bukuRows[0].cover as string | null;
+      await conn.query('DELETE FROM keranjang WHERE id_buku = ?', [idBuku]);
+      await conn.query('DELETE FROM buku WHERE id_buku = ?', [idBuku]);
 
-    if (mode === 'dihapus' && coverUntukHapus) {
+      return {
+        sukses: true,
+        mode: 'dihapus',
+        pesan: `Buku "${judulBuku}" berhasil dihapus permanen.`,
+      };
+    });
+
+    if (hasil.sukses && hasil.mode === 'dihapus' && coverUntukHapus) {
       await hapusCoverLokal(coverUntukHapus);
     }
 
-    return {
-      sukses: true,
-      mode,
-      pesan:
-        mode === 'diarsipkan'
-          ? `Buku "${judulBuku}" memiliki riwayat peminjaman sehingga diarsipkan dari katalog.`
-          : `Buku "${judulBuku}" berhasil dihapus permanen.`,
-    };
+    return hasil;
   }
 
+  // Mengaktifkan kembali buku yang sebelumnya diarsipkan agar tampil di katalog.
   static async pulihkanBuku(idBuku: number): Promise<HasilOperasiBuku> {
     await db.query(
       'UPDATE buku SET diarsipkan = 0, diubah_pada = CURRENT_TIMESTAMP WHERE id_buku = ?',

@@ -4,6 +4,7 @@ import { getSession } from '@/lib/session';
 import { AuthService } from '@/services/AuthService';
 import GantiPasswordForm from './GantiPasswordForm';
 
+// Memeriksa sesi dan menampilkan formulir ganti kata sandi wajib.
 async function GantiPasswordKonten() {
   const session = await getSession();
   if (!session) {
@@ -22,6 +23,7 @@ async function GantiPasswordKonten() {
   return <GantiPasswordForm />;
 }
 
+// Halaman ganti kata sandi wajib dengan pembungkus Suspense.
 export default function GantiPasswordPage() {
   return (
     <Suspense

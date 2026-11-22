@@ -82,7 +82,7 @@ Panah `<<include>>` mengarah dari use case utama ke use case tambahan. Panah `<<
   2. Sistem mencocokkan data.
   3. Sistem mengarahkan sesuai role: member ke beranda, petugas ke dashboard.
 - **Alur alternatif:**
-  - 1a. Pengguna menekan **"Lupa password?"**: apabila akun memiliki email, sistem mengirimkan tautan reset password melalui layanan Resend (berlaku 30 menit); apabila akun tidak memiliki email, sistem menampilkan petunjuk untuk datang ke meja petugas.
+  - 1a. Pengguna menekan **"Lupa password?"**: sistem menampilkan petunjuk pemulihan akun dengan mendatangi meja layanan perpustakaan agar petugas memberikan kata sandi sementara.
   - 2a. Username/password salah: sistem menampilkan pesan kesalahan, pengguna mengulang.
   - 2b. Gagal 5 kali dalam 1 menit: login ditahan sementara.
   - 2c. Akun di-ban atau akun petugas nonaktif: login ditolak dengan pesan.
@@ -391,7 +391,7 @@ Berkas sumber: `docs/diagram/xml/ad-06-reset-password.xml`
 
 ## 6. Sequence diagram
 
-> Sequence diagram menggambarkan urutan pesan antarkomponen untuk use case utama. Komponen mengikuti struktur aplikasi Laravel dengan pendekatan berorientasi objek (NFR-16): **Halaman** (view Blade) → **Controller** (menerima request dan memvalidasi) → **Service** (kelas berisi logika bisnis dan query raw SQL) → **Database** (MariaDB). Panah utuh menunjukkan pemanggilan, panah putus-putus menunjukkan balasan. Fragmen `alt` menunjukkan pilihan kondisi, sedangkan `opt` menunjukkan langkah yang hanya terjadi apabila kondisinya terpenuhi.
+> Sequence diagram menggambarkan urutan pesan antarkomponen untuk use case utama. Komponen mengikuti struktur aplikasi berlapis dengan pendekatan berorientasi objek (NFR-16): **Halaman** (antarmuka) → **Controller / Server Action** (menerima request dan memvalidasi) → **Service** (kelas berisi logika bisnis dan query raw SQL) → **Database** (MariaDB). Panah utuh menunjukkan pemanggilan, panah putus-putus menunjukkan balasan. Fragmen `alt` menunjukkan pilihan kondisi, sedangkan `opt` menunjukkan langkah yang hanya terjadi apabila kondisinya terpenuhi.
 
 | No | Sequence diagram | Use case | Kelas yang terlibat |
 |---|---|---|---|

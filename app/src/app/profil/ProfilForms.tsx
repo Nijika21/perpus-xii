@@ -5,6 +5,7 @@ import { ubahProfilAction, ubahPasswordMandiriAction } from '@/actions/pengguna'
 import { Pengguna } from '@/types/database';
 import { Eye, EyeOff } from 'lucide-react';
 
+// Menampilkan formulir ubah profil dan ganti kata sandi mandiri pengguna.
 export default function ProfilForms({ user }: { user: Pengguna }) {
   const [profilState, profilAction, profilPending] = useActionState(ubahProfilAction, {});
   const [passState, passAction, passPending] = useActionState(ubahPasswordMandiriAction, {});

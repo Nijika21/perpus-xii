@@ -7,6 +7,7 @@ import { PenggunaService } from '@/services/PenggunaService';
 import { ActionState } from '@/actions/auth';
 import { revalidatePath } from 'next/cache';
 
+// Membaca field identitas akun standar dari FormData.
 function ambilDataAkunForm(formData: FormData) {
   return {
     username: (formData.get('username') as string) || '',
@@ -16,6 +17,7 @@ function ambilDataAkunForm(formData: FormData) {
   };
 }
 
+// Memproses pembaruan profil pengguna sendiri dan menyegarkan sesi cookie.
 export async function ubahProfilAction(
   _prevState: ActionState,
   formData: FormData
@@ -38,6 +40,7 @@ export async function ubahProfilAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses perubahan kata sandi mandiri dari halaman profil.
 export async function ubahPasswordMandiriAction(
   _prevState: ActionState,
   formData: FormData
@@ -66,6 +69,7 @@ export async function ubahPasswordMandiriAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses penambahan akun petugas baru dari halaman pengaturan.
 export async function tambahPetugasAction(
   _prevState: ActionState,
   formData: FormData
@@ -78,6 +82,7 @@ export async function tambahPetugasAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses reset kata sandi sementara untuk akun petugas lain.
 export async function resetPasswordPetugasAction(
   _prevState: ActionState,
   formData: FormData
@@ -98,6 +103,7 @@ export async function resetPasswordPetugasAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses pengaktifan atau penonaktifan akun petugas lain.
 export async function ubahStatusPetugasAction(
   _prevState: ActionState,
   formData: FormData
@@ -121,6 +127,7 @@ export async function ubahStatusPetugasAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses pendaftaran akun anggota baru di loket oleh petugas.
 export async function tambahAnggotaAction(
   _prevState: ActionState,
   formData: FormData
@@ -133,6 +140,7 @@ export async function tambahAnggotaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses pembaruan data anggota dan status verifikasi nomor HP oleh petugas.
 export async function ubahAnggotaAction(
   _prevState: ActionState,
   formData: FormData
@@ -156,6 +164,7 @@ export async function ubahAnggotaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses reset kata sandi sementara untuk akun anggota oleh petugas.
 export async function resetPasswordAnggotaAction(
   _prevState: ActionState,
   formData: FormData
@@ -172,6 +181,7 @@ export async function resetPasswordAnggotaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses pemblokiran (ban) akun anggota oleh petugas.
 export async function banAnggotaAction(
   _prevState: ActionState,
   formData: FormData
@@ -188,6 +198,7 @@ export async function banAnggotaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses pencabutan status ban akun anggota oleh petugas.
 export async function cabutBanAnggotaAction(
   _prevState: ActionState,
   formData: FormData
@@ -203,6 +214,7 @@ export async function cabutBanAnggotaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses penghapusan permanen akun anggota yang belum memiliki riwayat transaksi.
 export async function hapusAnggotaAction(
   _prevState: ActionState,
   formData: FormData

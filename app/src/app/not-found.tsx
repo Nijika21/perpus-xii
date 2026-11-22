@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
 
+// Menampilkan halaman 404 saat alamat atau data yang dicari tidak ditemukan.
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-latar p-6 text-center text-tinta">

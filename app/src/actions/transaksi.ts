@@ -7,6 +7,7 @@ import { PengajuanService } from '@/services/PengajuanService';
 import { PengembalianService } from '@/services/PengembalianService';
 import type { ActionState } from '@/actions/auth';
 
+// Menyegarkan cache semua rute transaksi member dan petugas setelah data berubah.
 function revalidasiTransaksi() {
   revalidatePath('/');
   revalidatePath('/keranjang');
@@ -24,6 +25,7 @@ function revalidasiTransaksi() {
 
 // --- Aksi Member ---
 
+// Menambahkan satu judul buku ke keranjang pinjam member.
 export async function tambahKeranjangAction(
   _prev: ActionState,
   formData: FormData
@@ -40,6 +42,7 @@ export async function tambahKeranjangAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Menghapus satu judul buku dari keranjang pinjam member.
 export async function hapusKeranjangAction(
   _prev: ActionState,
   formData: FormData
@@ -56,6 +59,7 @@ export async function hapusKeranjangAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Membuat pengajuan peminjaman baru dari keranjang atau pinjam langsung satu buku.
 export async function buatPengajuanAction(
   _prev: ActionState,
   formData: FormData
@@ -84,6 +88,7 @@ export async function buatPengajuanAction(
   };
 }
 
+// Membatalkan pengajuan pinjam yang masih berstatus diajukan oleh member.
 export async function batalkanPengajuanAction(
   _prev: ActionState,
   formData: FormData
@@ -99,6 +104,7 @@ export async function batalkanPengajuanAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memperpanjang masa jatuh tempo pinjaman aktif member secara mandiri.
 export async function perpanjangPinjamanAction(
   _prev: ActionState,
   formData: FormData
@@ -121,6 +127,7 @@ export async function perpanjangPinjamanAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Menyimpan tanggal rencana pengembalian buku yang dipilih member.
 export async function jadwalkanKembaliAction(
   _prev: ActionState,
   formData: FormData
@@ -145,6 +152,7 @@ export async function jadwalkanKembaliAction(
 
 // --- Aksi Petugas ---
 
+// Menyetujui pengajuan peminjaman di loket dan mengaktifkan status dipinjam.
 export async function setujuiPengajuanAction(
   _prev: ActionState,
   formData: FormData
@@ -165,6 +173,7 @@ export async function setujuiPengajuanAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Menolak pengajuan peminjaman di loket beserta alasan penolakan.
 export async function tolakPengajuanAction(
   _prev: ActionState,
   formData: FormData
@@ -185,6 +194,7 @@ export async function tolakPengajuanAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses pengembalian buku fisik, penyesuaian skor, dan pencatatan denda jika ada.
 export async function prosesPengembalianAction(
   _prev: ActionState,
   formData: FormData
@@ -213,6 +223,7 @@ export async function prosesPengembalianAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Menandai tagihan denda sebagai lunas dibayar di loket.
 export async function tandaiLunasDendaAction(
   _prev: ActionState,
   formData: FormData
@@ -228,6 +239,7 @@ export async function tandaiLunasDendaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Mengubah nominal tagihan denda yang masih belum lunas.
 export async function ubahNominalDendaAction(
   _prev: ActionState,
   formData: FormData
@@ -246,6 +258,7 @@ export async function ubahNominalDendaAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Membebaskan (soft-delete) tagihan denda belum lunas disertai alasan wajib.
 export async function hapuskanDendaAction(
   _prev: ActionState,
   formData: FormData

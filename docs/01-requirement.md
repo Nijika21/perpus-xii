@@ -170,7 +170,7 @@ Pada PDF soal (`reference/tugas-project-kelas-xii.pdf`), fitur "Peminjaman dan P
 |---|---|---|
 | NFR-01 | Keamanan | Password dan token reset disimpan dalam bentuk hash (bcrypt / SHA-256), bukan teks asli. |
 | NFR-02 | Keamanan | Login dan permintaan reset password dibatasi maksimal 5 kali percobaan per menit (rate limiting). |
-| NFR-03 | Keamanan | Seluruh query database menggunakan parameter binding (`?`) tanpa penggabungan string untuk mencegah SQL injection, serta seluruh output pada Blade di-escape (`{{ }}`) untuk mencegah XSS. |
+| NFR-03 | Keamanan | Seluruh query database menggunakan parameter binding (`?`) tanpa penggabungan string untuk mencegah SQL injection, serta seluruh output teks pada antarmuka React di-escape otomatis untuk mencegah XSS. |
 | NFR-04 | Keamanan | Seluruh form perubahan data dilindungi token CSRF dan aplikasi diakses melalui HTTPS pada lingkungan produksi. |
 | NFR-05 | Keamanan | Halaman petugas hanya dapat diakses oleh akun dengan role petugas, dan member hanya dapat melihat serta mengubah data miliknya sendiri. |
 | NFR-06 | Keamanan | Unggahan cover hanya menerima berkas gambar (`jpg`, `jpeg`, `png`, `webp`) maksimal 2 MB dan disimpan dengan nama berkas acak. |

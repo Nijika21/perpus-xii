@@ -12,6 +12,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 
+// Halaman beranda statistik petugas yang menampilkan KPI harian dan daftar keterlambatan.
 export default async function PetugasDashboardPage() {
   const [petugas, stats] = await Promise.all([
     wajibLogin('petugas'),

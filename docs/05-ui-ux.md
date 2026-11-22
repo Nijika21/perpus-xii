@@ -46,7 +46,7 @@ Seluruh indikator status wajib menampilkan **kombinasi warna dan teks label** se
 
 Seluruh layar disusun dalam satu kanvas terpadu dengan garis alur siku-siku (`90°` vertikal dan horizontal):
 - **Titik Awal (Tengah):** `[01] Katalog Buku Publik` yang dapat diakses langsung tanpa login.
-- **Zona Atas:** Alur Autentikasi (`[02]` s.d. `[06]`), mencakup login satu halaman, pendaftaran mandiri, pemulihan password via email Resend atau petugas, dan penggantian password sementara.
+- **Zona Atas:** Alur Autentikasi (`[02]` s.d. `[06]`), mencakup login satu halaman, pendaftaran mandiri, panduan pemulihan password di meja petugas, dan penggantian password sementara.
 - **Zona Kiri:** Alur Member pada layar HP (`[07]` s.d. `[12]`) beserta dialog konfirmasi (`[09a]`, `[10a]`, `[10b]`, `[10c]`).
 - **Zona Kanan:** Alur Petugas pada layar monitor (`[13]` s.d. `[21]`) beserta dialog pemrosesan transaksi dan data master (`[14a]`, `[14b]`, `[14c]`, `[15a]`, `[15b]`, `[17a]`, `[17b]`, `[18a]`, `[18b]`).
 
@@ -62,8 +62,8 @@ Seluruh layar disusun dalam satu kanvas terpadu dengan garis alur siku-siku (`90
 | `[02]` | Halaman Aturan & Jam Buka | FR-06 | Menyajikan jam layanan (Senin–Sabtu 09.00–15.00 WIB, Minggu tutup), aturan kuota skor kredit, lama pinjam 7 hari, perpanjangan daring 2×, penjadwalan kembali, denda Rp500/hari buka, dan prosedur lupa password. |
 | `[03]` | Halaman Login Satu Halaman | FR-01 • UC-02 | Satu form login (Username + Password dengan tombol *Lihat*) untuk member maupun petugas. Dilengkapi tautan *Lupa password?* dan *Daftar Akun Baru*. |
 | `[04]` | Halaman Daftar Akun Member | FR-05 • UC-01 | Form ringkas: Username (unik), Nomor HP aktif, Email (opsional untuk reset password mandiri), Password, dan Konfirmasi Password. |
-| `[05]` | Halaman Lupa Password | FR-01 • AD-06 | Menyediakan 2 jalur jelas: (1) Input email bagi member yang mendaftarkan email untuk menerima tautan reset via **Resend**, dan (2) Informasi datang ke meja petugas bagi member tanpa email. |
-| `[05a]` | Form Buat Password Baru | FR-01 | Dibuka dari tautan email Resend (berlaku 30 menit) untuk menyimpan password baru. |
+| `[05]` | Halaman Lupa Password | FR-01 • AD-06 | Menampilkan panduan pemulihan akun dengan mendatangi meja layanan perpustakaan dan menyebutkan username serta nomor HP terdaftar. |
+| `[05a]` | Konfirmasi Pemulihan Loket | FR-01 | Informasi jam operasional layanan perpustakaan untuk proses pengaturan ulang sandi sementara oleh petugas. |
 | `[06]` | Wajib Ganti Password Sementara | FR-04 • UC-02 (3a) | Muncul otomatis menahan halaman lain apabila pengguna login memakai password sementara (`wajib_ganti_password = 1`). |
 
 ### 4.2 Layar member (Mobile First)

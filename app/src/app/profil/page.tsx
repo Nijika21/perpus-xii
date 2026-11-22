@@ -2,15 +2,17 @@ import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
 import { wajibLogin } from '@/lib/auth-guard';
 import { buatPayloadSesi } from '@/lib/session';
+import { hitungKuotaMaks } from '@/lib/tanggal';
 import { PengajuanService } from '@/services/PengajuanService';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 import { TombolKembali } from '@/components/ui/TombolKembali';
 import ProfilForms from './ProfilForms';
 
+// Halaman profil pengguna untuk melihat skor/kuota serta mengubah data akun dan sandi
 export default async function ProfilPage() {
   const user = await wajibLogin();
   const isMember = user.role === 'member';
-  const kuotaMaks = user.skor >= 50 ? 3 : 1;
+  const kuotaMaks = hitungKuotaMaks(user.skor);
   const jumlahKeranjang = isMember
     ? (await PengajuanService.infoKuotaMember(user.id_pengguna)).jumlah_keranjang
     : 0;

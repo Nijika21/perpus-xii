@@ -7,6 +7,7 @@ type SearchParamsProps = Promise<{
   q?: string;
 }>;
 
+// Halaman kelola denda yang memuat daftar tagihan sesuai filter status dan pencarian.
 export default async function KelolaDendaPage({
   searchParams,
 }: {

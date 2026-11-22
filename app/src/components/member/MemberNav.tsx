@@ -15,6 +15,7 @@ import type { SessionPayload } from '@/types/database';
 
 export type TabMember = 'katalog' | 'keranjang' | 'pinjaman' | 'profil';
 
+// Header navigasi atas untuk katalog publik dan halaman member.
 export function MemberHeader({
   session,
   jumlahKeranjang = 0,

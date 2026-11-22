@@ -2,6 +2,7 @@ import { wajibLogin } from '@/lib/auth-guard';
 import { BukuService } from '@/services/BukuService';
 import KelolaKategoriClient from './KelolaKategoriClient';
 
+// Halaman kelola kategori buku yang memuat daftar kategori dari database.
 export default async function KelolaKategoriPage() {
   await wajibLogin('petugas');
   const daftarKategori = await BukuService.daftarKategori();

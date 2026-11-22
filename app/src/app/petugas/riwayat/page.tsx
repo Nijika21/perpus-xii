@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { wajibLogin } from '@/lib/auth-guard';
 import { formatTanggalSingkat } from '@/lib/tanggal';
 import { LaporanService } from '@/services/LaporanService';
-import { BadgeStatus, type VarianStatus } from '@/components/ui/BadgeStatus';
+import { BadgeStatus, labelStatusPinjam } from '@/components/ui/BadgeStatus';
 import { FilterUrlBar } from '@/components/petugas/FilterUrlBar';
 
 type SearchParamsProps = Promise<{
@@ -12,15 +12,7 @@ type SearchParamsProps = Promise<{
   halaman?: string;
 }>;
 
-function statusBadge(status: string, statusPengajuan?: string): { teks: string; varian: VarianStatus } {
-  if (status === 'dikembalikan') return { teks: 'Dikembalikan', varian: 'tersedia' };
-  if (status === 'dipinjam') return { teks: 'Dipinjam', varian: 'proses' };
-  if (status === 'diajukan') return { teks: 'Diajukan', varian: 'tenggat' };
-  if (statusPengajuan === 'ditolak') return { teks: 'Ditolak', varian: 'terlambat' };
-  if (statusPengajuan === 'kedaluwarsa') return { teks: 'Kedaluwarsa', varian: 'selesai' };
-  return { teks: 'Dibatalkan', varian: 'selesai' };
-}
-
+// Halaman riwayat transaksi seluruh anggota dengan filter dan paginasi
 export default async function RiwayatPetugasPage({
   searchParams,
 }: {
@@ -85,7 +77,7 @@ export default async function RiwayatPetugasPage({
               </tr>
             ) : (
               hasil.items.map((item) => {
-                const badge = statusBadge(item.status, item.status_pengajuan);
+                const badge = labelStatusPinjam(item.status, item.status_pengajuan);
                 return (
                   <tr key={item.id_peminjaman} className="hover:bg-latar">
                     <td className="px-4 py-3 font-mono text-xs font-semibold text-sampul">

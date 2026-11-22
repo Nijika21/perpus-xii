@@ -75,6 +75,7 @@ export async function simpanCoverBuku(file: File): Promise<{
   };
 }
 
+// Menghapus berkas sampul buku dari folder lokal jika sudah tidak digunakan
 export async function hapusCoverLokal(coverPath?: string | null): Promise<void> {
   if (!coverPath || !coverPath.startsWith(`${UPLOAD_SUBDIR}/`)) return;
   const fullPath = path.join(process.cwd(), 'public', 'uploads', 'covers', path.basename(coverPath));

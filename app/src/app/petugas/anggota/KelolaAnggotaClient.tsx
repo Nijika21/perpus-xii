@@ -37,6 +37,7 @@ type ModalAnggota =
   | { mode: 'hapus'; target: AnggotaRingkas }
   | null;
 
+// Komponen tabel dan modal CRUD anggota (tambah, ubah, reset sandi, ban, hapus) untuk petugas.
 export default function KelolaAnggotaClient({
   daftarAnggota,
   filterAwal,

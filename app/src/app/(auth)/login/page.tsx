@@ -10,6 +10,7 @@ import { TombolKembali } from '@/components/ui/TombolKembali';
 const inputClass =
   'w-full min-h-[44px] px-3 rounded-lg border border-garis-input bg-white text-sm text-tinta placeholder:text-tinta-3 focus:outline-none focus:border-sampul focus:ring-3 focus:ring-sampul/20 transition';
 
+// Menampilkan formulir masuk akun dengan pesan status dari URL.
 function LoginForm() {
   const searchParams = useSearchParams();
   const redirect = searchParams.get('redirect') || '';
@@ -92,6 +93,7 @@ function LoginForm() {
   );
 }
 
+// Halaman masuk akun publik dengan pembungkus Suspense.
 export default function LoginPage() {
   return (
     <Suspense fallback={<div className="p-8 text-sm text-tinta-2">Memuat…</div>}>

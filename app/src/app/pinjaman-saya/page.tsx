@@ -5,6 +5,7 @@ import { LaporanService } from '@/services/LaporanService';
 import { MemberBottomNav, MemberHeader } from '@/components/member/MemberNav';
 import { PinjamanSayaClient } from './PinjamanSayaClient';
 
+// Halaman pinjaman aktif, pengajuan menunggu, pengingat jatuh tempo, dan denda member.
 export default async function PinjamanSayaPage() {
   const user = await wajibLogin('member');
   const ringkasan = await LaporanService.ringkasanBerandaMember(user.id_pengguna);

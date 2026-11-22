@@ -3,6 +3,7 @@ import { PenggunaService } from '@/services/PenggunaService';
 import { FilterUrlBar } from '@/components/petugas/FilterUrlBar';
 import KelolaPetugasClient from './KelolaPetugasClient';
 
+// Halaman pengaturan yang memuat daftar akun petugas sesuai filter pencarian.
 export default async function PetugasPengaturanPage({
   searchParams,
 }: {

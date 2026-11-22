@@ -7,12 +7,14 @@ import { parseIdPositif } from '@/lib/validasi';
 import { ActionState } from '@/actions/auth';
 import { revalidatePath } from 'next/cache';
 
+// Menyegarkan cache halaman katalog dan daftar buku petugas setelah perubahan data.
 function revalidateKatalogDanBuku(idBuku?: number) {
   revalidatePath('/petugas/buku');
   if (idBuku) revalidatePath(`/buku/${idBuku}`);
   revalidatePath('/');
 }
 
+// Memproses penambahan kategori buku baru oleh petugas.
 export async function tambahKategoriAction(
   _prevState: ActionState,
   formData: FormData
@@ -28,6 +30,7 @@ export async function tambahKategoriAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses perubahan nama kategori buku oleh petugas.
 export async function ubahKategoriAction(
   _prevState: ActionState,
   formData: FormData
@@ -45,6 +48,7 @@ export async function ubahKategoriAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memproses penghapusan kategori buku yang tidak lagi dipakai.
 export async function hapusKategoriAction(
   _prevState: ActionState,
   formData: FormData
@@ -60,6 +64,7 @@ export async function hapusKategoriAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Membaca, memvalidasi isian form buku, dan menyimpan file cover jika ada unggahan baru.
 async function parseDanValidasiBukuDariForm(
   formData: FormData
 ): Promise<{ data?: InputBuku; error?: string }> {
@@ -108,6 +113,7 @@ async function parseDanValidasiBukuDariForm(
   return { data: dataDasar };
 }
 
+// Memproses penambahan buku baru beserta unggahan cover opsional.
 export async function tambahBukuAction(
   _prevState: ActionState,
   formData: FormData
@@ -131,6 +137,7 @@ export async function tambahBukuAction(
   }
 }
 
+// Memproses pembaruan data buku dan pengelolaan cover lama/baru oleh petugas.
 export async function ubahBukuAction(
   _prevState: ActionState,
   formData: FormData
@@ -162,6 +169,7 @@ export async function ubahBukuAction(
   }
 }
 
+// Memproses pengarsipan atau penghapusan permanen buku oleh petugas.
 export async function arsipAtauHapusBukuAction(
   _prevState: ActionState,
   formData: FormData
@@ -177,6 +185,7 @@ export async function arsipAtauHapusBukuAction(
   return { success: true, message: hasil.pesan };
 }
 
+// Memulihkan buku yang sebelumnya diarsipkan agar tampil kembali di katalog.
 export async function pulihkanBukuAction(
   _prevState: ActionState,
   formData: FormData

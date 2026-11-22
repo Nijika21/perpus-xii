@@ -19,6 +19,7 @@ export interface ActionState {
   kode_pengajuan?: string;
 }
 
+// Memproses form login, mengecek rate limit, membuat sesi cookie, lalu mengarahkan sesuai role.
 export async function loginAction(
   _prevState: ActionState,
   formData: FormData
@@ -81,6 +82,7 @@ export async function loginAction(
   redirect(hasil.user.role === 'petugas' ? '/petugas/dashboard' : '/');
 }
 
+// Memproses form pendaftaran akun anggota baru dari halaman publik.
 export async function daftarAction(
   _prevState: ActionState,
   formData: FormData
@@ -116,6 +118,7 @@ export async function daftarAction(
   };
 }
 
+// Memproses penggantian kata sandi wajib setelah login dengan kata sandi sementara.
 export async function gantiPasswordAction(
   _prevState: ActionState,
   formData: FormData
@@ -156,6 +159,7 @@ export async function gantiPasswordAction(
   redirect(userAktif.role === 'petugas' ? '/petugas/dashboard' : '/');
 }
 
+// Menghapus sesi pengguna dan mengarahkan kembali ke halaman login.
 export async function logoutAction(): Promise<void> {
   await destroySession();
   revalidatePath('/', 'layout');

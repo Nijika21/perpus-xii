@@ -18,6 +18,7 @@ export interface BukuCalonPinjam {
 
 const INITIAL_STATE: ActionState = {};
 
+// Komponen interaktif untuk memilih tanggal ambil dan mengirim pengajuan pinjaman.
 export function AjukanClient({
   daftarBuku,
   pilihanHariBuka,

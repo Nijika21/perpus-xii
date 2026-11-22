@@ -9,6 +9,7 @@ type SearchParamsProps = Promise<{
   q?: string;
 }>;
 
+// Halaman antrean layanan harian yang memuat pengajuan ambil dan daftar pinjaman aktif.
 export default async function AntreanPetugasPage({
   searchParams,
 }: {

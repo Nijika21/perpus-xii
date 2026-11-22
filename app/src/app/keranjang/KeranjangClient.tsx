@@ -9,6 +9,7 @@ import { formatRupiah } from '@/lib/tanggal';
 import type { InfoKuotaMember, KeranjangItem } from '@/types/database';
 import { BadgeStatus } from '@/components/ui/BadgeStatus';
 
+// Tombol untuk menghapus satu buku dari daftar keranjang pinjam.
 function TombolHapusItem({ idBuku, judul }: { idBuku: number; judul: string }) {
   const [, formAction, pending] = useActionState<ActionState, FormData>(hapusKeranjangAction, {});
   return (
@@ -26,6 +27,7 @@ function TombolHapusItem({ idBuku, judul }: { idBuku: number; judul: string }) {
   );
 }
 
+// Menampilkan daftar buku di keranjang pinjam beserta tombol lanjut ke pengajuan.
 export function KeranjangClient({
   items,
   kuota,

@@ -1,4 +1,4 @@
-import { db } from '@/lib/db';
+import { db, jalankanTransaksi } from '@/lib/db';
 import {
   ambilWaktuWibSekarang,
   daftarHariBukaKeDepan,
@@ -18,10 +18,10 @@ export interface HasilPengembalian {
 
 /**
  * Layanan OOP untuk perpanjangan, penjadwalan kembali, proses pengembalian buku,
- * perhitungan denda/skor kredit, serta pengelolaan data denda (FR-11, FR-15, FR-18, FR-19).
+ * perhitungan denda/skor kredit, serta pengelolaan data denda.
  */
 export class PengembalianService {
-  /** Perpanjangan mandiri oleh member: maks 2x @1-7 hari dari jatuh tempo lama, jika belum terlambat (FR-11). */
+  // Memperpanjang jatuh tempo pinjaman aktif (maks 2x, 1-7 hari, hanya jika belum terlambat)
   static async perpanjangPinjaman(
     idMember: number,
     idPeminjaman: number,
@@ -82,7 +82,7 @@ export class PengembalianService {
     };
   }
 
-  /** Penjadwalan tanggal rencana kembali oleh member: hari buka maks 3 hari ke depan (FR-11). */
+  // Mencatat tanggal rencana pengembalian buku oleh member agar masuk antrean petugas
   static async jadwalkanKembali(
     idMember: number,
     idPeminjaman: number,
@@ -121,7 +121,7 @@ export class PengembalianService {
     };
   }
 
-  /** Daftar antrean rencana pengembalian & semua pinjaman aktif untuk petugas (FR-15, FR-18). */
+  // Mengambil daftar pinjaman aktif atau antrean rencana kembali untuk petugas
   static async daftarPinjamanAktifPetugas(opsi?: {
     tanggalRencana?: string;
     hanyaRencana?: boolean;
@@ -197,7 +197,7 @@ export class PengembalianService {
     });
   }
 
-  /** Konfirmasi pengembalian buku fisik oleh petugas (FR-18, NFR-17). */
+  // Memproses pengembalian buku, menghitung denda telat/fisik, memperbarui stok dan skor
   static async prosesPengembalian(params: {
     idPeminjaman: number;
     kondisi: 'baik' | 'rusak' | 'hilang';
@@ -219,10 +219,7 @@ export class PengembalianService {
       };
     }
 
-    const conn = await db.getConnection();
-    try {
-      await conn.beginTransaction();
-
+    return jalankanTransaksi(async (conn) => {
       const [rows] = await conn.query<RowDataPacket[]>(
         `SELECT pm.id_peminjaman, pm.id_buku, pm.status,
                 DATE_FORMAT(pm.jatuh_tempo, '%Y-%m-%d') AS jatuh_tempo,
@@ -237,7 +234,6 @@ export class PengembalianService {
       );
 
       if (rows.length === 0 || rows[0].status !== 'dipinjam') {
-        await conn.rollback();
         return { sukses: false, pesan: 'Peminjaman ini sudah dikembalikan atau tidak ditemukan.' };
       }
 
@@ -263,7 +259,7 @@ export class PengembalianService {
       );
 
       if (kondisi === 'hilang') {
-        // stok_tersedia dievaluasi dulu karena MySQL mengevaluasi SET kiri ke kanan.
+        // Evaluasi stok_tersedia dulu karena MySQL mengeksekusi SET dari kiri ke kanan
         await conn.query(
           `UPDATE buku
            SET stok_tersedia = LEAST(GREATEST(0, jumlah_eksemplar - 1), stok_tersedia),
@@ -302,8 +298,6 @@ export class PengembalianService {
         );
       }
 
-      await conn.commit();
-
       const totalDenda = dendaTelat + (kondisi !== 'baik' ? nominalDendaFisik : 0);
       const infoDenda =
         totalDenda > 0
@@ -315,16 +309,10 @@ export class PengembalianService {
         sukses: true,
         pesan: `Pengembalian "${row.judul}" (${row.username}) selesai. Skor: ${tandaSkor} (menjadi ${skorBaru}).${infoDenda}`,
       };
-    } catch (err) {
-      await conn.rollback();
-      throw err;
-    } finally {
-      conn.release();
-    }
+    });
   }
 
-  // --- Kelola Denda (FR-19) ---
-
+  // Mengambil daftar seluruh denda dengan filter status dan kata kunci pencarian
   static async daftarDenda(opsi?: {
     status?: 'semua' | 'belum_lunas' | 'lunas' | 'dihapuskan';
     q?: string;
@@ -381,6 +369,7 @@ export class PengembalianService {
     }));
   }
 
+  // Menandai satu tagihan denda belum lunas menjadi lunas beserta waktu bayar
   static async tandaiLunasDenda(idDenda: number): Promise<HasilPengembalian> {
     const [rows] = await db.query<RowDataPacket[]>(
       'SELECT id_denda, status, nominal FROM denda WHERE id_denda = ? LIMIT 1',
@@ -400,6 +389,7 @@ export class PengembalianService {
     };
   }
 
+  // Mengubah nominal tagihan denda yang belum dihapuskan
   static async ubahNominalDenda(idDenda: number, nominalBaru: number): Promise<HasilPengembalian> {
     if (!Number.isInteger(nominalBaru) || nominalBaru <= 0) {
       return { sukses: false, pesan: 'Nominal denda harus angka bulat lebih dari Rp0.' };
@@ -421,6 +411,7 @@ export class PengembalianService {
     };
   }
 
+  // Menghapuskan tagihan denda (soft-delete status 'dihapuskan') dengan alasan wajib
   static async hapuskanDenda(idDenda: number, alasanHapus: string): Promise<HasilPengembalian> {
     const alasan = alasanHapus.trim();
     if (!alasan || alasan.length > 255) {

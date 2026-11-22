@@ -13,6 +13,7 @@ type SearchParamsProps = Promise<{
   kategori?: string;
 }>;
 
+// Menampilkan satu kartu ringkasan buku pada grid katalog publik.
 function KartuBuku({ buku }: { buku: Buku }) {
   const tersedia = buku.stok_tersedia > 0;
   return (
@@ -60,6 +61,7 @@ function KartuBuku({ buku }: { buku: Buku }) {
   );
 }
 
+// Halaman utama katalog publik yang menampilkan pencarian, buku populer, dan buku terbaru.
 export default async function Home({ searchParams }: { searchParams: SearchParamsProps }) {
   const [params, session, daftarKategori] = await Promise.all([
     searchParams,

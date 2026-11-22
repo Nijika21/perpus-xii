@@ -1,13 +1,14 @@
-// Catatan: penyimpanan rate-limit di memori per proses Node.js lokal.
-const globalForRateLimit = globalThis as unknown as {
-  __rateLimitStore?: Map<string, number[]>;
-};
+// Simpan catatan percobaan login di memori agar bertahan saat hot-reload
+declare global {
+  var __rateLimitStore: Map<string, number[]> | undefined;
+}
 
-const store = globalForRateLimit.__rateLimitStore ?? new Map<string, number[]>();
-globalForRateLimit.__rateLimitStore = store;
+const store = globalThis.__rateLimitStore ?? new Map<string, number[]>();
+globalThis.__rateLimitStore = store;
 
 const MAX_STORE_KEYS = 1000;
 
+// Membersihkan kunci lama jika penyimpanan memori sudah terlalu besar
 function sapuKunciKedaluwarsa(jendelaMs: number, sekarang: number): void {
   if (store.size <= MAX_STORE_KEYS) return;
   for (const [key, timestamps] of store.entries()) {
@@ -20,6 +21,7 @@ function sapuKunciKedaluwarsa(jendelaMs: number, sekarang: number): void {
   }
 }
 
+// Menyaring daftar timestamp agar hanya menyisakan percobaan dalam jendela waktu aktif
 function bersihkanJendela(key: string, jendelaMs: number, sekarang: number): number[] {
   const timestamps = store.get(key);
   if (!timestamps) return [];
@@ -32,11 +34,13 @@ function bersihkanJendela(key: string, jendelaMs: number, sekarang: number): num
   return aktif;
 }
 
+// Menghitung sisa detik kunci sampai percobaan login diizinkan kembali
 function hitungSisaDetik(timestamps: number[], jendelaMs: number, sekarang: number): number {
   if (timestamps.length === 0) return 0;
   return Math.max(1, Math.ceil((jendelaMs - (sekarang - timestamps[0])) / 1000));
 }
 
+// Mengambil alamat IP klien dari header HTTP request
 export async function dapatkanIpKlien(): Promise<string> {
   const { headers } = await import('next/headers');
   const headerList = await headers();
@@ -48,6 +52,7 @@ export async function dapatkanIpKlien(): Promise<string> {
   return ip === '::1' || ip === '::ffff:127.0.0.1' ? '127.0.0.1' : ip;
 }
 
+// Memeriksa apakah suatu kunci (user/IP) sedang terkunci rate limit
 export function cekStatusRateLimit(
   key: string,
   maksPercobaan = 5,
@@ -63,6 +68,7 @@ export function cekStatusRateLimit(
   };
 }
 
+// Mencatat satu kali percobaan gagal dan mengembalikan status kunci terbaru
 export function catatKegagalanRateLimit(
   key: string,
   maksPercobaan = 5,
@@ -82,19 +88,7 @@ export function catatKegagalanRateLimit(
   };
 }
 
-export function periksaRateLimit(
-  key: string,
-  maksPercobaan = 5,
-  jendelaMs = 60_000
-): { diizinkan: boolean; sisaDetik: number } {
-  const status = cekStatusRateLimit(key, maksPercobaan, jendelaMs);
-  if (status.terkunci) {
-    return { diizinkan: false, sisaDetik: status.sisaDetik };
-  }
-  catatKegagalanRateLimit(key, maksPercobaan, jendelaMs);
-  return { diizinkan: true, sisaDetik: 0 };
-}
-
+// Menghapus catatan kegagalan setelah pengguna berhasil login
 export function resetRateLimit(key: string): void {
   store.delete(key);
 }

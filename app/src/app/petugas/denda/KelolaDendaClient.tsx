@@ -16,6 +16,7 @@ import { Modal } from '@/components/ui/modal';
 
 const INITIAL_STATE: ActionState = {};
 
+// Komponen tabel dan modal pengelolaan denda (tandai lunas, ubah nominal, hapuskan).
 export function KelolaDendaClient({
   daftarDenda,
   statusFilter,

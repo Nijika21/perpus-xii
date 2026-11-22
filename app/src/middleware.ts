@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { decryptSession } from '@/lib/session';
 
+// Menyaring setiap request masuk untuk proteksi halaman member, petugas, dan wajib ganti sandi.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('session_token')?.value;

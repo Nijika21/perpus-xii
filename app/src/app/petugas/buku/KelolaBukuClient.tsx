@@ -36,6 +36,7 @@ type ModalBuku =
   | { mode: 'hapus'; buku: Buku }
   | null;
 
+// Komponen tabel dan modal CRUD buku (tambah, ubah, arsip, hapus, pulihkan) untuk petugas.
 export default function KelolaBukuClient({
   daftarBuku,
   daftarKategori,

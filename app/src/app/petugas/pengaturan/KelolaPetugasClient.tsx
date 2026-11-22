@@ -12,6 +12,7 @@ import { UserPlus, KeyRound } from 'lucide-react';
 
 const INITIAL_STATE: ActionState = {};
 
+// Komponen tabel dan modal manajemen akun petugas (tambah, reset sandi, aktif/nonaktif).
 export default function KelolaPetugasClient({
   daftarPetugas,
   idPetugasAktif,

@@ -13,14 +13,12 @@ export interface Pengguna {
   skor: number; // 0 - 150
   hp_terverifikasi: number; // 0 atau 1
   wajib_ganti_password: number; // 0 atau 1 (1 = password sementara)
-  token_reset?: string | null;
-  reset_kedaluwarsa?: string | null;
   status: 'aktif' | 'diban' | 'nonaktif';
   dibuat_pada: string;
   diubah_pada: string | null;
 }
 
-export type StatusWarnaAnggota = 'merah' | 'kuning' | 'hijau' | 'normal';
+type StatusWarnaAnggota = 'merah' | 'kuning' | 'hijau' | 'normal';
 
 export interface AnggotaRingkas extends Pengguna {
   jumlah_diajukan: number;

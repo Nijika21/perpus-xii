@@ -13,6 +13,7 @@ type ParamsProps = Promise<{
   id: string;
 }>;
 
+// Menampilkan halaman detail informasi lengkap dan ketersediaan satu buku.
 export default async function DetailBukuPage({ params }: { params: ParamsProps }) {
   const { id } = await params;
   const idBuku = Number(id);

@@ -58,6 +58,7 @@ export interface RekapLaporanCetak {
  * dan laporan cetak petugas (FR-12, FR-13, FR-14, FR-24, FR-26, FR-27).
  */
 export class LaporanService {
+  // Mengambil ringkasan kuota, pengajuan aktif, pinjaman berjalan, pengingat, dan denda milik member.
   static async ringkasanBerandaMember(idMember: number): Promise<RingkasanBerandaMember> {
     const kuota = await PengajuanService.infoKuotaMember(idMember);
     const { tanggal: hariIni } = ambilWaktuWibSekarang();

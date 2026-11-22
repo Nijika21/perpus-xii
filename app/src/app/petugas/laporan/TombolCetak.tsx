@@ -2,6 +2,7 @@
 
 import { Printer } from 'lucide-react';
 
+// Tombol pemicu dialog cetak browser (window.print) untuk halaman laporan.
 export function TombolCetak() {
   return (
     <button
