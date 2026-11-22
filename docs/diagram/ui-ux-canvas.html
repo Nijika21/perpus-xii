@@ -645,6 +645,7 @@ display: flex !important;
 <symbol id="ic-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="ic-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="2"/><rect width="12" height="8" x="6" y="14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="ic-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs>
 </svg>
 <input type="radio" name="view-mode" id="tab-canvas" class="tab-radio" checked />
@@ -656,10 +657,10 @@ display: flex !important;
 <input type="radio" name="canvas-zoom" id="zoom-75" class="zoom-radio" />
 <input type="radio" name="canvas-zoom" id="zoom-100" class="zoom-radio" />
 <nav class="floating-hud">
-<label for="tab-canvas" class="hud-pill">🗺️ Full Canvas</label>
-<label for="tab-mobile" class="hud-pill">📱 Mobile 1:1</label>
-<label for="tab-desktop" class="hud-pill">💻 Desktop 1:1</label>
-<label for="tab-ds" class="hud-pill">🎨 UI Kit</label>
+<label for="tab-canvas" class="hud-pill">Full Canvas</label>
+<label for="tab-mobile" class="hud-pill">Mobile 1:1</label>
+<label for="tab-desktop" class="hud-pill">Desktop 1:1</label>
+<label for="tab-ds" class="hud-pill">UI Kit</label>
 <div class="hud-zoom-group">
 <div class="hud-divider"></div>
 <label for="zoom-fit" class="hud-pill">Fit All</label>
@@ -683,9 +684,9 @@ display: flex !important;
 </marker>
 </defs>
 <rect x="2980" y="60" width="1520" height="960" rx="32" fill="rgba(140, 98, 57, 0.05)" stroke="#D5C5B0" stroke-width="2" stroke-dasharray="10 8"/>
-<text x="3020" y="115" fill="#5C3D2E" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800">CABANG ATAS — REGISTRASI & PEMULIHAN KATA SANDI (RESEND / LOKET)</text>
+<text x="3020" y="115" fill="#5C3D2E" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800">CABANG ATAS — REGISTRASI &amp; PEMULIHAN KATA SANDI (LOKET PETUGAS)</text>
 <rect x="2980" y="1080" width="1040" height="1920" rx="32" fill="rgba(92, 61, 46, 0.06)" stroke="#C2B09B" stroke-width="2.5"/>
-<text x="3020" y="1135" fill="#3E271D" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800">TITIK MASUK UTAMA — KATALOG PUBLIK & LOGIN SATU PINTU</text>
+<text x="3020" y="1135" fill="#3E271D" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800">TITIK MASUK UTAMA — KATALOG PUBLIK &amp; HALAMAN MASUK</text>
 <rect x="60" y="1080" width="2580" height="2840" rx="32" fill="rgba(45, 90, 67, 0.04)" stroke="#B7D1C2" stroke-width="2.5"/>
 <text x="100" y="1135" fill="#2D5A43" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800">CABANG KIRI — MOBILE APP MEMBER (KATALOG, DAFTAR PINJAM, SKOR KREDIT, PERPANJANG & RENCANA KEMBALI)</text>
 <rect x="4120" y="1080" width="5560" height="3220" rx="32" fill="rgba(92, 61, 46, 0.04)" stroke="#C8B8A6" stroke-width="2.5"/>
@@ -718,7 +719,7 @@ display: flex !important;
 <path d="M 3924 570 L 4060 570" stroke="#2D5A43" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" marker-end="url(#arrow-green)"/>
 <g transform="translate(3893.6, 536)">
 <rect width="196.8" height="28" rx="14" fill="#FFFFFF" stroke="#2D5A43" stroke-width="1.8"/>
-<text x="98.4" y="18" text-anchor="middle" fill="#2D5A43" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800">Klik Link Email (Resend)</text>
+<text x="98.4" y="18" text-anchor="middle" fill="#2D5A43" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800">Login Sandi Sementara</text>
 </g>
 <path d="M 3560 1660 L 3490 1660 L 3490 1100 L 2402 1100 L 2402 1180" stroke="#2D5A43" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" marker-end="url(#arrow-green)"/>
 <g transform="translate(2763.2, 1086)">
@@ -1027,12 +1028,12 @@ display: flex !important;
 <div class="uikit-title" style="font-size:15px;margin-bottom:14px;">SEMANTIC STATUS & MEMBER INDICATOR BADGES</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;">
 <span class="badge-stock-ok" style="font-size:12px;padding:6px 12px;">● Tersedia 4/5 Eks</span>
-<span class="badge-warn" style="font-size:12px;padding:6px 12px;">⏳ Menunggu Diambil</span>
-<span class="badge-stock-err" style="font-size:12px;padding:6px 12px;">🔴 Terlambat 3 Hari (Rp1.500)</span>
-<span class="badge-cat" style="font-size:12px;padding:6px 12px;">🏳️ Denda Dihapuskan</span>
-<span class="badge-stock-ok" style="font-size:12px;padding:6px 12px;">🟢 Member: Dipinjam</span>
-<span class="badge-warn" style="font-size:12px;padding:6px 12px;">🟡 Member: Jatuh Tempo</span>
-<span class="badge-stock-err" style="font-size:12px;padding:6px 12px;">🚫 Member: Diblokir (Ban)</span>
+<span class="badge-warn" style="font-size:12px;padding:6px 12px;">Menunggu Diambil</span>
+<span class="badge-stock-err" style="font-size:12px;padding:6px 12px;">Terlambat 3 Hari (Rp1.500)</span>
+<span class="badge-cat" style="font-size:12px;padding:6px 12px;">Denda Dihapuskan</span>
+<span class="badge-stock-ok" style="font-size:12px;padding:6px 12px;">Member: Dipinjam</span>
+<span class="badge-warn" style="font-size:12px;padding:6px 12px;">Member: Jatuh Tempo</span>
+<span class="badge-stock-err" style="font-size:12px;padding:6px 12px;">Member: Diblokir (Ban)</span>
 </div>
 </div>
 <div>
@@ -1064,7 +1065,7 @@ display: flex !important;
 <div style="font-size:10.5px;font-weight:800;color:#8C7E70;">KODE PENGAJUAN PINJAM</div>
 <div class="mono" style="font-size:20px;font-weight:800;color:#5C3D2E;">PJM-20261108-007</div>
 </div>
-<span class="badge-warn" style="font-size:11.5px;padding:6px 12px;">⏳ Batas Ambil: 15.00 WIB</span>
+<span class="badge-warn" style="font-size:11.5px;padding:6px 12px;">Batas Ambil: 15.00 WIB</span>
 </div>
 </div>
 </div>
@@ -1072,7 +1073,7 @@ display: flex !important;
 <div class="device-wrap phone-device" style="left:3060px;top:1180px"><div class="device-caption"><span class="screen-code">[01]</span><span class="screen-name">Katalog Publik (Tanpa Login)</span><span class="role-tag role-public">Publik / Tamu</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
 <div class="m-topbar">
 <div class="m-brand">
-<div class="m-brand-icon">📖</div>
+<div class="m-brand-icon"><svg width="16" height="16"><use href="#ic-book"/></svg></div>
 <div>
 <div class="m-brand-title">PerpusKota</div>
 <div class="m-brand-sub">Perpustakaan Umum Daerah</div>
@@ -1102,7 +1103,7 @@ display: flex !important;
 <span class="m-chip">Teknologi</span>
 </div>
 <div class="m-sec-head">
-<span>🔥 Terpopuler Minggu Ini</span>
+<span>Terpopuler Minggu Ini</span>
 <span class="m-link">Lihat Semua</span>
 </div>
 <div class="m-book-hero-card">
@@ -1121,7 +1122,7 @@ display: flex !important;
 </div>
 </div>
 <div class="m-sec-head" style="margin-top:2px;">
-<span>✨ Koleksi Buku Terbaru</span>
+<span>Koleksi Buku Terbaru</span>
 <span class="m-link">Filter Rak</span>
 </div>
 <div class="m-book-grid-2">
@@ -1178,14 +1179,14 @@ Kisah perjuangan 10 anak Belitung dari keluarga penambang timah yang menempuh pe
 </p>
 </div>
 <div class="m-card-tonal">
-<div style="font-size:11.5px;font-weight:700;color:#3E271D;margin-bottom:6px;">📋 Ketentuan Peminjaman</div>
+<div style="font-size:11.5px;font-weight:700;color:#3E271D;margin-bottom:6px;">Ketentuan Peminjaman</div>
 <div class="m-rule-row"><span>Durasi Pinjam Standar</span><strong>7 Hari Kalender</strong></div>
 <div class="m-rule-row"><span>Kuota Perpanjangan Mandiri</span><strong>Maks 2× (@1–7 Hari)</strong></div>
 <div class="m-rule-row"><span>Batas Ambil Setelah Ajukan</span><strong>Maks 3 Hari Buka</strong></div>
 <div class="m-rule-row"><span>Denda Keterlambatan</span><strong>Rp500 / Hari Buka</strong></div>
 </div>
 <div class="m-info-callout">
-<span>🔒</span>
+<span><svg width="14" height="14"><use href="#ic-lock"/></svg></span>
 <span>Klik tombol di bawah untuk <strong>Masuk</strong> ke akun anggota sebelum mengajukan pinjaman.</span>
 </div>
 </div>
@@ -1195,16 +1196,16 @@ Kisah perjuangan 10 anak Belitung dari keluarga penambang timah yang menempuh pe
 </div>
 <div class="phone-homebar-only"><span></span></div>
 </div></div></div>
-<div class="device-wrap phone-device" style="left:3560px;top:1180px"><div class="device-caption"><span class="screen-code">[03]</span><span class="screen-name">Halaman Masuk (Satu Pintu)</span><span class="role-tag role-auth">Autentikasi</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
+<div class="device-wrap phone-device" style="left:3560px;top:1180px"><div class="device-caption"><span class="screen-code">[03]</span><span class="screen-name">Halaman Masuk</span><span class="role-tag role-auth">Autentikasi</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
 <div class="m-topbar">
 <button class="m-icon-btn"><svg width="18" height="18"><use href="#ic-back"/></svg></button>
 <span style="font-size:12px;color:#6E5D4F;font-weight:600;">Kembali ke Katalog</span>
 <span></span>
 </div>
 <div style="text-align:center;padding:8px 0 12px;">
-<div style="width:54px;height:54px;border-radius:16px;background:#5C3D2E;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 20px rgba(92,61,46,0.25);">📚</div>
-<h2 style="font-size:18px;font-weight:800;color:#1E1610;margin:10px 0 3px;">Selamat Datang Kembali</h2>
-<p style="font-size:11.5px;color:#6E5D4F;margin:0;">Satu halaman masuk untuk Anggota & Petugas</p>
+<div style="width:54px;height:54px;border-radius:16px;background:#5C3D2E;color:#FFF;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(92,61,46,0.25);"><svg width="24" height="24"><use href="#ic-book"/></svg></div>
+<h2 style="font-size:18px;font-weight:800;color:#1E1610;margin:10px 0 3px;">Masuk ke ProPusta</h2>
+<p style="font-size:11.5px;color:#6E5D4F;margin:0;">Masukkan username dan kata sandi akun Anda</p>
 </div>
 <div class="m-card-surface" style="display:flex;flex-direction:column;gap:12px;padding:16px;">
 <div class="m-field">
@@ -1220,17 +1221,12 @@ Kisah perjuangan 10 anak Belitung dari keluarga penambang timah yang menempuh pe
 <span class="m-link" style="font-size:11px;">Lupa Kata Sandi?</span>
 </div>
 <div class="m-input">
-<span>🔒</span>
+<span><svg width="16" height="16"><use href="#ic-lock"/></svg></span>
 <span style="letter-spacing:2px;color:#1E1610;">••••••••••</span>
 <span style="margin-left:auto;font-size:11px;color:#6E5D4F;font-weight:600;">Lihat</span>
 </div>
 </div>
-<button class="btn-primary-lg" style="width:100%;margin-top:4px;">Masuk ke Aplikasi</button>
-</div>
-<div class="m-card-tonal" style="font-size:11px;color:#4E3E30;line-height:1.45;">
-<strong>💡 Pengarahan Role Otomatis:</strong>
-<div>• Role <code>member</code> → diarahkan ke Katalog Member</div>
-<div>• Role <code>petugas</code> → diarahkan ke Dashboard Petugas</div>
+<button class="btn-primary-lg" style="width:100%;margin-top:4px;">Masuk</button>
 </div>
 <div style="margin-top:auto;text-align:center;padding:10px;background:#FFFFFF;border-radius:12px;border:1px solid #E6DEC8;">
 <span style="font-size:11.5px;color:#5A4D41;">Belum memiliki akun anggota?</span>
@@ -1260,7 +1256,7 @@ Kisah perjuangan 10 anak Belitung dari keluarga penambang timah yang menempuh pe
 <span class="badge-optional">Opsional</span>
 </div>
 <div class="m-input"><span style="color:#1E1610;">budi.santoso@gmail.com</span></div>
-<span class="m-hint">Memudahkan reset kata sandi mandiri via email (Resend).</span>
+<span class="m-hint">Opsional — disimpan sebagai kontak tambahan di profil akun.</span>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
 <div class="m-field">
@@ -1275,85 +1271,71 @@ Kisah perjuangan 10 anak Belitung dari keluarga penambang timah yang menempuh pe
 <button class="btn-primary-lg" style="width:100%;margin-top:4px;">Buat Akun Anggota</button>
 </div>
 <div class="m-card-tonal" style="font-size:10.5px;color:#4E3E30;">
-<strong>🎁 Bonus Anggota Baru:</strong> Skor Kredit awal otomatis <strong>100 Poin</strong> dengan kuota pinjam maksimal <strong>3 buku sekaligus</strong>.
+<strong>Skor Kredit Awal:</strong> Anggota baru otomatis mendapat <strong>100 Poin</strong> dengan kuota pinjam maksimal <strong>3 buku sekaligus</strong>.
 </div>
 </div><div class="phone-homebar-only"><span></span></div></div></div></div>
-<div class="device-wrap phone-device" style="left:3560px;top:160px"><div class="device-caption"><span class="screen-code">[05]</span><span class="screen-name">Lupa Kata Sandi (2 Jalur)</span><span class="role-tag role-auth">Autentikasi</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
+<div class="device-wrap phone-device" style="left:3560px;top:160px"><div class="device-caption"><span class="screen-code">[05]</span><span class="screen-name">Lupa Kata Sandi (Loket)</span><span class="role-tag role-auth">Autentikasi</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
 <div class="m-topbar">
 <button class="m-icon-btn"><svg width="18" height="18"><use href="#ic-back"/></svg></button>
-<div style="font-weight:700;font-size:14px;">Pemulihan Kata Sandi</div>
+<div style="font-weight:700;font-size:14px;">Lupa Kata Sandi</div>
 <span></span>
 </div>
-<div class="m-card-surface" style="padding:14px;display:flex;flex-direction:column;gap:9px;">
+<div class="m-card-surface" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
 <div style="display:flex;align-items:center;gap:8px;">
-<span style="background:#E5F2EA;color:#2D5A43;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:700;">Opsi 1 • Mandiri</span>
-<strong style="font-size:12.5px;color:#1E1610;">Reset via Email (Resend)</strong>
+<span style="background:#5C3D2E;color:#FFF;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:700;">Layanan Loket</span>
+<strong style="font-size:13px;color:#1E1610;">Reset oleh Petugas</strong>
 </div>
-<p style="font-size:11px;color:#5A4D41;margin:0;line-height:1.45;">
-Bagi anggota yang mencantumkan email, masukkan alamat email terdaftar untuk menerima tautan pembuatan sandi baru.
+<p style="font-size:11.5px;color:#5A4D41;margin:0;line-height:1.5;">
+Demi keamanan akun, reset kata sandi dilakukan langsung oleh petugas di meja layanan perpustakaan.
 </p>
-<div class="m-field">
-<label>Alamat Email Terdaftar</label>
-<div class="m-input focused">
-<span>✉️</span>
-<span style="color:#1E1610;font-weight:600;">budi.santoso@gmail.com</span>
+<div style="background:#F8F4EC;padding:12px;border-radius:10px;border:1px solid #DFD3C0;font-size:11px;color:#3E271D;display:flex;flex-direction:column;gap:6px;line-height:1.45;">
+<div><strong>1.</strong> Datang ke meja layanan perpustakaan (Senin–Sabtu, 09.00–15.00 WIB).</div>
+<div><strong>2.</strong> Sebutkan <strong>Username</strong> dan <strong>Nomor HP</strong> terdaftar.</div>
+<div><strong>3.</strong> Petugas memberikan <strong>Kata Sandi Sementara</strong>.</div>
+<div><strong>4.</strong> Masuk dengan sandi sementara lalu buat kata sandi pribadi baru.</div>
 </div>
-</div>
-<button class="btn-primary-md" style="width:100%;">Kirim Tautan Reset ke Email</button>
-</div>
-<div style="text-align:center;font-size:10.5px;font-weight:700;color:#8C7E70;">— ATAU JIKA TIDAK MEMILIKI EMAIL —</div>
-<div class="m-card-tonal" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
-<div style="display:flex;align-items:center;gap:8px;">
-<span style="background:#5C3D2E;color:#FFF;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:700;">Opsi 2 • Loket</span>
-<strong style="font-size:12.5px;color:#1E1610;">Reset Langsung oleh Petugas</strong>
-</div>
-<p style="font-size:11px;color:#4E3E30;margin:0;line-height:1.45;">
-Sebutkan <strong>Username</strong> dan <strong>Nomor HP</strong> Anda kepada petugas di meja layanan perpustakaan.
-</p>
-<div style="background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #DFD3C0;font-size:10.5px;color:#3E271D;">
-📍 Petugas akan memberikan <strong>Kata Sandi Sementara</strong> yang dapat langsung dipakai masuk.
-</div>
+<button class="btn-primary-md" style="width:100%;">Kembali ke Halaman Masuk</button>
 </div>
 </div><div class="phone-homebar-only"><span></span></div></div></div></div>
-<div class="device-wrap phone-device" style="left:4060px;top:160px"><div class="device-caption"><span class="screen-code">[05a]</span><span class="screen-name">Buat Kata Sandi Baru (Token)</span><span class="role-tag role-modal">Sub-Layar Auth</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
+<div class="device-wrap phone-device" style="left:4060px;top:160px"><div class="device-caption"><span class="screen-code">[05a]</span><span class="screen-name">Ganti Kata Sandi Wajib</span><span class="role-tag role-modal">Sub-Layar Auth</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
 <div class="m-topbar">
 <button class="m-icon-btn"><svg width="18" height="18"><use href="#ic-back"/></svg></button>
-<div style="font-weight:700;font-size:14px;">Atur Ulang Kata Sandi</div>
+<div style="font-weight:700;font-size:14px;">Buat Kata Sandi Baru</div>
 <span></span>
 </div>
 <div class="m-badge-verified-box">
-<span>✅</span>
+<span><svg width="16" height="16"><use href="#ic-lock"/></svg></span>
 <div>
-<div style="font-weight:700;font-size:11.5px;">Tautan Email Terverifikasi</div>
-<div style="font-size:10.5px;opacity:0.9;">Akun: <strong>budi_santoso</strong> • Berlaku 30 menit</div>
+<div style="font-weight:700;font-size:11.5px;">Kata Sandi Sementara Aktif</div>
+<div style="font-size:10.5px;opacity:0.9;">Akun: <strong>budi_santoso</strong> • Wajib ganti sandi baru</div>
 </div>
 </div>
 <div class="m-card-surface" style="padding:15px;display:flex;flex-direction:column;gap:12px;">
 <div class="m-field">
 <label>Kata Sandi Baru (Min. 8 Karakter)</label>
 <div class="m-input focused">
-<span>🔑</span>
+<span><svg width="16" height="16"><use href="#ic-lock"/></svg></span>
 <span style="color:#1E1610;font-weight:600;">••••••••••••</span>
 </div>
 </div>
 <div class="m-field">
 <label>Konfirmasi Kata Sandi Baru</label>
 <div class="m-input">
-<span>🔑</span>
+<span><svg width="16" height="16"><use href="#ic-lock"/></svg></span>
 <span style="color:#1E1610;font-weight:600;">••••••••••••</span>
 </div>
 </div>
-<button class="btn-primary-lg" style="width:100%;">Simpan Sandi & Masuk</button>
+<button class="btn-primary-lg" style="width:100%;">Simpan Sandi &amp; Lanjutkan</button>
 </div>
 </div><div class="phone-homebar-only"><span></span></div></div></div></div>
 <div class="device-wrap phone-device" style="left:2220px;top:1180px"><div class="device-caption"><span class="screen-code">[06]</span><span class="screen-name">Beranda Katalog Member</span><span class="role-tag role-member">Mobile Member</span></div><div class="phone-bezel"><div class="phone-screen"><div class="phone-statusbar"><span class="sb-time">09:41</span><div class="sb-island"></div><svg width="56" height="12"><use href="#sb-icons"/></svg></div><div class="phone-viewport">
 <div class="m-topbar">
 <div>
 <div style="font-size:11px;color:#6E5D4F;">Selamat pagi,</div>
-<div style="font-size:15px;font-weight:800;color:#1E1610;">Budi Santoso 👋</div>
+<div style="font-size:15px;font-weight:800;color:#1E1610;">Budi Santoso </div>
 </div>
 <div class="credit-pill-good">
-<span>⭐ Skor 95</span>
+<span>Skor 95</span>
 <span class="credit-quota">Kuota 1/3</span>
 </div>
 </div>
@@ -1442,7 +1424,7 @@ Filsafat Yunani-Romawi Kuno (Stoisisme) untuk mental yang tangguh menghadapi emo
 </p>
 </div>
 <div class="m-card-tonal">
-<div style="font-size:11px;font-weight:700;color:#3E271D;margin-bottom:5px;">⚡ Status Kelayakan Pinjam Anda</div>
+<div style="font-size:11px;font-weight:700;color:#3E271D;margin-bottom:5px;">Status Kelayakan Pinjam Anda</div>
 <div class="m-rule-row"><span>Pinjaman Aktif Saat Ini</span><strong>1 Buku (Bumi Manusia)</strong></div>
 <div class="m-rule-row"><span>Batas Kuota (Skor 95 ≥ 50)</span><strong>Maksimal 3 Buku</strong></div>
 <div class="m-rule-row"><span>Status Denda</span><strong style="color:#2D5A43;">Bebas Denda (Rp0)</strong></div>
@@ -1508,7 +1490,7 @@ Maksimal 3 hari buka ke depan (Senin–Sabtu 09.00–15.00 WIB):
 <div class="m-card-tonal" style="font-size:10.5px;">
 <div class="m-rule-row"><span>Stok Buku Dipesan</span><strong>Langsung Dikurangi (-2)</strong></div>
 <div class="m-rule-row"><span>Batas Waktu Pengambilan</span><strong>Senin, 10 Nov • 15.00 WIB</strong></div>
-<div style="margin-top:4px;color:#7A5220;">⚠️ Lewat pukul 15.00 WIB tidak diambil → batal otomatis & stok kembali.</div>
+<div style="margin-top:4px;color:#7A5220;">Lewat pukul 15.00 WIB tidak diambil → batal otomatis & stok kembali.</div>
 </div>
 <button class="btn-primary-lg" style="width:100%;">Ajukan Peminjaman (2 Buku)</button>
 </div><div class="phone-bottomnav"><div class="bnav-items"><div class="bnav-item "><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-book"/></svg></div><span class="bnav-label">Katalog</span></div><div class="bnav-item active"><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-bag"/></svg><span class="bnav-badge">2</span></div><span class="bnav-label">Daftar Pinjam</span></div><div class="bnav-item "><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-clock"/></svg></div><span class="bnav-label">Pinjaman Saya</span></div><div class="bnav-item "><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-user"/></svg></div><span class="bnav-label">Profil</span></div></div><div class="phone-homebar"><span></span></div></div></div></div></div>
@@ -1547,7 +1529,7 @@ Maksimal 3 hari buka ke depan (Senin–Sabtu 09.00–15.00 WIB):
 </div><div class="phone-homebar-only"><span></span></div>
 <div class="m-modal-backdrop">
 <div class="m-center-dialog">
-<div class="dialog-icon-warn">⚠️</div>
+<div class="dialog-icon-warn">!</div>
 <h4 style="font-size:15px;font-weight:800;color:#1E1610;margin:8px 0 4px;">Batalkan Pengajuan Pinjam?</h4>
 <p style="font-size:11.5px;color:#5A4D41;line-height:1.45;margin:0 0 12px;">
 Pengajuan <strong class="mono">PJM-20261108-007</strong> akan dibatalkan dan stok <strong>2 buku</strong> langsung dikembalikan ke katalog publik.
@@ -1582,7 +1564,7 @@ Pengajuan <strong class="mono">PJM-20261108-007</strong> akan dibatalkan dan sto
 </div>
 </div>
 <div class="m-reminder-alert">
-<span>🔔</span>
+<span><svg width="14" height="14"><use href="#ic-clock"/></svg></span>
 <div>
 <strong>Pengingat Jatuh Tempo Besok!</strong>
 <div style="font-size:10.5px;"><em>Bumi Manusia</em> jatuh tempo Senin, 9 Nov. Perpanjang atau kembalikan tepat waktu.</div>
@@ -1601,8 +1583,8 @@ Pengajuan <strong class="mono">PJM-20261108-007</strong> akan dibatalkan dan sto
 </div>
 </div>
 <div style="display:flex;gap:6px;margin-top:8px;">
-<button class="btn-tonal-xs" style="flex:1;">⏱️ Perpanjang (1–7 Hr)</button>
-<button class="btn-primary-xs" style="flex:1;">📦 Kembalikan</button>
+<button class="btn-tonal-xs" style="flex:1;">Perpanjang (1–7 Hr)</button>
+<button class="btn-primary-xs" style="flex:1;">Kembalikan</button>
 </div>
 </div>
 <div class="m-loan-card">
@@ -1685,7 +1667,7 @@ Buku <strong>Bumi Manusia</strong> akan masuk ke tab <em>Antrean Hari Ini</em> p
 </div>
 </div>
 <div style="background:#FDF3E1;border:1px solid #E8C78E;padding:8px 10px;border-radius:8px;font-size:10.5px;color:#7A440C;line-height:1.4;margin-bottom:12px;">
-<strong>ℹ️ Aturan Lazy Check 15.00 WIB:</strong> Jika sampai pukul 15.00 WIB buku belum diserahkan ke petugas, jadwal antrean otomatis direset (<code>rencana_kembali = NULL</code>) dan perhitungan tanggal kembali / denda tetap berjalan normal tanpa terputus.
+<strong>Aturan Lazy Check 15.00 WIB:</strong> Jika sampai pukul 15.00 WIB buku belum diserahkan ke petugas, jadwal antrean otomatis direset (<code>rencana_kembali = NULL</code>) dan perhitungan tanggal kembali / denda tetap berjalan normal tanpa terputus.
 </div>
 <div style="display:flex;gap:8px;">
 <button class="btn-tonal-md" style="flex:1;">Batal</button>
@@ -1701,7 +1683,7 @@ Buku <strong>Bumi Manusia</strong> akan masuk ke tab <em>Antrean Hari Ini</em> p
 </div><div class="phone-homebar-only"><span></span></div>
 <div class="m-modal-backdrop">
 <div class="m-center-dialog">
-<div class="dialog-icon-err">🚫</div>
+<div class="dialog-icon-err">!</div>
 <h4 style="font-size:15px;font-weight:800;color:#9E2A2B;margin:8px 0 4px;">Peminjaman Baru Tertahan</h4>
 <p style="font-size:11.5px;color:#4E3E30;line-height:1.45;margin:0 0 10px;">
 Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai aturan perpustakaan, lunasi denda terlebih dahulu sebelum mengajukan pinjaman baru.
@@ -1775,7 +1757,7 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 <span style="font-size:10px;color:#2D5A43;font-weight:700;">✓ Diverifikasi Petugas</span>
 </div>
 <div class="m-input"><span class="mono">0812-3456-7890</span></div>
-<span class="m-hint" style="color:#945610;">⚠️ Mengubah No HP akan mereset status verifikasi menjadi Belum Terverifikasi sampai dicek ulang oleh petugas.</span>
+<span class="m-hint" style="color:#945610;">Mengubah No HP akan mereset status verifikasi menjadi Belum Terverifikasi sampai dicek ulang oleh petugas.</span>
 </div>
 <div class="m-field">
 <label>Email Pemulihan Sandi (Opsional)</label>
@@ -1785,7 +1767,7 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 </div>
 <div class="m-card-tonal" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
 <div>
-<div style="font-size:12px;font-weight:700;color:#1E1610;">🔑 Ubah Kata Sandi</div>
+<div style="font-size:12px;font-weight:700;color:#1E1610;">Ubah Kata Sandi</div>
 <div style="font-size:10px;color:#5A4D41;">Verifikasi sandi lama & masukkan sandi baru</div>
 </div>
 <button class="btn-outline-xs">Ubah</button>
@@ -1794,7 +1776,7 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 <svg width="15" height="15"><use href="#ic-logout"/></svg> <span>Keluar dari Akun (POST /logout)</span>
 </button>
 </div><div class="phone-bottomnav"><div class="bnav-items"><div class="bnav-item "><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-book"/></svg></div><span class="bnav-label">Katalog</span></div><div class="bnav-item "><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-bag"/></svg></div><span class="bnav-label">Daftar Pinjam</span></div><div class="bnav-item "><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-clock"/></svg></div><span class="bnav-label">Pinjaman Saya</span></div><div class="bnav-item active"><div class="bnav-pill"><svg width="18" height="18"><use href="#ic-user"/></svg></div><span class="bnav-label">Profil</span></div></div><div class="phone-homebar"><span></span></div></div></div></div></div>
-<div class="device-wrap desktop-device" style="left:4200px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[13]</span><span class="screen-name">Dashboard Statistik & Operasional Petugas</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/dashboard</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item active"><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:4200px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[13]</span><span class="screen-name">Dashboard Statistik & Operasional Petugas</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/dashboard</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item active"><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Ringkasan Operasional Hari Ini</h2>
@@ -1807,29 +1789,29 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 </div>
 <div class="d-kpi-grid">
 <div class="d-kpi-card">
-<div class="d-kpi-label">📚 Sedang Dipinjam</div>
+<div class="d-kpi-label">Sedang Dipinjam</div>
 <div class="d-kpi-val">18 <span class="d-kpi-unit">Buku</span></div>
 <div class="d-kpi-foot">Dari 12 anggota aktif</div>
 </div>
 <div class="d-kpi-card highlight">
-<div class="d-kpi-label">⏳ Antrean Hari Ini</div>
+<div class="d-kpi-label">Antrean Hari Ini</div>
 <div class="d-kpi-val">8 <span class="d-kpi-unit">Transaksi</span></div>
 <div class="d-kpi-foot">3 Ambil • 2 Rencana Kembali • 3 Jatuh Tempo</div>
 </div>
 <div class="d-kpi-card warn">
-<div class="d-kpi-label">🔴 Terlambat Aktif</div>
+<div class="d-kpi-label">Terlambat Aktif</div>
 <div class="d-kpi-val">2 <span class="d-kpi-unit">Pinjaman</span></div>
 <div class="d-kpi-foot">Denda berjalan Rp500/hari buka</div>
 </div>
 <div class="d-kpi-card">
-<div class="d-kpi-label">💳 Denda Belum Lunas</div>
+<div class="d-kpi-label">Denda Belum Lunas</div>
 <div class="d-kpi-val mono">Rp18.500</div>
 <div class="d-kpi-foot">4 tagihan menunggu pembayaran</div>
 </div>
 </div>
 <div class="d-table-card">
 <div class="d-table-head">
-<strong>⚡ Prioritas Layanan Loket Saat Ini</strong>
+<strong>Prioritas Layanan Loket Saat Ini</strong>
 <span class="badge-cat">Menampilkan 4 Teratas</span>
 </div>
 <table class="d-table">
@@ -1875,7 +1857,7 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 </table>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:5300px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14]</span><span class="screen-name">Antrean Hari Ini (Ambil, Rencana Kembali & Jatuh Tempo)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/antrean-hari-ini</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:5300px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14]</span><span class="screen-name">Antrean Hari Ini (Ambil, Rencana Kembali & Jatuh Tempo)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/antrean-hari-ini</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Antrean Hari Ini (Meja Layanan Loket)</h2>
@@ -1884,9 +1866,9 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 <div class="d-search-inline"><svg width="16" height="16"><use href="#ic-search"/></svg> <span>Cari kode PJM atau username...</span></div>
 </div>
 <div class="d-tabs-bar">
-<div class="d-tab active">📥 1. Pengajuan Ambil Hari Ini (3)</div>
-<div class="d-tab">📦 2. Rencana Kembali Hari Ini (2)</div>
-<div class="d-tab">⏰ 3. Jatuh Tempo & Terlambat (3)</div>
+<div class="d-tab active">1. Pengajuan Ambil Hari Ini (3)</div>
+<div class="d-tab">2. Rencana Kembali Hari Ini (2)</div>
+<div class="d-tab">3. Jatuh Tempo & Terlambat (3)</div>
 </div>
 <div class="d-table-card">
 <table class="d-table">
@@ -1924,7 +1906,7 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 <td class="mono" style="font-weight:700;">PJM-20261108-008</td>
 <td>
 <div><strong>rina_melati</strong> • Skor 100 (Baru)</div>
-<span class="badge-warn">⚠️ 0857-9988-1122 (Pinjam Pertama: Wajib Cek HP)</span>
+<span class="badge-warn">0857-9988-1122 (Pinjam Pertama: Wajib Cek HP)</span>
 </td>
 <td>
 <div style="display:flex;align-items:center;gap:8px;">
@@ -1944,15 +1926,15 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 </table>
 </div>
 <div class="m-card-tonal" style="margin-top:10px;font-size:11px;display:flex;justify-content:space-between;align-items:center;">
-<span><strong>ℹ️ Catatan Tab 2 (Rencana Kembali):</strong> Menampilkan anggota yang menekan tombol <em>Kembalikan</em> di aplikasi untuk hari ini. Jika lewat pukul 15.00 WIB tidak datang, rencana kembali direset otomatis & denda berjalan normal.</span>
+<span><strong>Catatan Tab 2 (Rencana Kembali):</strong> Menampilkan anggota yang menekan tombol <em>Kembalikan</em> di aplikasi untuk hari ini. Jika lewat pukul 15.00 WIB tidak datang, rencana kembali direset otomatis & denda berjalan normal.</span>
 <span class="mono" style="font-weight:700;">Lazy-Check: ON</span>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:6400px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14a]</span><span class="screen-name">Modal Setujui Pengajuan & Verifikasi HP</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/antrean-hari-ini#approve</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Antrean Hari Ini</h2></div></main>
+<div class="device-wrap desktop-device" style="left:6400px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14a]</span><span class="screen-name">Modal Setujui Pengajuan & Verifikasi HP</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/antrean-hari-ini#approve</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Antrean Hari Ini</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box">
 <div class="d-modal-header">
-<h3>✅ Konfirmasi Serah-Terima Buku (<span class="mono">PJM-20261108-008</span>)</h3>
+<h3>Konfirmasi Serah-Terima Buku (<span class="mono">PJM-20261108-008</span>)</h3>
 <span class="badge-stock-ok">Durasi Pinjam: 7 Hari</span>
 </div>
 <div class="d-modal-body">
@@ -1960,7 +1942,7 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 <div class="m-rule-row"><span>Buku Diserahkan</span><strong>1. Atomic Habits (Rak P-04)</strong></div>
 <div class="m-rule-row"><span>Tanggal Jatuh Tempo</span><strong style="color:#2D5A43;">Sabtu, 15 November 2026 (+7 Hari)</strong></div>
 <div style="background:#FDF3E1;border:1.5px solid #D99B26;padding:10px 12px;border-radius:10px;margin-top:10px;">
-<div style="font-size:12px;font-weight:800;color:#7A440C;margin-bottom:4px;">📱 Verifikasi Nomor HP Pinjaman Pertama</div>
+<div style="font-size:12px;font-weight:800;color:#7A440C;margin-bottom:4px;">Verifikasi Nomor HP Pinjaman Pertama</div>
 <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#3E271D;font-weight:600;cursor:pointer;">
 <input type="checkbox" checked style="width:16px;height:16px;accent-color:#5C3D2E;" />
 <span>Saya telah memastikan No HP <strong class="mono">0857-9988-1122</strong> milik anggota aktif di tempat (Set <code>hp_terverifikasi = 1</code>)</span>
@@ -1974,11 +1956,11 @@ Anda memiliki tagihan denda berstatus <strong>Belum Lunas</strong>. Sesuai atura
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:7500px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14b]</span><span class="screen-name">Modal Tolak Pengajuan Pinjam</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/antrean-hari-ini#reject</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Antrean Hari Ini</h2></div></main>
+<div class="device-wrap desktop-device" style="left:7500px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14b]</span><span class="screen-name">Modal Tolak Pengajuan Pinjam</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/antrean-hari-ini#reject</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Antrean Hari Ini</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box">
 <div class="d-modal-header">
-<h3 style="color:#9E2A2B;">❌ Tolak Pengajuan Pinjam (<span class="mono">PJM-20261108-007</span>)</h3>
+<h3 style="color:#9E2A2B;">Tolak Pengajuan Pinjam (<span class="mono">PJM-20261108-007</span>)</h3>
 </div>
 <div class="d-modal-body">
 <p style="font-size:12px;color:#4E3E30;margin:0 0 10px;">
@@ -1998,11 +1980,11 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:8600px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14c]</span><span class="screen-name">Modal Proses Pengembalian & Cek Fisik</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/peminjaman/kembali</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Proses Pengembalian Buku</h2></div></main>
+<div class="device-wrap desktop-device" style="left:8600px;top:1180px;width:980px"><div class="device-caption"><span class="screen-code">[14c]</span><span class="screen-name">Modal Proses Pengembalian & Cek Fisik</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/peminjaman/kembali</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item active"><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Proses Pengembalian Buku</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box" style="width:560px;">
 <div class="d-modal-header">
-<h3>📦 Pemeriksaan Fisik & Pengembalian Buku</h3>
+<h3>Pemeriksaan Fisik & Pengembalian Buku</h3>
 <span class="badge-stock-err">Terlambat 2 Hari Buka</span>
 </div>
 <div class="d-modal-body">
@@ -2012,17 +1994,17 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 <label style="font-size:11.5px;font-weight:700;color:#1E1610;display:block;margin:10px 0 6px;">Pilih Kondisi Fisik Buku Saat Diterima:</label>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
 <div class="cond-card active">
-<strong>✅ Baik / Utuh</strong>
+<strong>Baik / Utuh</strong>
 <span>Stok +1 kembali</span>
 <span class="mono">Rp0</span>
 </div>
 <div class="cond-card">
-<strong>⚠️ Rusak Fisik</strong>
+<strong>Rusak Fisik</strong>
 <span>Input nominal denda</span>
 <span class="mono">Skor -25</span>
 </div>
 <div class="cond-card">
-<strong>❌ Hilang</strong>
+<strong>Hilang</strong>
 <span>Stok tidak kembali</span>
 <span class="mono">Skor -50</span>
 </div>
@@ -2039,7 +2021,7 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:4200px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[15]</span><span class="screen-name">Daftar Semua Transaksi Peminjaman (Walk-in & Riwayat)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/peminjaman</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item active"><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:4200px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[15]</span><span class="screen-name">Daftar Semua Transaksi Peminjaman (Walk-in & Riwayat)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/peminjaman</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item active"><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Semua Transaksi Peminjaman & Pengembalian</h2>
@@ -2100,7 +2082,7 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 </table>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:5300px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[16]</span><span class="screen-name">Kelola Kategori Buku (CRUD)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/kategori</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item active"><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:5300px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[16]</span><span class="screen-name">Kelola Kategori Buku (CRUD)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/kategori</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item active"><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Manajemen Kategori Koleksi Buku</h2>
@@ -2141,14 +2123,14 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 <td><strong>Fiksi & Sastra</strong></td>
 <td>Novel, antologi cerpen, dan karya sastra Indonesia/dunia</td>
 <td><span class="badge-cat">48 Judul</span></td>
-<td><button class="btn-outline-xs">Edit</button> <button class="btn-disabled-xs" title="Masih ada 48 buku">Hapus 🔒</button></td>
+<td><button class="btn-outline-xs">Edit</button> <button class="btn-disabled-xs" title="Masih ada 48 buku">Hapus </button></td>
 </tr>
 <tr>
 <td class="mono">#02</td>
 <td><strong>Psikologi & Pengembangan Diri</strong></td>
 <td>Kesehatan mental, kebiasaan, dan filsafat praktis</td>
 <td><span class="badge-cat">32 Judul</span></td>
-<td><button class="btn-outline-xs">Edit</button> <button class="btn-disabled-xs">Hapus 🔒</button></td>
+<td><button class="btn-outline-xs">Edit</button> <button class="btn-disabled-xs">Hapus </button></td>
 </tr>
 <tr>
 <td class="mono">#06</td>
@@ -2162,7 +2144,7 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 </div>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:6400px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[17]</span><span class="screen-name">Kelola Koleksi Buku (CRUD)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/buku</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item active"><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:6400px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[17]</span><span class="screen-name">Kelola Koleksi Buku (CRUD)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/buku</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item active"><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Manajemen Data Koleksi Buku</h2>
@@ -2225,11 +2207,11 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 </table>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:7500px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[17a]</span><span class="screen-name">Modal Form Tambah / Edit Buku</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/buku#form</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item active"><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Manajemen Data Koleksi Buku</h2></div></main>
+<div class="device-wrap desktop-device" style="left:7500px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[17a]</span><span class="screen-name">Modal Form Tambah / Edit Buku</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/buku#form</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item active"><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Manajemen Data Koleksi Buku</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box" style="width:620px;">
 <div class="d-modal-header">
-<h3>📘 Form Data Koleksi Buku</h3>
+<h3>Form Data Koleksi Buku</h3>
 <span class="badge-cat">Validasi Server-Side</span>
 </div>
 <div class="d-modal-body" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -2239,7 +2221,7 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 <div class="m-field"><label>Nomor ISBN *</label><div class="m-input"><span class="mono">978-979-3062-79-2</span></div></div>
 <div class="m-field"><label>Penerbit & Tahun Terbit</label><div class="m-input"><span>Bentang Pustaka (2005)</span></div></div>
 <div class="m-field"><label>Stok Total & Kode Rak *</label><div class="m-input"><span class="mono">5 Eks • Rak F-12</span></div></div>
-<div class="m-field" style="grid-column:span 2;"><label>Upload Sampul Buku (JPG/PNG/WebP Maks 2MB)</label><div class="m-input"><span>📁 sampul-laskar-pelangi.webp (Terunggah)</span></div></div>
+<div class="m-field" style="grid-column:span 2;"><label>Upload Sampul Buku (JPG/PNG/WebP Maks 2MB)</label><div class="m-input"><span>sampul-laskar-pelangi.webp (Terunggah)</span></div></div>
 </div>
 <div class="d-modal-footer">
 <button class="btn-tonal-md">Batal</button>
@@ -2248,11 +2230,11 @@ Menolak pengajuan akan mengembalikan stok buku (<strong>+2 eksemplar</strong>) k
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:8600px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[17b]</span><span class="screen-name">Modal Konfirmasi Hapus Buku</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/buku#delete</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item active"><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Manajemen Data Koleksi Buku</h2></div></main>
+<div class="device-wrap desktop-device" style="left:8600px;top:1980px;width:980px"><div class="device-caption"><span class="screen-code">[17b]</span><span class="screen-name">Modal Konfirmasi Hapus Buku</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/buku#delete</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item active"><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Manajemen Data Koleksi Buku</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box" style="width:460px;">
 <div class="d-modal-header">
-<h3 style="color:#9E2A2B;">🗑️ Hapus Koleksi Buku?</h3>
+<h3 style="color:#9E2A2B;">Hapus Koleksi Buku?</h3>
 </div>
 <div class="d-modal-body">
 <p style="font-size:12px;color:#4E3E30;line-height:1.5;margin:0 0 10px;">
@@ -2266,7 +2248,7 @@ Apakah Anda yakin ingin menghapus buku <strong>Laskar Pelangi</strong> dari kata
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:4200px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[18]</span><span class="screen-name">Kelola Anggota, Label Warna, Tambah Loket & Reset Sandi (CRUD)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/anggota</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item active"><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:4200px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[18]</span><span class="screen-name">Kelola Anggota, Label Warna, Tambah Loket & Reset Sandi (CRUD)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/anggota</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item active"><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Direktori Anggota & Indikator Label Warna</h2>
@@ -2279,11 +2261,11 @@ Apakah Anda yakin ingin menghapus buku <strong>Laskar Pelangi</strong> dari kata
 </div>
 <div class="d-tabs-bar">
 <div class="d-tab active">Semua Anggota (86)</div>
-<div class="d-tab">🟢 Sedang Meminjam (10)</div>
-<div class="d-tab">🟡 Jatuh Tempo (2)</div>
-<div class="d-tab">🔴 Terlambat (2)</div>
-<div class="d-tab">⚪ Biasa / Tanpa Pinjaman (71)</div>
-<div class="d-tab">🚫 Diblokir / Ban (1)</div>
+<div class="d-tab">Sedang Meminjam (10)</div>
+<div class="d-tab">Jatuh Tempo (2)</div>
+<div class="d-tab">Terlambat (2)</div>
+<div class="d-tab">Biasa / Tanpa Pinjaman (71)</div>
+<div class="d-tab">Diblokir / Ban (1)</div>
 </div>
 <div class="d-table-card">
 <table class="d-table">
@@ -2301,7 +2283,7 @@ Apakah Anda yakin ingin menghapus buku <strong>Laskar Pelangi</strong> dari kata
 <td><strong>budi_santoso</strong><br><span style="font-size:10.5px;color:#6E5D4F;">budi.santoso@gmail.com</span></td>
 <td><span class="mono">0812-3456-7890</span><br><span class="badge-stock-ok">✓ Terverifikasi</span></td>
 <td><strong class="mono">95 Poin</strong> (Maks 3 Buku)</td>
-<td><span class="badge-warn">🟡 Jatuh Tempo Besok</span></td>
+<td><span class="badge-warn">Jatuh Tempo Besok</span></td>
 <td>
 <button class="btn-outline-xs">Detail</button>
 <button class="btn-tonal-xs">Reset Sandi</button>
@@ -2312,7 +2294,7 @@ Apakah Anda yakin ingin menghapus buku <strong>Laskar Pelangi</strong> dari kata
 <td><strong>doni_pratama</strong><br><span style="font-size:10.5px;color:#6E5D4F;">Tanpa Email</span></td>
 <td><span class="mono">0813-8821-4410</span><br><span class="badge-stock-ok">✓ Terverifikasi</span></td>
 <td><strong class="mono" style="color:#945610;">40 Poin</strong> (Kuota Turun: 1 Buku)</td>
-<td><span class="badge-stock-err">🔴 Terlambat 3 Hari</span></td>
+<td><span class="badge-stock-err">Terlambat 3 Hari</span></td>
 <td>
 <button class="btn-outline-xs">Detail</button>
 <button class="btn-tonal-xs">Reset Sandi Sementara</button>
@@ -2323,7 +2305,7 @@ Apakah Anda yakin ingin menghapus buku <strong>Laskar Pelangi</strong> dari kata
 <td><strong>eko_wijaya</strong><br><span style="font-size:10.5px;color:#6E5D4F;">Tanpa Email</span></td>
 <td><span class="mono">0878-1122-3344</span><br><span class="badge-stock-err">Diblokir</span></td>
 <td><strong class="mono" style="color:#9E2A2B;">0 Poin</strong> (Nonaktif)</td>
-<td><span class="badge-stock-err">🚫 Diblokir (Ban)</span></td>
+<td><span class="badge-stock-err">Diblokir (Ban)</span></td>
 <td>
 <button class="btn-tonal-xs">Buka Blokir (Unban)</button>
 </td>
@@ -2332,11 +2314,11 @@ Apakah Anda yakin ingin menghapus buku <strong>Laskar Pelangi</strong> dari kata
 </table>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:5300px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[18a]</span><span class="screen-name">Modal Tambah Anggota Baru di Loket (Create)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/anggota#create</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item active"><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Direktori Anggota</h2></div></main>
+<div class="device-wrap desktop-device" style="left:5300px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[18a]</span><span class="screen-name">Modal Tambah Anggota Baru di Loket (Create)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/anggota#create</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item active"><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Direktori Anggota</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box" style="width:520px;">
 <div class="d-modal-header">
-<h3>👤 Daftarkan Anggota Baru di Meja Layanan</h3>
+<h3>Daftarkan Anggota Baru di Meja Layanan</h3>
 <span class="badge-stock-ok">HP Langsung Terverifikasi</span>
 </div>
 <div class="d-modal-body" style="display:flex;flex-direction:column;gap:10px;">
@@ -2355,11 +2337,11 @@ Membantu pengunjung yang kesulitan mendaftar sendiri. Karena didaftarkan tatap m
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:6400px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[18b]</span><span class="screen-name">Modal Reset Kata Sandi Sementara & Ban Anggota</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/anggota#security</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item active"><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Direktori Anggota</h2></div></main>
+<div class="device-wrap desktop-device" style="left:6400px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[18b]</span><span class="screen-name">Modal Reset Kata Sandi Sementara & Ban Anggota</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/anggota#security</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item active"><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Direktori Anggota</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box" style="width:540px;">
 <div class="d-modal-header">
-<h3>🔐 Reset Sandi Sementara & Kendali Ban (<strong>doni_pratama</strong>)</h3>
+<h3>Reset Sandi Sementara & Kendali Ban (<strong>doni_pratama</strong>)</h3>
 </div>
 <div class="d-modal-body" style="display:flex;flex-direction:column;gap:12px;">
 <div style="background:#F8F4EC;border:1px solid #DFD3C0;padding:12px;border-radius:10px;">
@@ -2381,7 +2363,7 @@ Membantu pengunjung yang kesulitan mendaftar sendiri. Karena didaftarkan tatap m
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:7500px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[19]</span><span class="screen-name">Kelola Denda (Catat Lunas & Hapus/Bebaskan Denda)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/denda</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item active"><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:7500px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[19]</span><span class="screen-name">Kelola Denda (Catat Lunas & Hapus/Bebaskan Denda)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/denda</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item active"><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Manajemen Tagihan Denda Perpustakaan</h2>
@@ -2391,17 +2373,17 @@ Membantu pengunjung yang kesulitan mendaftar sendiri. Karena didaftarkan tatap m
 </div>
 <div class="d-kpi-grid" style="grid-template-columns:repeat(3,1fr);">
 <div class="d-kpi-card warn">
-<div class="d-kpi-label">⏳ Belum Lunas</div>
+<div class="d-kpi-label">Belum Lunas</div>
 <div class="d-kpi-val mono">Rp18.500</div>
 <div class="d-kpi-foot">4 Tagihan Aktif</div>
 </div>
 <div class="d-kpi-card">
-<div class="d-kpi-label">✅ Sudah Lunas (Bulan Ini)</div>
+<div class="d-kpi-label">Sudah Lunas (Bulan Ini)</div>
 <div class="d-kpi-val mono">Rp45.000</div>
 <div class="d-kpi-foot">14 Transaksi Lunas</div>
 </div>
 <div class="d-kpi-card">
-<div class="d-kpi-label">🏳️ Dihapuskan / Dibebaskan</div>
+<div class="d-kpi-label">Dihapuskan / Dibebaskan</div>
 <div class="d-kpi-val mono">1 <span class="d-kpi-unit">Kasus</span></div>
 <div class="d-kpi-foot">Tercatat dengan alasan resmi</div>
 </div>
@@ -2442,11 +2424,11 @@ Membantu pengunjung yang kesulitan mendaftar sendiri. Karena didaftarkan tatap m
 </table>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:8600px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[19a]</span><span class="screen-name">Modal Bebaskan / Hapus Denda (Soft-Delete)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/denda#waive</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item active"><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Manajemen Tagihan Denda</h2></div></main>
+<div class="device-wrap desktop-device" style="left:8600px;top:2780px;width:980px"><div class="device-caption"><span class="screen-code">[19a]</span><span class="screen-name">Modal Bebaskan / Hapus Denda (Soft-Delete)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/denda#waive</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item active"><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main"><div style="opacity:0.25;"><h2 class="d-title">Manajemen Tagihan Denda</h2></div></main>
 <div class="d-modal-backdrop">
 <div class="d-modal-box" style="width:480px;">
 <div class="d-modal-header">
-<h3>🏳️ Bebaskan / Hapus Tagihan Denda (<span class="mono">#DND-09</span>)</h3>
+<h3>Bebaskan / Hapus Tagihan Denda (<span class="mono">#DND-09</span>)</h3>
 </div>
 <div class="d-modal-body">
 <p style="font-size:11.5px;color:#4E3E30;line-height:1.45;margin:0 0 10px;">
@@ -2466,14 +2448,14 @@ Mengubah status denda menjadi <code>dihapuskan</code> sehingga anggota dapat mem
 </div>
 </div>
 </div></div></div>
-<div class="device-wrap desktop-device" style="left:4200px;top:3580px;width:980px"><div class="device-caption"><span class="screen-code">[20]</span><span class="screen-name">Laporan Perpustakaan & Cetak PDF (@media print)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/laporan</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item active"><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:4200px;top:3580px;width:980px"><div class="device-caption"><span class="screen-code">[20]</span><span class="screen-name">Laporan Perpustakaan & Cetak PDF (@media print)</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/laporan</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item active"><span>Laporan & Cetak</span></div><div class="ds-nav-item "><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Laporan Resmi Operasional Perpustakaan</h2>
 <div class="d-sub">Dilengkapi stylesheet <code>@media print</code> ramah cetak A4 (Simpan sebagai PDF langsung dari browser)</div>
 </div>
 <div style="display:flex;gap:8px;">
-<div class="m-input" style="height:34px;padding:0 10px;background:#FFF;"><span>📅 Periode: November 2026 ▾</span></div>
+<div class="m-input" style="height:34px;padding:0 10px;background:#FFF;"><span>Periode: November 2026 ▾</span></div>
 <button class="btn-primary-sm"><svg width="15" height="15"><use href="#ic-print"/></svg> Cetak Laporan / Simpan PDF</button>
 </div>
 </div>
@@ -2509,7 +2491,7 @@ Mengubah status denda menjadi <code>dihapuskan</code> sehingga anggota dapat mem
 </table>
 </div>
 </main></div></div></div>
-<div class="device-wrap desktop-device" style="left:5300px;top:3580px;width:980px"><div class="device-caption"><span class="screen-code">[21]</span><span class="screen-name">Manajemen Akun Petugas & Parameter Aturan Perpustakaan</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">🔒 perpus.ganiworks.my.id/petugas/pengaturan</div><div class="browser-shift">🟢 Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo">📚</div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item active"><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
+<div class="device-wrap desktop-device" style="left:5300px;top:3580px;width:980px"><div class="device-caption"><span class="screen-code">[21]</span><span class="screen-name">Manajemen Akun Petugas & Parameter Aturan Perpustakaan</span><span class="role-tag role-petugas">Desktop Petugas</span></div><div class="desktop-bezel" style="height:620px"><div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">perpus.ganiworks.my.id/petugas/pengaturan</div><div class="browser-shift">Sen–Sab 09.00–15.00 WIB</div></div><div class="desktop-body"><aside class="desktop-sidebar"><div class="ds-brand"><div class="ds-logo"></div><div><div class="ds-title">PerpusKota</div><div class="ds-sub">Panel Petugas</div></div></div><nav class="ds-nav"><div class="ds-nav-item "><span>Dashboard</span></div><div class="ds-nav-item "><span>Antrean Hari Ini</span><span class="ds-nav-badge">8</span></div><div class="ds-nav-item "><span>Semua Peminjaman</span></div><div class="ds-nav-item "><span>Kelola Buku</span></div><div class="ds-nav-item "><span>Kelola Kategori</span></div><div class="ds-nav-item "><span>Kelola Anggota</span></div><div class="ds-nav-item "><span>Kelola Denda</span></div><div class="ds-nav-item "><span>Laporan & Cetak</span></div><div class="ds-nav-item active"><span>Petugas & Jam Buka</span></div></nav><div class="ds-footer"><div class="ds-user"><div class="ds-avatar">SA</div><div><div style="font-size:11px;font-weight:700;color:#FFF">siti_petugas</div><div style="font-size:9.5px;color:#C8B6A6">Petugas Loket</div></div></div><div class="ds-logout"><svg width="15" height="15"><use href="#ic-logout"/></svg> Keluar</div></div></aside><main class="desktop-main">
 <div class="d-header">
 <div>
 <h2 class="d-title">Manajemen Akun Petugas & Parameter Operasional</h2>
@@ -2541,7 +2523,7 @@ Mengubah status denda menjadi <code>dihapuskan</code> sehingga anggota dapat mem
 </table>
 </div>
 <div class="m-card-surface" style="padding:14px;">
-<h4 style="margin:0 0 8px;font-size:13px;font-weight:800;">⚙️ Parameter Baku Sistem Perpustakaan</h4>
+<h4 style="margin:0 0 8px;font-size:13px;font-weight:800;">Parameter Baku Sistem Perpustakaan</h4>
 <div class="m-rule-row"><span>Jam Buka Layanan</span><strong>Senin–Sabtu, 09.00–15.00 WIB</strong></div>
 <div class="m-rule-row"><span>Hari Libur Rutin</span><strong>Minggu (Bebas Hitungan Denda)</strong></div>
 <div class="m-rule-row"><span>Kuota Pinjam Normal (Skor ≥ 50)</span><strong>Maks 3 Buku</strong></div>
