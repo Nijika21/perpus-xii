@@ -39,7 +39,7 @@ export default async function ProfilPage() {
           )}
         </div>
 
-        <header className="flex items-center justify-between gap-4 rounded-2xl border border-garis bg-white p-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-garis bg-white p-6">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-tinta">Profil Saya</h1>
             <p className="mt-1 text-xs text-tinta-2">
@@ -49,7 +49,7 @@ export default async function ProfilPage() {
           </div>
 
           {isMember && (
-            <div className="text-right">
+            <div className="shrink-0 text-left sm:text-right">
               <div className="text-xs text-tinta-2">Skor Kredit</div>
               <div className="font-mono text-xl font-bold tabular-nums text-sampul">
                 {user.skor}

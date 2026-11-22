@@ -254,8 +254,8 @@ export function AntreanPetugasClient({
                       )}
                     </div>
 
-                    <div className="flex flex-col items-end gap-2">
-                      <form action={aksiSetujui} className="flex flex-col items-end gap-2">
+                    <div className="flex flex-col items-start gap-2 sm:items-end">
+                      <form action={aksiSetujui} className="flex flex-col items-start gap-2 sm:items-end">
                         <input type="hidden" name="id_pengajuan" value={pg.id_pengajuan} />
                         {belumVerif && (
                           <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-tinta">

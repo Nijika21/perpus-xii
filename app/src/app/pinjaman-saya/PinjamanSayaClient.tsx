@@ -224,15 +224,17 @@ export function PinjamanSayaClient({
 
                 <ul className="mt-3 space-y-2">
                   {(pg.buku_items ?? []).map((item) => (
-                    <li key={item.id_peminjaman} className="flex items-center gap-3 text-sm">
-                      <BookOpen className="h-4 w-4 shrink-0 text-sampul" />
-                      <span className="font-medium text-tinta">{item.judul}</span>
-                      <span className="text-xs text-tinta-2">— {item.penulis}</span>
+                    <li key={item.id_peminjaman} className="flex items-start gap-2.5 text-sm">
+                      <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-sampul" />
+                      <div className="min-w-0">
+                        <span className="font-medium text-tinta">{item.judul}</span>{' '}
+                        <span className="text-xs text-tinta-2">— {item.penulis}</span>
+                      </div>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 flex justify-end">
+                <div className="mt-4 flex sm:justify-end">
                   <button
                     type="button"
                     onClick={() => setBatalTarget(pg)}
@@ -279,7 +281,7 @@ export function PinjamanSayaClient({
 
               return (
                 <div key={pm.id_peminjaman} className="rounded-2xl border border-garis bg-white p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-base font-semibold text-tinta">{pm.judul}</h3>
@@ -301,7 +303,7 @@ export function PinjamanSayaClient({
                       </p>
                     </div>
 
-                    <div className="text-right text-xs">
+                    <div className="shrink-0 text-left text-xs sm:text-right">
                       <div className="text-tinta-2">Jatuh tempo</div>
                       <div
                         className={`font-mono text-sm font-semibold tabular-nums ${
@@ -328,7 +330,7 @@ export function PinjamanSayaClient({
                     </div>
                   )}
 
-                  <div className="mt-4 flex flex-wrap justify-end gap-2">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 sm:justify-end">
                     {bisaPerpanjang && (
                       <button
                         type="button"
