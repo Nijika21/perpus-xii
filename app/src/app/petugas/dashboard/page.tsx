@@ -24,8 +24,10 @@ export default async function PetugasDashboardPage() {
       <header className="rounded-2xl border border-garis bg-white p-6">
         <h1 className="text-2xl font-bold tracking-tight text-tinta">Dashboard Petugas</h1>
         <p className="mt-1 text-sm text-tinta-2">
-          Ringkasan operasional perpustakaan hari ini — petugas{' '}
+          Selamat datang {' '}
           <strong className="font-mono text-tinta">{petugas.username}</strong>.
+          
+          Ringkasan Perpustakaan hari ini
         </p>
       </header>
 
