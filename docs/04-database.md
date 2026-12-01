@@ -38,8 +38,7 @@ ERD menggunakan notasi Chen: persegi panjang untuk entitas, elips untuk atribut,
 |---|---|---|---|---|
 | mengelompokkan | Kategori – Buku | 1 : N | satu kategori memiliki banyak buku; satu buku masuk ke satu kategori | FK `buku.id_kategori` |
 | menyimpan | Pengguna – Buku | M : N | satu member menyimpan banyak buku di keranjang; satu buku dapat berada di keranjang banyak member | tabel perantara `keranjang` dengan PK gabungan (`id_pengguna`, `id_buku`) |
-| mengajukan | Pengguna (member) – Pengajuan | 1 : N | satu member membuat banyak pengajuan; satu pengajuan dimiliki satu member | FK `pengajuan.id_member` |
-| memproses | Pengguna (petugas) – Pengajuan | 1 : N | satu petugas memproses banyak pengajuan; satu pengajuan diproses paling banyak oleh satu petugas | FK `pengajuan.id_petugas` (boleh kosong selama belum diproses) |
+| mengajukan | Pengguna – Pengajuan | 1 : N | satu pengguna (member) membuat banyak pengajuan; satu pengajuan dibuat oleh satu member | FK `pengajuan.id_member` |
 | berisi | Pengajuan – Peminjaman | 1 : N | satu pengajuan berisi satu atau lebih buku yang dipinjam | FK `peminjaman.id_pengajuan` |
 | dipinjam | Buku – Peminjaman | 1 : N | satu buku dapat dipinjam berkali-kali; satu baris peminjaman mencatat satu buku | FK `peminjaman.id_buku` |
 | dikenai | Peminjaman – Denda | 1 : N | satu peminjaman dapat dikenai lebih dari satu denda (contoh: telat dan rusak); satu denda milik satu peminjaman | FK `denda.id_peminjaman` |
@@ -52,7 +51,7 @@ Skema relasi menunjukkan hasil transformasi ERD menjadi tabel beserta tipe data 
 
 ![Skema relasi basis data](diagram/skema-relasi.png)
 
-Keterangan: PK = primary key, FK = foreign key, UQ = unique.
+Keterangan: PK = primary key, FK = foreign key, UQ = unique. Pada implementasi skema relasi fisik, tabel `pengajuan` memiliki dua foreign key yang merujuk ke `pengguna`, yaitu `id_member` (member yang mengajukan) dan `id_petugas` (petugas yang memproses persetujuan atau penolakan, bernilai `NULL` selama belum diproses).
 
 ## 5. Kamus data
 

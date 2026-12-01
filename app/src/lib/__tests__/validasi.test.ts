@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  MAX_EMAIL_LENGTH,
+  MAX_NO_HP_LENGTH,
+  MAX_PASSWORD_LENGTH,
+  MAX_USERNAME_LENGTH,
+  batasPanjangInput,
+  cekEmailRealtime,
+  cekKonfirmasiPasswordRealtime,
+  cekNoHpRealtime,
+  cekPasswordRealtime,
+  cekUsernameRealtime,
   validasiUsername,
   validasiNoHp,
   validasiEmailOpsional,
@@ -81,4 +91,53 @@ test('rate-limit mengunci tepat pada kegagalan ke-5 dan dapat di-reset', () => {
 
   resetRateLimit(key);
   assert.equal(cekStatusRateLimit(key).terkunci, false);
+});
+
+test('validasi real-time per kolom dan batas panjang sesuai skema DB', () => {
+  // batasPanjangInput memotong sesuai batas maksimum
+  const pot = batasPanjangInput('a'.repeat(35), MAX_USERNAME_LENGTH);
+  assert.equal(pot.nilai.length, 30);
+  assert.equal(pot.terpotong, true);
+
+  // Username: disembunyikan saat mengetik normal, langsung peringatkan karakter terlarang & batas 30
+  assert.equal(cekUsernameRealtime('ab'), null);
+  assert.match(cekUsernameRealtime('ab', { cekMinimal: true }) ?? '', /minimal 3/i);
+  assert.match(cekUsernameRealtime('Budi') ?? '', /huruf kecil/i);
+  assert.match(cekUsernameRealtime('budi@') ?? '', /huruf kecil/i);
+  assert.match(
+    cekUsernameRealtime('a'.repeat(30), { terpotong: true }) ?? '',
+    /maksimal 30/i
+  );
+  assert.equal(cekUsernameRealtime('budi_01', { cekMinimal: true }), null);
+
+  // Nomor HP: hanya angka, 10-15 digit
+  assert.equal(cekNoHpRealtime('0812'), null);
+  assert.match(cekNoHpRealtime('0812a') ?? '', /hanya boleh berisi angka/i);
+  assert.match(cekNoHpRealtime('0812', { cekMinimal: true }) ?? '', /minimal 10/i);
+  assert.match(
+    cekNoHpRealtime('0'.repeat(MAX_NO_HP_LENGTH), { terpotong: true }) ?? '',
+    /maksimal 15/i
+  );
+  assert.equal(cekNoHpRealtime('081234567890', { cekMinimal: true }), null);
+
+  // Email opsional: kosong valid, spasi langsung ditolak, format dicek saat blur
+  assert.equal(cekEmailRealtime('', { cekFormat: true }), null);
+  assert.match(cekEmailRealtime('a b@c.com') ?? '', /spasi/i);
+  assert.equal(cekEmailRealtime('budi@'), null);
+  assert.match(cekEmailRealtime('budi@', { cekFormat: true }) ?? '', /tidak valid/i);
+  assert.match(
+    cekEmailRealtime('a'.repeat(MAX_EMAIL_LENGTH), { terpotong: true }) ?? '',
+    /maksimal 100/i
+  );
+
+  // Password & konfirmasi
+  assert.equal(cekPasswordRealtime('1234'), null);
+  assert.match(cekPasswordRealtime('1234', { cekMinimal: true }) ?? '', /minimal 8/i);
+  assert.match(
+    cekPasswordRealtime('a'.repeat(MAX_PASSWORD_LENGTH), { terpotong: true }) ?? '',
+    /maksimal 72/i
+  );
+  assert.equal(validasiPasswordBaru('a'.repeat(73)).valid, false);
+  assert.match(cekKonfirmasiPasswordRealtime('rahasia1', 'rahasia2') ?? '', /tidak sama/i);
+  assert.equal(cekKonfirmasiPasswordRealtime('rahasia1', 'rahasia1', true), null);
 });

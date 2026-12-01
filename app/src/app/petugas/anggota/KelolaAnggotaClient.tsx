@@ -21,7 +21,306 @@ import {
   ubahAnggotaAction,
 } from '@/actions/pengguna';
 import { ConfirmModal, Modal, useModalAction } from '@/components/ui/modal';
+import {
+  MAX_EMAIL_LENGTH,
+  MAX_NO_HP_LENGTH,
+  MAX_PASSWORD_LENGTH,
+  MAX_USERNAME_LENGTH,
+  batasPanjangInput,
+  cekEmailRealtime,
+  cekNoHpRealtime,
+  cekPasswordRealtime,
+  cekUsernameRealtime,
+} from '@/lib/validasi';
 import type { AnggotaRingkas } from '@/types/database';
+
+const borderModalInput = (adaError: boolean) =>
+  adaError ? 'border-terlambat focus:border-terlambat' : 'border-tinta-2/25 focus:border-sampul';
+
+function FormAkunAnggota({
+  targetEdit,
+  action,
+  pending,
+  onBatal,
+}: {
+  targetEdit: AnggotaRingkas | null;
+  action: (payload: FormData) => void;
+  pending: boolean;
+  onBatal: () => void;
+}) {
+  const [values, setValues] = useState({
+    username: targetEdit?.username ?? '',
+    no_hp: targetEdit?.no_hp ?? '',
+    email: targetEdit?.email ?? '',
+    password_sementara: '',
+  });
+  const [touched, setTouched] = useState({
+    username: false,
+    no_hp: false,
+    email: false,
+    password_sementara: false,
+  });
+  const [errors, setErrors] = useState<{
+    username: string | null;
+    no_hp: string | null;
+    email: string | null;
+    password_sementara: string | null;
+  }>({ username: null, no_hp: null, email: null, password_sementara: null });
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const nextErrors = {
+      username: cekUsernameRealtime(values.username, { cekMinimal: true }),
+      no_hp: cekNoHpRealtime(values.no_hp, { cekMinimal: true }),
+      email: cekEmailRealtime(values.email, { cekFormat: true }),
+      password_sementara: targetEdit
+        ? null
+        : cekPasswordRealtime(values.password_sementara, { cekMinimal: true }),
+    };
+    setTouched({ username: true, no_hp: true, email: true, password_sementara: true });
+    setErrors(nextErrors);
+    if (Object.values(nextErrors).some(Boolean)) {
+      e.preventDefault();
+    }
+  };
+
+  return (
+    <form action={action} onSubmit={handleSubmit} noValidate className="space-y-4">
+      {targetEdit && <input type="hidden" name="id_pengguna" value={targetEdit.id_pengguna} />}
+      <div>
+        <label className="mb-1 block text-xs font-medium text-tinta-2">Username *</label>
+        <input
+          type="text"
+          name="username"
+          required
+          value={values.username}
+          onChange={(e) => {
+            const { nilai, terpotong } = batasPanjangInput(e.target.value, MAX_USERNAME_LENGTH);
+            setValues((prev) => ({ ...prev, username: nilai }));
+            setErrors((prev) => ({
+              ...prev,
+              username: cekUsernameRealtime(nilai, { cekMinimal: touched.username, terpotong }),
+            }));
+          }}
+          onBlur={() => {
+            setTouched((prev) => ({ ...prev, username: true }));
+            setErrors((prev) => ({
+              ...prev,
+              username: cekUsernameRealtime(values.username, { cekMinimal: true }),
+            }));
+          }}
+          aria-invalid={Boolean(errors.username)}
+          className={`min-h-[44px] w-full rounded-lg border px-3 text-sm text-tinta outline-none ${borderModalInput(Boolean(errors.username))}`}
+        />
+        {errors.username && (
+          <p role="alert" className="mt-1 text-xs text-terlambat">
+            {errors.username}
+          </p>
+        )}
+      </div>
+      <div>
+        <label className="mb-1 block text-xs font-medium text-tinta-2">Nomor HP *</label>
+        <input
+          type="tel"
+          inputMode="numeric"
+          name="no_hp"
+          required
+          placeholder="08xxxxxxxxxx"
+          value={values.no_hp}
+          onChange={(e) => {
+            const { nilai, terpotong } = batasPanjangInput(e.target.value, MAX_NO_HP_LENGTH);
+            setValues((prev) => ({ ...prev, no_hp: nilai }));
+            setErrors((prev) => ({
+              ...prev,
+              no_hp: cekNoHpRealtime(nilai, { cekMinimal: touched.no_hp, terpotong }),
+            }));
+          }}
+          onBlur={() => {
+            setTouched((prev) => ({ ...prev, no_hp: true }));
+            setErrors((prev) => ({
+              ...prev,
+              no_hp: cekNoHpRealtime(values.no_hp, { cekMinimal: true }),
+            }));
+          }}
+          aria-invalid={Boolean(errors.no_hp)}
+          className={`min-h-[44px] w-full rounded-lg border px-3 font-mono text-sm text-tinta outline-none ${borderModalInput(Boolean(errors.no_hp))}`}
+        />
+        {errors.no_hp && (
+          <p role="alert" className="mt-1 text-xs text-terlambat">
+            {errors.no_hp}
+          </p>
+        )}
+      </div>
+      <div>
+        <label className="mb-1 block text-xs font-medium text-tinta-2">Email (Opsional)</label>
+        <input
+          type="email"
+          name="email"
+          value={values.email}
+          onChange={(e) => {
+            const { nilai, terpotong } = batasPanjangInput(e.target.value, MAX_EMAIL_LENGTH);
+            setValues((prev) => ({ ...prev, email: nilai }));
+            setErrors((prev) => ({
+              ...prev,
+              email: cekEmailRealtime(nilai, { cekFormat: touched.email, terpotong }),
+            }));
+          }}
+          onBlur={() => {
+            setTouched((prev) => ({ ...prev, email: true }));
+            setErrors((prev) => ({
+              ...prev,
+              email: cekEmailRealtime(values.email, { cekFormat: true }),
+            }));
+          }}
+          aria-invalid={Boolean(errors.email)}
+          className={`min-h-[44px] w-full rounded-lg border px-3 text-sm text-tinta outline-none ${borderModalInput(Boolean(errors.email))}`}
+        />
+        {errors.email && (
+          <p role="alert" className="mt-1 text-xs text-terlambat">
+            {errors.email}
+          </p>
+        )}
+      </div>
+      {targetEdit ? (
+        <label className="flex min-h-[44px] items-center gap-2 text-sm text-tinta">
+          <input
+            type="checkbox"
+            name="hp_terverifikasi"
+            value="1"
+            defaultChecked={targetEdit.hp_terverifikasi === 1}
+          />
+          <span>Nomor HP sudah diverifikasi di loket</span>
+        </label>
+      ) : (
+        <div>
+          <label className="mb-1 block text-xs font-medium text-tinta-2">
+            Kata Sandi Sementara *
+          </label>
+          <input
+            type="text"
+            name="password_sementara"
+            required
+            value={values.password_sementara}
+            onChange={(e) => {
+              const { nilai, terpotong } = batasPanjangInput(e.target.value, MAX_PASSWORD_LENGTH);
+              setValues((prev) => ({ ...prev, password_sementara: nilai }));
+              setErrors((prev) => ({
+                ...prev,
+                password_sementara: cekPasswordRealtime(nilai, {
+                  cekMinimal: touched.password_sementara,
+                  terpotong,
+                }),
+              }));
+            }}
+            onBlur={() => {
+              setTouched((prev) => ({ ...prev, password_sementara: true }));
+              setErrors((prev) => ({
+                ...prev,
+                password_sementara: cekPasswordRealtime(values.password_sementara, {
+                  cekMinimal: true,
+                }),
+              }));
+            }}
+            aria-invalid={Boolean(errors.password_sementara)}
+            className={`min-h-[44px] w-full rounded-lg border px-3 font-mono text-sm text-tinta outline-none ${borderModalInput(Boolean(errors.password_sementara))}`}
+          />
+          {errors.password_sementara && (
+            <p role="alert" className="mt-1 text-xs text-terlambat">
+              {errors.password_sementara}
+            </p>
+          )}
+        </div>
+      )}
+      <div className="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          onClick={onBatal}
+          className="min-h-[44px] rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={pending}
+          className="min-h-[44px] rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan disabled:opacity-60"
+        >
+          {pending ? 'Menyimpan...' : targetEdit ? 'Simpan Perubahan' : 'Daftarkan'}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function FormResetSandiAnggota({
+  idPengguna,
+  action,
+  pending,
+  onBatal,
+}: {
+  idPengguna: number;
+  action: (payload: FormData) => void;
+  pending: boolean;
+  onBatal: () => void;
+}) {
+  const [password, setPassword] = useState('');
+  const [touched, setTouched] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const err = cekPasswordRealtime(password, { cekMinimal: true });
+    setTouched(true);
+    setError(err);
+    if (err) e.preventDefault();
+  };
+
+  return (
+    <form action={action} onSubmit={handleSubmit} noValidate className="space-y-4">
+      <input type="hidden" name="id_pengguna" value={idPengguna} />
+      <div>
+        <label className="mb-1 block text-xs font-medium text-tinta-2">
+          Kata Sandi Sementara *
+        </label>
+        <input
+          type="text"
+          name="password_sementara"
+          required
+          value={password}
+          onChange={(e) => {
+            const { nilai, terpotong } = batasPanjangInput(e.target.value, MAX_PASSWORD_LENGTH);
+            setPassword(nilai);
+            setError(cekPasswordRealtime(nilai, { cekMinimal: touched, terpotong }));
+          }}
+          onBlur={() => {
+            setTouched(true);
+            setError(cekPasswordRealtime(password, { cekMinimal: true }));
+          }}
+          aria-invalid={Boolean(error)}
+          className={`min-h-[44px] w-full rounded-lg border px-3 font-mono text-sm text-tinta outline-none ${borderModalInput(Boolean(error))}`}
+        />
+        {error && (
+          <p role="alert" className="mt-1 text-xs text-terlambat">
+            {error}
+          </p>
+        )}
+      </div>
+      <div className="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          onClick={onBatal}
+          className="min-h-[44px] rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={pending}
+          className="min-h-[44px] rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan disabled:opacity-60"
+        >
+          {pending ? 'Memproses...' : 'Reset Kata Sandi'}
+        </button>
+      </div>
+    </form>
+  );
+}
 
 type FilterAwal = {
   q: string;
@@ -359,99 +658,13 @@ export default function KelolaAnggotaClient({
           error={errorModal}
           onClose={tutupModal}
         >
-          <form
+          <FormAkunAnggota
             key={targetEdit ? `edit-${targetEdit.id_pengguna}` : 'tambah'}
+            targetEdit={targetEdit}
             action={targetEdit ? formUbah : formTambah}
-            className="space-y-4"
-          >
-            {targetEdit && (
-              <input type="hidden" name="id_pengguna" value={targetEdit.id_pengguna} />
-            )}
-            <div>
-              <label className="mb-1 block text-xs font-medium text-tinta-2">
-                Username *
-              </label>
-              <input
-                type="text"
-                name="username"
-                required
-                minLength={3}
-                maxLength={30}
-                defaultValue={targetEdit?.username ?? ''}
-                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 px-3 text-sm text-tinta outline-none focus:border-sampul"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-tinta-2">
-                Nomor HP *
-              </label>
-              <input
-                type="tel"
-                name="no_hp"
-                required
-                maxLength={20}
-                placeholder="08xxxxxxxxxx"
-                defaultValue={targetEdit?.no_hp ?? ''}
-                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-tinta-2">
-                Email (Opsional)
-              </label>
-              <input
-                type="email"
-                name="email"
-                maxLength={100}
-                defaultValue={targetEdit?.email ?? ''}
-                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 px-3 text-sm text-tinta outline-none focus:border-sampul"
-              />
-            </div>
-            {targetEdit ? (
-              <label className="flex min-h-[44px] items-center gap-2 text-sm text-tinta">
-                <input
-                  type="checkbox"
-                  name="hp_terverifikasi"
-                  value="1"
-                  defaultChecked={targetEdit.hp_terverifikasi === 1}
-                />
-                <span>Nomor HP sudah diverifikasi di loket</span>
-              </label>
-            ) : (
-              <div>
-                <label className="mb-1 block text-xs font-medium text-tinta-2">
-                  Kata Sandi Sementara (min. 8 karakter) *
-                </label>
-                <input
-                  type="text"
-                  name="password_sementara"
-                  required
-                  minLength={8}
-                  className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-                />
-              </div>
-            )}
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={tutupModal}
-                className="min-h-[44px] rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={targetEdit ? pendingUbah : pendingTambah}
-                className="min-h-[44px] rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan disabled:opacity-60"
-              >
-                {(targetEdit ? pendingUbah : pendingTambah)
-                  ? 'Menyimpan...'
-                  : targetEdit
-                    ? 'Simpan Perubahan'
-                    : 'Daftarkan'}
-              </button>
-            </div>
-          </form>
+            pending={targetEdit ? pendingUbah : pendingTambah}
+            onBatal={tutupModal}
+          />
         </Modal>
       )}
 
@@ -462,37 +675,13 @@ export default function KelolaAnggotaClient({
           error={errorModal}
           onClose={tutupModal}
         >
-          <form action={formReset} className="space-y-4">
-            <input type="hidden" name="id_pengguna" value={modal.target.id_pengguna} />
-            <div>
-              <label className="mb-1 block text-xs font-medium text-tinta-2">
-                Kata Sandi Sementara (min. 8 karakter) *
-              </label>
-              <input
-                type="text"
-                name="password_sementara"
-                required
-                minLength={8}
-                className="min-h-[44px] w-full rounded-lg border border-tinta-2/25 px-3 font-mono text-sm text-tinta outline-none focus:border-sampul"
-              />
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={tutupModal}
-                className="min-h-[44px] rounded-xl border border-tinta-2/25 px-4 text-sm font-medium text-tinta hover:bg-katalog"
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={pendingReset}
-                className="min-h-[44px] rounded-xl bg-sampul px-5 text-sm font-semibold text-white hover:bg-sampul-tekan disabled:opacity-60"
-              >
-                {pendingReset ? 'Memproses...' : 'Reset Kata Sandi'}
-              </button>
-            </div>
-          </form>
+          <FormResetSandiAnggota
+            key={`reset-${modal.target.id_pengguna}`}
+            idPengguna={modal.target.id_pengguna}
+            action={formReset}
+            pending={pendingReset}
+            onBatal={tutupModal}
+          />
         </Modal>
       )}
 
